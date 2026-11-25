@@ -1,6 +1,7 @@
-"""Dependency-free smoke tests for extract_context.py.
+"""Smoke tests for extract_context / formal renderer / DDL parser.
 
 Run with: python tests/test_smoke.py
+python-docx 缺失时，正式文档相关用例会跳过。
 """
 from __future__ import annotations
 
@@ -13,6 +14,18 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'scripts'))
 
 import extract_context as ec  # noqa: E402
+
+try:
+    from docx import Document  # noqa: E402
+    import render_formal_design as rfd  # noqa: E402
+    from formal_markdown import parse_markdown  # noqa: E402
+    HAS_DOCX = True
+except ImportError:
+    HAS_DOCX = False
+
+import build_table_dict as btd  # noqa: E402
+from git_evidence import parse_services  # noqa: E402
+from strip_code_linenos import strip_line_numbers  # noqa: E402
 
 
 def _write(path: Path, text: str, encoding: str) -> None:
@@ -97,6 +110,147 @@ def test_multiple_hits_note():
         out, err = ec.run_one({'file': str(f), 'anchor': 'TARGET'})
         assert out, err
         assert '命中 2 处' in out, out
+
+
+def test_markdown_parser_blocks():
+    """正式中间稿：标题/表格/代码块/列表能解析。"""
+    md = (
+        '# 3 功能的设计说明\n\n'
+        '## 功能一\n\n'
+        '**功能位置**：菜单\n\n'
+        '| 条件 | 结果 |\n| --- | --- |\n| A | B |\n\n'
+        '```java\nint a = 1;\n```\n\n'
+        '1. 第一项\n2. 第二项\n'
+    )
+    blocks = parse_markdown(md)
+    kinds = [b.kind for b in blocks]
+    assert 'heading' in kinds and 'table' in kinds and 'code' in kinds and 'list' in kinds
+    table = [b for b in blocks if b.kind == 'table'][0]
+    assert table.headers == ['条件', '结果']
+    assert table.rows == [['A', 'B']]
+
+
+def test_formal_render_sample():
+    """formal-content.md → docx：标题、章节、表格、修订记录、新增字段底色。"""
+    if not HAS_DOCX:
+        print('SKIP python-docx 未安装')
+        return
+    fixture = HERE / 'fixtures' / 'formal-content-sample.md'
+    assert fixture.is_file(), fixture
+    with tempfile.TemporaryDirectory() as td:
+        out = Path(td) / 'out.docx'
+        rc = rfd.main([
+            '--content', str(fixture), '--out', str(out),
+            '--req-no', 'RCP-TEST', '--req-name', '正式模板冒烟',
+            '--version', 'V1.0', '--author', 'tester', '--date', '2026-11-24',
+        ])
+        assert rc == 0, rc
+        doc = Document(str(out))
+        texts = [p.text for p in doc.paragraphs]
+        assert 'RCP-TEST 正式模板冒烟' in texts
+        assert '系统设计说明书' in texts
+        headings = [p.text for p in doc.paragraphs
+                    if p.style.name.lower().startswith('heading')]
+        assert '是否特需部就诊' in headings
+        assert 'LCCLAIMBENEFIT（新增字段）' in headings
+        assert '免赔额抵扣顺序（新增码值配置）' in headings
+        # 修订记录首行
+        row1 = doc.tables[0].rows[1]
+        assert [c.text for c in row1.cells] == ['2026-11-24', '初版', 'tester', 'V1.0']
+        # 6.1 新字段行有底色
+        from docx.oxml.ns import qn
+        shaded = False
+        merged = False
+        for table in doc.tables:
+            if table.rows and table.rows[0].cells and table.rows[0].cells[0].text == 'LCCLAIMBENEFIT':
+                merged = any(
+                    el.get(qn('w:val')) == 'restart' or el is not None
+                    for el in table._tbl.iter(qn('w:gridSpan'))
+                )
+                for row in table.rows:
+                    if row.cells[0].text == 'ISSPECIALDEPT':
+                        tcPr = row.cells[0]._tc.tcPr
+                        shd = tcPr.find(qn('w:shd')) if tcPr is not None else None
+                        shaded = shd is not None and shd.get(qn('w:fill')) == 'FFF2CC'
+        assert merged, '6.1 表头未合并'
+        assert shaded, '6.1 新增字段行未加底色'
+
+
+def test_formal_render_bad_61_header():
+    """6.1 列顺序不对：渲染失败，不产出坏文档。"""
+    if not HAS_DOCX:
+        print('SKIP python-docx 未安装')
+        return
+    md = (
+        '# 3 功能的设计说明\n\n## 功能一\n\n**功能简述**：x\n\n'
+        '# 6 数据库设计\n\n## 6.1 表结构变更\n\n### T（新增字段）\n\n'
+        '| 字段 | 类型 | 非空 | 注释 | 备注 |\n| --- | --- | --- | --- | --- |\n'
+        '| A | VARCHAR2 | 是 | 说明 |  |\n\n## 6.2 码值变更\n\n无。\n'
+    )
+    with tempfile.TemporaryDirectory() as td:
+        content = Path(td) / 'bad.md'
+        content.write_text(md, encoding='utf-8')
+        out = Path(td) / 'bad.docx'
+        rc = rfd.main(['--content', str(content), '--out', str(out)])
+        assert rc == 3, rc
+
+
+def test_ddl_parser():
+    """DDL → 表结构字典：主键、非空、注释、类型长度。"""
+    ddl = (
+        'CREATE TABLE T_DEMO (\n'
+        '  SERIALNO VARCHAR2(20) NOT NULL,\n'
+        '  NAME VARCHAR2(50),\n'
+        '  AMT NUMBER(10,2),\n'
+        '  CONSTRAINT PK_T_DEMO PRIMARY KEY (SERIALNO)\n'
+        ');\n'
+        "COMMENT ON COLUMN T_DEMO.SERIALNO IS '序列号';\n"
+        "COMMENT ON COLUMN T_DEMO.NAME IS '名称';\n"
+    )
+    tables = btd.parse_ddl(ddl)
+    assert len(tables) == 1
+    t = tables[0]
+    assert t['table'] == 'T_DEMO'
+    fields = {f['name']: f for f in t['fields']}
+    assert fields['SERIALNO']['pk'] is True
+    assert fields['SERIALNO']['nullable'] == '否'
+    assert fields['SERIALNO']['comment'] == '序列号'
+    assert fields['NAME']['nullable'] == '是'
+    assert fields['AMT']['raw_type'] == 'NUMBER(10,2)'
+
+
+def test_parse_services():
+    """服务/分支参数解析：简写、默认分支、重复报错。"""
+    items = parse_services('repo1:feature/a,repo2:feature/b', None, None)
+    assert items == [
+        {'name': 'repo1', 'branch': 'feature/a'},
+        {'name': 'repo2', 'branch': 'feature/b'},
+    ]
+    items = parse_services('repo1,repo2', None, 'feature/x')
+    assert all(i['branch'] == 'feature/x' for i in items)
+    try:
+        parse_services('repo1:a,repo1:b', None, None)
+        assert False, '重复服务应报错'
+    except ValueError:
+        pass
+
+
+def test_strip_code_line_numbers():
+    """代码块去掉行号，代码块外的数字不动。"""
+    md = (
+        '说明 123\n\n'
+        '```java\n'
+        '2510\t\tcaseinfo += "&x=" + x;\n'
+        '2511\t\t// 注释\n'
+        '```\n\n'
+        '结尾 456\n'
+    )
+    out = strip_line_numbers(md)
+    assert '2510\t' not in out
+    assert 'caseinfo += "&x=" + x;' in out
+    assert '// 注释' in out
+    assert '说明 123' in out
+    assert '结尾 456' in out
 
 
 def main() -> int:
