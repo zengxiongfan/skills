@@ -40,8 +40,8 @@
 ## 数据库验证（涉及 SQL 时）
 
 - 先查 `CGIS服务知识库/数据库与Schema映射.md`，按分支/环境和服务选 schema。
-- 出单库：SIT `GCIS_SIT1` / UAT `GCIS_UAT1`，服务 legacy / benefit / nb / nbx / policy / system / gateway；理赔库：SIT `CGIS_CLAIM_SIT1` / UAT `CGIS_CLAIM_UAT1`，服务 claim / ruleclm；front 不连库。
-- dbx 可查 SIT、UAT；STG 只做静态分析。
+- 出单库：SIT `GCIS_SIT1` / UAT `GCIS_UAT1` / STG `GCIS_STAGE1`，服务 legacy / benefit / nb / nbx / policy / system / gateway；理赔库：SIT `CGIS_CLAIM_SIT1` / UAT `CGIS_CLAIM_UAT1` / STG `CGIS_CLAIM_STAGE1`，服务 claim / ruleclm；front 不连库。
+- dbx 可查 SIT、UAT、STG（STG 用只读账号 `GCIS_STG_READER`）。
 - 执行计划用 `EXPLAIN PLAN FOR <SQL>` + `DBMS_XPLAN.DISPLAY()`（不带 `STATEMENT_ID`，会写 `PLAN_TABLE`）。
 
 ## 编码处理（GBK，重要）

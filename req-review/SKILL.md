@@ -59,13 +59,13 @@ git log <最早需求提交>^..<最新需求提交> -- <文件> | grep -v "<requ
 
 仅当白名单 diff 中出现 SQL 变更（Mapper XML、注解 SQL、拼接 SQL、DB 脚本）时执行；纯 Java/前端改动跳过，并在报告中注明「不涉及 SQL」。
 
-1. **确定环境与 schema**：按分支/任务确定 SIT 或 UAT，再按 SQL 所属服务查 `CGIS服务知识库/数据库与Schema映射.md`：claim/ruleclm → `CGIS_CLAIM_SIT1` / `CGIS_CLAIM_UAT1`，其余连库服务 → `GCIS_SIT1` / `GCIS_UAT1`；只在该环境的 schema 验证，不跨环境、不跨 schema 猜。
+1. **确定环境与 schema**：按分支/任务确定 SIT、UAT 或 STG，再按 SQL 所属服务查 `CGIS服务知识库/数据库与Schema映射.md`：claim/ruleclm → `CGIS_CLAIM_SIT1` / `CGIS_CLAIM_UAT1` / `CGIS_CLAIM_STAGE1`，其余连库服务 → `GCIS_SIT1` / `GCIS_UAT1` / `GCIS_STAGE1`；只在该环境的 schema 验证，不跨环境、不跨 schema 猜。
 2. **静态核对**：表/列存在性、类型与长度、NOT NULL/唯一键、索引（`ALL_IND_COLUMNS`/`ALL_INDEXES`）、统计信息（`ALL_TAB_STATISTICS`）。
 3. **只读试跑**：SELECT 用真实/绑定值执行；注意 dbx 默认 100 行、最大 1000 行；DML 改写成等价 SELECT，确认过滤条件与影响行数。
 4. **执行计划**：对 SQL 执行 `EXPLAIN PLAN FOR <SQL>`（不带 `STATEMENT_ID`，会写 `PLAN_TABLE`），再执行 `SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY())` 读取计划。若 `EXPLAIN PLAN` 无权限或 `PLAN_TABLE` 不可用，退化为索引 + 统计信息 + 实测行数/耗时分析，并标注「执行计划不可得」。
 5. **性能分析**：全表扫描、索引失效（函数/隐式转换/前导 `%LIKE`/`OR`/`NOT IN`）、复合索引列序、回表、子查询基数、分页写法、N+1、批量提交。
 6. **输出**：归入「基础代码问题-性能」，证据附 SQL、执行计划或索引/统计信息、实测行数与耗时；优化建议给出可执行的索引或改写方案。
-7. **环境限制**：dbx 可查 SIT、UAT；STG 分支只做静态分析并标注「未做运行验证」；SIT/UAT 数据量与生产不同，性能结论为参考值；按分支选环境，不混用。
+7. **环境限制**：dbx 可查 SIT、UAT、STG；`stg` 分支用 STG 只读连接（`GCIS_STAGE1` / `CGIS_CLAIM_STAGE1`）；STG 为预生产，SIT/UAT 数据量与生产不同，性能结论为参考值；按分支选环境，不混用。
 
 **第 7 步 · 归因与复核**
 ```bash
@@ -104,4 +104,4 @@ git blame <最新需求提交> -L <start,end> -- <文件>
 5. 需求矛盾/缺口径 → 标"需求待确认/核验受限"，不自行判错
 6. 严重级别 BLOCKER/CRITICAL/MAJOR/MINOR，结合触发条件/影响/可恢复判定，不机械按类型定级
 7. **逐文件 git diff 全覆盖**：白名单内每个文件必须逐一 diff 审查，禁止凭主观判断跳过任何文件（含生成代码）；文件清单必须从 diff 结果自动汇总
-8. **SQL 改动必须做数据库验证**：只读执行 + `EXPLAIN PLAN` 计划分析；除 `EXPLAIN PLAN` 写 `PLAN_TABLE` 外，禁止任何 DML/DDL；STG 无权限时标注「未做运行验证」
+8. **SQL 改动必须做数据库验证**：只读执行 + `EXPLAIN PLAN` 计划分析；除 `EXPLAIN PLAN` 写 `PLAN_TABLE` 外，禁止任何 DML/DDL；STG 账号无权限时标注「未做运行验证」

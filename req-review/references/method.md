@@ -55,7 +55,7 @@
 - 静态核对表/列存在性、类型长度、约束、索引与统计信息；只读试跑 SELECT，DML 改写成等价 SELECT 验证影响行数。
 - 执行计划：对 SQL 执行 `EXPLAIN PLAN FOR <SQL>`（不带 `STATEMENT_ID`，会写 `PLAN_TABLE`），再执行 `SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY())` 读取计划；无权限或 PLAN_TABLE 不可用时退化为索引/统计信息 + 实测行数耗时，并标注「执行计划不可得」。
 - 性能问题按全表扫描、索引失效（函数/隐式转换/前导 `%LIKE`/`OR`/`NOT IN`）、复合索引列序、回表、子查询基数、分页、N+1、批量提交等维度分析，归入「基础代码问题-性能」。
-- dbx 可查 SIT、UAT；STG 分支只做静态分析并标注「未做运行验证」；SIT/UAT 数据量不代表生产，性能结论为参考值；按分支选环境，不混用。
+- dbx 可查 SIT、UAT、STG；`stg` 分支用 STG 只读连接（`GCIS_STAGE1` / `CGIS_CLAIM_STAGE1`）；STG 为预生产，SIT/UAT 数据量不代表生产，性能结论为参考值；按分支选环境，不混用。
 
 ## 五、严重级别
 
