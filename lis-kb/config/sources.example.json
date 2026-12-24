@@ -1,0 +1,22 @@
+{
+  "systems": {
+    "出单": {
+      "source_module": "NBS",
+      "source_path": "",
+      "jsp_base": "ui",
+      "note": "LIS 语境「核心系统/核心计费」即出单系统，处理类在 ciis-code 源码里"
+    },
+    "保全": {
+      "source_module": "POS",
+      "source_path": "",
+      "jsp_base": "ui",
+      "note": ""
+    },
+    "理赔": {
+      "source_module": "NCM",
+      "source_path": "",
+      "jsp_base": "NCM/ui",
+      "note": "JSP 在 NCM/ui/ 子目录（target/ 是构建产物）"
+    }
+  }
+}

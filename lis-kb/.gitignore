@@ -1,0 +1,5 @@
+logs/
+config/sources.json
+config/datasources.json
+__pycache__/
+*.py[cod]
