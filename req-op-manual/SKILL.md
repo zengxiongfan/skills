@@ -7,16 +7,16 @@ metadata:
 
 # req-op-manual 操作手册自动化
 
-**输入**：需求文档（docx/doc/xlsx/pdf，经 `req-doc2md` 转 md）+ 可选测试案例 xlsx（截图来源）+ 可选参考样式手册（封面/修订记录/目录样式）
+**输入**：需求文档（Excel 直读，Word/PDF 经 `req-doc2md` 转 md）+ 可选测试案例 xlsx（截图来源）+ 可选参考样式手册（封面/修订记录/目录样式）
 **输出**：按需求点组织的 docx（每点"功能描述 + 操作方法"），附 QA 报告与待补截图清单
 
-与上游技能的关系：`req-doc2md`（需求文档 → md）→ 本技能（md + 测试案例 → 操作手册）。
+与上游技能的关系：`req-doc2md`（Word/PDF → md）→ 本技能（md 或独立 Excel + 测试案例 → 操作手册）。
 
 ## 一、输入参数（缺失先问用户，不得猜测）
 
 | 参数 | 必填 | 说明 |
 |---|---|---|
-| `requirement_doc` | 是 | 需求文档路径（原文 docx/pdf，由本技能调 req-doc2md 转换） |
+| `requirement_doc` | 是 | 需求文档路径（独立 xlsx/xls 或 md 直接读取，Word/PDF 调 req-doc2md 转换） |
 | `test_case` | 否 | 测试案例 xlsx；**有则取截图，无则全占位** |
 | `reference_manual` | 否 | 参考样式手册（企业封面/修订记录/目录）；默认用内置 corporate 样式 |
 | `project` / `version` / `output` | 是 | 项目名称（封面标题）、版本号、输出文件名 |
@@ -53,13 +53,16 @@ S6 多本整合：仅 merge（含"整合版 vnext"）执行；single / 单本 vn
 
 ### S0 · 输入盘点
 1. 确认上表参数；判定模式与阶段路由；
-2. 需求文档不是 md 时，先转换（依赖 req-doc2md skill）：
+2. 独立 Excel（.xlsx/.xls）默认直接读取原件，不要求 Markdown 或转换报告。完整分析时逐表核对数据范围和记录数，包含隐藏工作表及隐藏行列，检查合并区域、批注、样式、公式与缓存值及相关图片。分批分析后核对覆盖范围，以工作表名和单元格地址标注来源。工具无法读取的内容须说明。仅 Word/PDF 执行以下转换。
    ```bash
    python ~/.claude/skills/req-doc2md/scripts/req-doc2md.py "<需求.docx>"
    ```
 3. 与用户确认：项目名、版本、输出名、样式（simple/corporate）、需求点拆分粒度。
 
 ### S1 · 需求点解析
+独立 Excel 按工作表和业务编号提取需求点，记录来源单元格，跳过 outline 命令及 4.x 章节筛选，直接结合测试案例填写 manifest.requirement_points。
+
+Markdown 输入执行以下命令。
 ```bash
 python scripts/manual.py outline "<需求.md>" --json <work>/outline.json --points
 ```
@@ -151,7 +154,7 @@ merge.json 关键字段见 `templates/example-merge.json`：`sources`（顺序�
 
 ## 八、依赖
 
-- `req-doc2md` skill（需求文档转 md）
+- `req-doc2md` skill（仅 Word/PDF 转 md）
 - Python 包：`pip install -r scripts/requirements.txt`（python-docx / openpyxl / Pillow / pypdfium2 / pywin32）
 - Word（可选）：用于目录域更新与 PDF 导出；无 Word 时 `verify --no-word`
 

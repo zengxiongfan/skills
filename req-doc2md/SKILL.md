@@ -1,6 +1,6 @@
 ---
 name: req-doc2md
-description: "Convert software requirement documents (doc/docx/xlsx/xls/pdf, including nested OLE Excel/Word attachments and merged-cell tables) into LLM-readable Markdown plus navigable indexes (manifest/outline/tables/attachments). TRIGGER when 用户要求读取或转换需求文档、需求评审、工作量评估前置、docx 内嵌 Excel/Word 附件、合并单元格/多级表头表格、文档结构化索引；also when an AI needs to read a .docx/.doc/.xlsx/.xls/.pdf requirement document before analysis."
+description: "Convert software requirement documents (doc/docx/xlsx/xls/pdf, including nested OLE Excel/Word attachments and merged-cell tables) into LLM-readable Markdown plus navigable indexes (manifest/outline/tables/attachments). 用于读取 Word/PDF 需求文档、提取内嵌附件、按需转换 Excel 或生成归档索引。独立 Excel 默认直读，普通阅读、评审、估算和设计无需触发转换。"
 metadata:
   short-description: Requirement docs to Markdown + indexes
 ---
@@ -16,12 +16,14 @@ metadata:
 
 ## 何时使用
 
-- 用户要求读取、分析、评审需求文档（doc/docx/xlsx/xls/pdf）。
-- 下游技能（需求评审、工作量评估、改造点拆分）需要先解析需求文档。
-- 文档里可能有「插入对象」形式的 Excel/Word 附件，或大量字段定义表、接口参数表、权限矩阵。
+- 用户要求读取、分析、评审 Word/PDF 需求文档，或明确要求转换 Excel、为知识库生成 Markdown。
+- 下游技能需要解析 Word/PDF 需求文档。
+- Word 文档里可能有「插入对象」形式的 Excel/Word 附件，或大量字段定义表、接口参数表、权限矩阵。
 - 需要把需求原文转成可引用、可追溯的 Markdown。
 
 ## 何时不要用
+
+- 独立 Excel（.xlsx/.xls）默认直接读取原件，不要求 Markdown 或转换报告。完整分析时逐表核对数据范围和记录数，包含隐藏工作表及隐藏行列，检查合并区域、批注、样式、公式与缓存值及相关图片。分批分析后核对覆盖范围，以工作表名和单元格地址标注来源。工具无法读取的内容须说明。此路径跳过下文的转换产物读取和质量门。Word 内嵌 Excel 仍按附件规则处理。
 
 - 扫描版 PDF（没有文本层）：先 OCR，再转。
 - 加密文档：先解密。
