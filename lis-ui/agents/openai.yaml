@@ -1,0 +1,4 @@
+interface:
+  display_name: "LIS核心系统操作助手"
+  short_description: "操作本地或远端LIS核心系统（出单、理赔、保全），复用通用交互经验"
+  default_prompt: "使用 $lis-ui 操作指定环境的 LIS 核心系统（出单、理赔、保全），先识别当前页面，再按已验证的交互方法执行并检查结果。"

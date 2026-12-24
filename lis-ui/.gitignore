@@ -1,0 +1,24 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local credentials and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Browser session output and local evidence
+artifacts/
+*.log
+*.har
+playwright-report/
+test-results/
+
+
+# Runtime artifacts and raw historical materials never belong to the skill.
+/evidence/
+/references/history/

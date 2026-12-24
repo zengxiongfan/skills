@@ -1,0 +1,341 @@
+{
+  "definition": "Curated interaction knowledge checklist. Historical documented samples are not current test passes; raw evidence and discovered page instances belong to task workspaces.",
+  "families": [
+    {
+      "key": "frames",
+      "name": "多层 frame 识别与跨框架读取",
+      "state": "documented",
+      "evidence": [],
+      "note": "已读取登录后全部子框架；发现首页子框架 404",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "menu",
+      "name": "多级菜单与参数化入口",
+      "state": "documented",
+      "evidence": [],
+      "note": "多级菜单导航至五个出单入口，保留参数和业务节点编号",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "text",
+      "name": "文本输入、替换、清空",
+      "state": "documented",
+      "evidence": [],
+      "note": "保单条件输入、清空、重新进入与重复填写",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "textarea",
+      "name": "多行文本",
+      "state": "documented",
+      "evidence": [],
+      "note": "保险套餐页面多行文本输入并读取换行内容",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "select",
+      "name": "原生下拉选择",
+      "state": "documented",
+      "evidence": [],
+      "note": "GAAP=201、productType=HLA",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "code",
+      "name": "代码选择、编码名称回填",
+      "state": "documented",
+      "evidence": [],
+      "note": "补充 UAT 名称在前/编码另存的反向映射；实际选项点击避免 Enter 回焦后 keyup 再次清空，按实际字段映射核对。",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "dependent",
+      "name": "字段/表单联动",
+      "state": "documented",
+      "evidence": [],
+      "note": "除查询模式联动外，UAT 无扫描录入实测省市区与职业三级选择、同住所复制、关系显隐与证件长期联动。",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "date_blur",
+      "name": "日期失焦格式化",
+      "state": "documented",
+      "evidence": [],
+      "note": "19900102失焦变为1990-01-02",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "calendar_day",
+      "name": "日历选日",
+      "state": "documented",
+      "evidence": [],
+      "note": "内嵌日历选择15回填1990-01-15",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "calendar_month_year",
+      "name": "日历跨年月",
+      "state": "documented",
+      "evidence": [],
+      "note": "使用日历箭头从1990年1月切换至1991年2月，选择15并核对回填1991-02-15",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "datetime",
+      "name": "含时分秒日期",
+      "state": "not_executed",
+      "evidence": []
+    },
+    {
+      "key": "alert",
+      "name": "原生 alert 读取处理",
+      "state": "documented",
+      "evidence": [],
+      "note": "空条件、不存在保单、不存在客户的提示均已读取并关闭；2026-11-10 UAT 另读取投保单号不一致、未选记录、空保单号、未知工号等校验提示，并确认点击 completed 仍需读 dialogs。",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "confirm",
+      "name": "原生 confirm 分支",
+      "state": "documented",
+      "evidence": [],
+      "historicalState": "verified",
+      "note": "UAT 无扫描录入被保人重置：取消保留临时输入，确认清空编辑区，已保存列表记录保持。",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "prompt",
+      "name": "原生 prompt 输入",
+      "state": "not_executed",
+      "evidence": []
+    },
+    {
+      "key": "popup",
+      "name": "新窗口与窗口内框架",
+      "state": "documented",
+      "evidence": [],
+      "note": "新窗口内部独立VD/EX/fraInterface；2026-11-10 UAT 另见命名窗口复用当前页导航（人工核保“投保单明细查询”），open_window 返回 reused=true 且原页被替换。",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "named_window",
+      "name": "命名窗口复用",
+      "state": "documented",
+      "evidence": [],
+      "note": "贷款按钮复用window1，既有窗口实际导航为AutoPaymentInfoMain",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "nested_window",
+      "name": "连续多层窗口",
+      "state": "documented",
+      "evidence": [],
+      "note": "根保单页→贷款窗口→利率窗口，关闭内层后原贷款窗口仍保留原保单号",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "grid_select",
+      "name": "表格单选回填",
+      "state": "documented",
+      "evidence": [],
+      "note": "AgentGrid勾选行单选按钮，返回原页并核对编码一致",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "sensitive_reveal",
+      "name": "敏感信息显示与审计提示",
+      "state": "documented",
+      "evidence": [],
+      "note": "2026-11-10 UAT：查询页显示证件号码后立即去掩码，并出现含账号/时间的审计消息；明细页同按钮只产生审计、字段仍掩码。",
+      "historicalState": "verified",
+      "reference": "references/interactions.md"
+    },
+    {
+      "key": "grid_pagination",
+      "name": "表格分页",
+      "state": "documented",
+      "evidence": [],
+      "note": "业务员查询下一页/首页往返并核对行数据变化；2026-11-10 UAT 另实测工作池 SortPage.gotoPage 与 turnPage.nextPage 两种分页，10 行/页，翻页后核对首行与页码。",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "grid_edit",
+      "name": "表格单元格编辑",
+      "state": "documented",
+      "evidence": [],
+      "note": "RiskCodeGrid第二行输入临时文本并从实际行读取",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "grid_add_delete",
+      "name": "表格增删行",
+      "state": "documented",
+      "evidence": [],
+      "note": "原生加减按钮，行数1→2→1，无业务保存",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "grid_check_all",
+      "name": "表格多选/全选",
+      "state": "documented",
+      "evidence": [],
+      "note": "主险带出4行责任，全选与取消后分别核对全部行勾选状态",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "grid_sort",
+      "name": "表格排序",
+      "state": "documented",
+      "evidence": [],
+      "note": "实际查询后的AgentGrid点击业务员编码表头，核对行值按编码排列；未查询绑定的配置表提示请先查询，未把该提示误算为排序成功",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "grid_scroll",
+      "name": "长表横向滚动",
+      "state": "documented",
+      "evidence": [],
+      "note": "原生wheel未推动外层容器时转为element.scrollBy，核对实际scrollLeft>0；已在安装版本16步场景中通过",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "grid_inline_code",
+      "name": "表格内代码选择联动",
+      "state": "documented",
+      "evidence": [],
+      "note": "已在38行保险计划要素表中选择是否固定N，并验证要素值12345.67；同一记录的配置表排序校验失败保持原证据，不将整段标为通过",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "collapse",
+      "name": "区域折叠展开",
+      "state": "documented",
+      "evidence": [],
+      "note": "业务员查询结果区域折叠后展开",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "checkbox_radio",
+      "name": "复选与单选控件",
+      "state": "documented",
+      "evidence": [],
+      "note": "复选框勾选/取消，另在导入报表验证号码类型单选",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "upload_validation",
+      "name": "文件选择与格式校验",
+      "state": "documented",
+      "evidence": [],
+      "note": "未选文件/非法txt类型分别返回明确alert",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "upload_parse",
+      "name": "真实 multipart 上传、解析、回调",
+      "state": "documented",
+      "evidence": [],
+      "note": "单行xls经过multipart、POI解析、afterSaveSubmit回调及importIdnosStr回填",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "download_template",
+      "name": "模板下载",
+      "state": "documented",
+      "evidence": [],
+      "note": "真实模板下载且已用xlrd读取表头",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "download_export",
+      "name": "查询结果导出及文件内容核对",
+      "state": "documented",
+      "evidence": [],
+      "note": "真实导出xls为2行2列，表头及保单号与查询结果一致",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "html_message",
+      "name": "HTML 消息/进度窗口",
+      "state": "documented",
+      "evidence": [],
+      "historicalState": "verified",
+      "note": "UAT 实际申请与分区保存：进度窗关闭、结果窗出现；读取正文和确认按钮，成功消息也可 picture=C。",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "tabs",
+      "name": "页签切换",
+      "state": "documented",
+      "evidence": [],
+      "historicalState": "verified",
+      "note": "无扫描录入滑动视图往返并核对未保存字段；非活动 iframe 仍保留，按视口与裁剪区辨识，业务数据完整性另行判定。",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "keyboard",
+      "name": "键盘快捷操作",
+      "state": "documented",
+      "evidence": [],
+      "historicalState": "verified",
+      "note": "人工核保与核保任务分配实测键盘触发异步列表，明确选项后核对编码与名称。",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "print",
+      "name": "打印预览/文件",
+      "state": "not_executed",
+      "evidence": []
+    },
+    {
+      "key": "session_recovery",
+      "name": "会话失效与登录恢复",
+      "state": "documented",
+      "evidence": [],
+      "note": "真实退出后重新登录，重建菜单引用并核对登录状态，不重放业务动作；安装验证另遇真实过期后恢复再跑通",
+      "historicalState": "verified",
+      "reference": "references/validation.md"
+    },
+    {
+      "key": "tree",
+      "name": "业务树选择/展开",
+      "state": "documented",
+      "evidence": [],
+      "historicalState": "verified",
+      "note": "历史 UAT 样本已验证树折叠/展开/叶节点选中；用户随后排除影像件随动模块，不继续该模块。",
+      "reference": "references/validation.md"
+    }
+  ],
+  "instances": [],
+  "pageInventoryPolicy": "Regenerate per task with coverage_registry.py build; do not store generated page inventories in the skill.",
+  "declaredTarget": "All interaction forms require real-page verification for acceptance; historical summaries alone do not establish 100%."
+}

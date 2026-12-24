@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIS-UI｜LIS 核心系统智能操作助手</title>
+<style>
+:root { color-scheme: light; --ink:#1e2e3a; --muted:#586a74; --line:#dbe3e4; --blue:#244e5e; --paper:#fff; --bg:#f2f5f4; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif; font-size:15px; line-height:1.7; }
+.layout { max-width:1190px; margin:42px auto; padding:0 20px; display:grid; grid-template-columns:minmax(0,1fr) 176px; gap:30px; align-items:start; }
+article { grid-column:1; grid-row:1; min-width:0; padding:48px 54px 40px; background:var(--paper); }
+.contents { grid-column:2; grid-row:1; position:sticky; top:38px; padding:13px 0 12px 20px; border-left:1px solid #cbd7d7; }
+.contents strong { display:block; color:var(--ink); font-size:13px; margin-bottom:10px; }
+.contents a { display:block; padding:5px 0; color:var(--muted); font-size:13px; text-decoration:none; }
+.contents a:hover, .contents a:focus-visible { color:var(--blue); text-decoration:underline; }
+.eyebrow { margin:0 0 12px; color:var(--blue); font-size:12px; font-weight:700; letter-spacing:.12em; }
+h1 { margin:0; font-size:clamp(28px,4vw,36px); line-height:1.3; letter-spacing:.02em; }
+.intro { margin:15px 0 0; color:#40545f; font-size:17px; }
+.scope, .note { color:var(--muted); font-size:13px; }
+.scope { margin:15px 0 0; }
+section { margin-top:36px; scroll-margin-top:28px; }
+h2 { display:flex; align-items:baseline; gap:12px; margin:0 0 15px; font-size:19px; line-height:1.4; }
+h2 span { color:#8b9ba0; font-size:12px; font-weight:600; letter-spacing:.08em; }
+h3 { margin:0 0 8px; color:var(--blue); font-size:14px; }
+p { margin:0; }
+.flow { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.step { min-width:0; padding:15px 8px 15px 0; }
+.step + .step { padding-left:15px; border-left:1px solid var(--line); }
+.step strong, .capability strong { display:block; font-size:15px; }
+.step small { display:block; margin-top:3px; color:var(--muted); font-size:13px; line-height:1.6; }
+.capabilities { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.capability p { margin:4px 0 0; color:var(--muted); font-size:14px; }
+.mechanisms { display:grid; gap:8px; }
+.mechanism { display:grid; grid-template-columns:84px 1fr; gap:12px; padding-bottom:8px; border-bottom:1px solid #edf1f0; }
+.mechanism p { color:var(--muted); font-size:14px; }
+.section-lead { margin:-5px 0 18px; color:var(--muted); font-size:13px; }
+.group { margin:22px 0 0; }
+.group h3 { padding-bottom:6px; border-bottom:1px solid var(--line); }
+.items { list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:26px; row-gap:0; padding:0; margin:0; }
+.items li { min-width:0; padding:7px 0; border-bottom:1px solid #edf1f0; font-size:14px; line-height:1.6; }
+.items strong { font-weight:600; }
+.items small { display:block; color:var(--muted); font-size:12px; line-height:1.55; }
+code { margin-left:8px; color:#315562; font-family:Consolas,"Courier New",monospace; font-size:14px; font-weight:600; overflow-wrap:anywhere; }
+.note { margin-top:16px; }
+.pending { padding:13px 16px; margin-top:22px; background:#f3f6f5; color:#52656a; font-size:13px; }
+.pending strong { color:var(--ink); }
+:is(#experience, #operations) .items li { position:relative; cursor:help; }
+:is(#experience, #operations) .items li:focus-visible { outline:2px solid #719ca2; outline-offset:2px; }
+.detail-tip { position:absolute; top:calc(100% + 5px); left:var(--tip-shift, 0px); z-index:10; width:min(340px, calc(100vw - 68px)); padding:11px 14px; border:1px solid #cfdddd; border-radius:4px; background:#fff; box-shadow:0 8px 24px rgba(30,58,63,.14); color:#344c55; font-size:13px; line-height:1.7; font-weight:400; opacity:0; visibility:hidden; transform:translateY(-5px); transition:opacity .18s ease, transform .18s ease, visibility 0s linear .18s; pointer-events:none; }
+:is(#experience, #operations) .items li[data-tip-side="above"] .detail-tip { top:auto; bottom:calc(100% + 5px); transform:translateY(5px); }
+:is(#experience, #operations) .items li:hover .detail-tip, :is(#experience, #operations) .items li:focus .detail-tip { opacity:1; visibility:visible; transform:translateY(0); transition-delay:0s; }
+@media (prefers-reduced-motion:reduce) { .detail-tip { transition:none; } }
+@media (max-width:900px) {
+  .layout { display:flex; flex-direction:column; margin:0 auto; gap:0; padding:0; }
+  .contents { order:0; position:static; width:100%; padding:16px 24px; border:0; background:#e9f0ee; }
+  .contents strong { display:inline; margin-right:10px; }
+  .contents a { display:inline-block; margin-right:14px; }
+  article { order:1; width:100%; padding:36px 26px; }
+}
+@media (max-width:540px) {
+  .flow { grid-template-columns:1fr 1fr; }
+  .step:nth-child(3) { border-left:0; border-top:1px solid var(--line); padding-left:0; }
+  .step:nth-child(4) { border-top:1px solid var(--line); }
+  .capabilities, .items { grid-template-columns:1fr; gap:0; }
+  .capability + .capability { margin-top:14px; }
+  .mechanism { grid-template-columns:1fr; gap:2px; }
+}
+@media print {
+  @page { size:A4; margin:15mm; }
+  body { background:#fff; }
+  .layout { display:block; margin:0; padding:0; }
+  article { padding:0; }
+  .contents, .detail-tip { display:none; }
+  .group, .flow, .capability { break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="contents" aria-label="页面目录">
+  <strong>目录</strong>
+  <a href="#flow">工作流程</a>
+  <a href="#capabilities">能做什么</a>
+  <a href="#implementation">核心实现</a>
+  <a href="#operations">LIS CLI 指令 · 31</a>
+  <a href="#experience">交互经验 · 34</a>
+</nav>
+<article>
+<header>
+  <p class="eyebrow">LIS-UI · AI 操作技能</p>
+  <h1>LIS 核心系统智能操作助手</h1>
+  <p class="intro">LIS-UI 根据自然语言指令，在浏览器中定位页面、执行操作，并核对页面反馈。</p>
+  <p class="scope">适用范围：出单、保全、理赔｜支持本地及远端环境</p>
+</header>
+
+<section id="flow" aria-labelledby="flow-title">
+  <h2 id="flow-title"><span>01</span>工作流程</h2>
+  <div class="flow" aria-label="从业务指令到结果核对">
+    <div class="step"><strong>业务指令</strong><small>说明目标与条件</small></div>
+    <div class="step"><strong>识别页面</strong><small>定位菜单、窗口和控件</small></div>
+    <div class="step"><strong>执行操作</strong><small>调用通用交互能力</small></div>
+    <div class="step"><strong>核对结果</strong><small>读取反馈并记录过程</small></div>
+  </div>
+</section>
+
+<section id="capabilities" aria-labelledby="ability-title">
+  <h2 id="ability-title"><span>02</span>能做什么</h2>
+  <div class="capabilities">
+    <div class="capability"><strong>找页面</strong><p>根据菜单路径进入功能，识别多层框架和弹出窗口。</p></div>
+    <div class="capability"><strong>做操作</strong><p>填写表单、选择代码和日期、操作表格及文件。</p></div>
+    <div class="capability"><strong>看结果</strong><p>检查字段回填、页面提示和查询结果，保留操作记录。</p></div>
+  </div>
+</section>
+
+<section id="implementation" aria-labelledby="method-title">
+  <h2 id="method-title"><span>03</span>核心能力如何实现</h2>
+  <div class="mechanisms">
+    <div class="mechanism"><strong>操作封装</strong><p>LIS CLI 提供操作入口，底层驱动通过 OP 适配代码选择、表格、日历、窗口等前端交互。</p></div>
+    <div class="mechanism"><strong>经验沉淀</strong><p>复用已验证的定位、等待、回填和恢复方法，适用于同类控件。</p></div>
+    <div class="mechanism"><strong>状态核验</strong><p>保持浏览器会话，按页面状态等待和检查；遇到卡点可结合源码、知识库定位。</p></div>
+  </div>
+</section>
+
+<section id="operations" aria-labelledby="operations-title">
+  <h2 id="operations-title"><span>04</span>LIS CLI 操作指令：31 个 OP</h2>
+  <p class="section-lead">LIS CLI 是调用入口；以下按底层驱动中可调用的独立 OP 统计。鼠标停留或键盘聚焦某项，可查看详细说明。</p>
+  <div class="group"><h3>页面定位与读取 · 6 个</h3><ul class="items">
+    <li data-op="menu_search" tabindex="0" aria-describedby="op-tip-menu_search"><strong>搜索菜单</strong><code>menu_search</code><small>按关键字查找入口</small><span class="detail-tip" role="tooltip" id="op-tip-menu_search">按关键字匹配当前会话的菜单名称、路径、编号和地址，返回候选入口供进一步定位。</span></li>
+    <li data-op="menu" tabindex="0" aria-describedby="op-tip-menu"><strong>进入菜单</strong><code>menu</code><small>按菜单编号打开页面</small><span class="detail-tip" role="tooltip" id="op-tip-menu">按菜单业务编号逐层点击菜单，并等待目标页面加载，具体操作范围遵循当前任务要求。</span></li>
+    <li data-op="pages" tabindex="0" aria-describedby="op-tip-pages"><strong>查看窗口</strong><code>pages</code><small>列出窗口及其框架</small><span class="detail-tip" role="tooltip" id="op-tip-pages">列出当前会话中的窗口，包括窗口编号、是否关闭、页面地址及内部框架。</span></li>
+    <li data-op="inspect" tabindex="0" aria-describedby="op-tip-inspect"><strong>查看页面</strong><code>inspect</code><small>读取控件、字段和框架</small><span class="detail-tip" role="tooltip" id="op-tip-inspect">读取指定页面及框架的结构、字段、控件和事件，帮助确定下一步操作的位置。</span></li>
+    <li data-op="eval" tabindex="0" aria-describedby="op-tip-eval"><strong>读取页面状态</strong><code>eval</code><small>在页面中执行指定脚本</small><span class="detail-tip" role="tooltip" id="op-tip-eval">在指定页面框架执行 JavaScript，可用于读取页面状态、检查结构或辅助诊断。</span></li>
+    <li data-op="explain" tabindex="0" aria-describedby="op-tip-explain"><strong>查看控件事件</strong><code>explain</code><small>了解控件触发的处理逻辑</small><span class="detail-tip" role="tooltip" id="op-tip-explain">读取控件实际绑定的事件、相关处理函数及表单信息，帮助理解点击后的行为。</span></li>
+  </ul></div>
+  <div class="group"><h3>基础页面操作 · 9 个</h3><ul class="items">
+    <li data-op="click" tabindex="0" aria-describedby="op-tip-click"><strong>点击</strong><code>click</code><small>点击页面控件</small><span class="detail-tip" role="tooltip" id="op-tip-click">通过浏览器点击指定控件，支持指定鼠标按钮；执行后需结合页面反馈判断结果。</span></li>
+    <li data-op="dblclick" tabindex="0" aria-describedby="op-tip-dblclick"><strong>双击</strong><code>dblclick</code><small>双击打开控件或选项</small><span class="detail-tip" role="tooltip" id="op-tip-dblclick">双击指定控件，适用于需要双击打开的选择框或页面入口。</span></li>
+    <li data-op="fill" tabindex="0" aria-describedby="op-tip-fill"><strong>填写文本</strong><code>fill</code><small>输入或替换字段内容</small><span class="detail-tip" role="tooltip" id="op-tip-fill">清空并填写目标输入框；必要时转移焦点，再读取实际值和联动结果。</span></li>
+    <li data-op="press" tabindex="0" aria-describedby="op-tip-press"><strong>按键</strong><code>press</code><small>发送回车、Tab 等按键</small><span class="detail-tip" role="tooltip" id="op-tip-press">向指定控件发送按键，例如回车或 Tab，以触发页面已有的键盘交互。</span></li>
+    <li data-op="focus" tabindex="0" aria-describedby="op-tip-focus"><strong>聚焦</strong><code>focus</code><small>将焦点移到指定控件</small><span class="detail-tip" role="tooltip" id="op-tip-focus">将输入焦点移到指定控件，可用于触发焦点相关交互或准备键盘输入。</span></li>
+    <li data-op="hover" tabindex="0" aria-describedby="op-tip-hover"><strong>鼠标悬停</strong><code>hover</code><small>将鼠标移至目标位置</small><span class="detail-tip" role="tooltip" id="op-tip-hover">将鼠标移到指定控件上，可用于显示需要悬停才能出现的页面内容。</span></li>
+    <li data-op="scroll" tabindex="0" aria-describedby="op-tip-scroll"><strong>滚动</strong><code>scroll</code><small>滚动页面或表格区域</small><span class="detail-tip" role="tooltip" id="op-tip-scroll">滚动指定区域并记录前后位置；横向滚动未生效时可改为滚动实际容器。</span></li>
+    <li data-op="select" tabindex="0" aria-describedby="op-tip-select"><strong>选择下拉项</strong><code>select</code><small>操作标准下拉框</small><span class="detail-tip" role="tooltip" id="op-tip-select">从标准下拉框选择指定值，并触发浏览器的选择事件；联动结果仍需核对。</span></li>
+    <li data-op="check" tabindex="0" aria-describedby="op-tip-check"><strong>勾选或取消</strong><code>check</code><small>操作单选、复选控件</small><span class="detail-tip" role="tooltip" id="op-tip-check">勾选或取消复选框，也可选择单选控件；随后可读取实际选中状态。</span></li>
+  </ul></div>
+  <div class="group"><h3>LIS 前端控件 · 3 个</h3><ul class="items">
+    <li data-op="code" tabindex="0" aria-describedby="op-tip-code"><strong>选择代码</strong><code>code</code><small>选择代码项并核对回填</small><span class="detail-tip" role="tooltip" id="op-tip-code">打开当前字段的代码列表并选择实际选项，按绑定关系核对编码和名称回填。若页面重绘，应先重新读取当前行。</span></li>
+    <li data-op="calendar_day" tabindex="0" aria-describedby="op-tip-calendar_day"><strong>日历选日</strong><code>calendar_day</code><small>从日历选择当前显示月份的日期</small><span class="detail-tip" role="tooltip" id="op-tip-calendar_day">点击输入框旁的日历，在当前显示月份中选择指定日期，并检查输入框回填。</span></li>
+    <li data-op="grid_select" tabindex="0" aria-describedby="op-tip-grid_select"><strong>表格选行</strong><code>grid_select</code><small>勾选表格行并检查选中状态</small><span class="detail-tip" role="tooltip" id="op-tip-grid_select">点击表格行内的单选控件，并通过表格选中状态核对目标行是否选中。</span></li>
+  </ul></div>
+  <div class="group"><h3>窗口与文件 · 5 个</h3><ul class="items">
+    <li data-op="open_window" tabindex="0" aria-describedby="op-tip-open_window"><strong>打开业务窗口</strong><code>open_window</code><small>识别新开或复用的窗口</small><span class="detail-tip" role="tooltip" id="op-tip-open_window">点击或双击控件，识别新窗口或重新导航的已有窗口，返回窗口编号和地址。</span></li>
+    <li data-op="popup" tabindex="0" aria-describedby="op-tip-popup"><strong>捕获新窗口</strong><code>popup</code><small>等待点击后出现的新窗口</small><span class="detail-tip" role="tooltip" id="op-tip-popup">点击或双击控件并等待一个新弹窗，返回新窗口编号和地址。</span></li>
+    <li data-op="close_page" tabindex="0" aria-describedby="op-tip-close_page"><strong>关闭窗口</strong><code>close_page</code><small>关闭指定页面窗口</small><span class="detail-tip" role="tooltip" id="op-tip-close_page">关闭指定页面窗口，适用于结束弹窗并返回上一级页面。</span></li>
+    <li data-op="file" tabindex="0" aria-describedby="op-tip-file"><strong>选择文件</strong><code>file</code><small>设置文件输入框，上传结果需另行核对</small><span class="detail-tip" role="tooltip" id="op-tip-file">把本地文件设置到页面文件输入框；后续上传动作及解析结果需要另行执行和核对。</span></li>
+    <li data-op="download" tabindex="0" aria-describedby="op-tip-download"><strong>下载文件</strong><code>download</code><small>保存下载文件并记录大小与校验值</small><span class="detail-tip" role="tooltip" id="op-tip-download">触发页面下载并保存文件，同时记录文件名、大小和校验值，便于后续检查。</span></li>
+  </ul></div>
+  <div class="group"><h3>结果核验与会话 · 8 个</h3><ul class="items">
+    <li data-op="wait" tabindex="0" aria-describedby="op-tip-wait"><strong>等待状态</strong><code>wait</code><small>等待页面满足指定条件</small><span class="detail-tip" role="tooltip" id="op-tip-wait">等待指定的页面状态条件成立，或在超时后返回结果，避免页面尚未就绪就继续操作。</span></li>
+    <li data-op="verify" tabindex="0" aria-describedby="op-tip-verify"><strong>核对结果</strong><code>verify</code><small>检查字段、文本或控件状态</small><span class="detail-tip" role="tooltip" id="op-tip-verify">核对字段值、文本、数量、可见性或勾选状态，检查实际结果是否符合条件。</span></li>
+    <li data-op="evidence" tabindex="0" aria-describedby="op-tip-evidence"><strong>保存证据</strong><code>evidence</code><small>保存页面快照和截图</small><span class="detail-tip" role="tooltip" id="op-tip-evidence">为当前未关闭的窗口保存结构快照和截图，便于还原操作现场。</span></li>
+    <li data-op="responses" tabindex="0" aria-describedby="op-tip-responses"><strong>查看响应</strong><code>responses</code><small>查看近期网络响应状态</small><span class="detail-tip" role="tooltip" id="op-tip-responses">查看近期网络响应的地址、状态等记录，用于辅助判断请求是否返回。</span></li>
+    <li data-op="response_body" tabindex="0" aria-describedby="op-tip-response_body"><strong>读取响应内容</strong><code>response_body</code><small>查看指定响应的正文</small><span class="detail-tip" role="tooltip" id="op-tip-response_body">按地址匹配近期响应，读取并保存响应正文，辅助定位页面回调或错误。</span></li>
+    <li data-op="recover" tabindex="0" aria-describedby="op-tip-recover"><strong>恢复会话</strong><code>recover</code><small>保存现场并打开入口</small><span class="detail-tip" role="tooltip" id="op-tip-recover">先保存当前现场并重新打开入口；登录通过普通填写、点击完成，菜单按当前页面读取，不重放业务操作。</span></li>
+    <li data-op="set_output" tabindex="0" aria-describedby="op-tip-set_output"><strong>切换记录目录</strong><code>set_output</code><small>保留会话并更换证据目录</small><span class="detail-tip" role="tooltip" id="op-tip-set_output">切换会话日志、截图和下载文件的保存目录，同时保留当前浏览器会话。</span></li>
+    <li data-op="close" tabindex="0" aria-describedby="op-tip-close"><strong>结束会话</strong><code>close</code><small>关闭驱动和浏览器</small><span class="detail-tip" role="tooltip" id="op-tip-close">保存当前会话记录并结束驱动，同时关闭由该驱动启动的浏览器。</span></li>
+  </ul></div>
+  <p class="note">另有启动、状态查询、反馈读取等命令行入口；对上述操作的快捷调用不重复计数。</p>
+</section>
+
+<section id="experience" aria-labelledby="experience-title">
+  <h2 id="experience-title"><span>05</span>交互经验：34 类</h2>
+  <p class="section-lead">按技能的交互类型清单统计。鼠标停留或键盘聚焦某一项，可查看具体做法。</p>
+  <div class="group"><h3>页面结构与导航 · 8 类</h3><ul class="items">
+    <li data-exp="frames" tabindex="0" aria-describedby="tip-frames"><strong>多层框架</strong><small>识别并读取真正的业务页面</small><span class="detail-tip" role="tooltip" id="tip-frames">逐层读取页面框架；多个同名框架同时存在时，结合当前位置和可见范围找到实际操作区。</span></li>
+    <li data-exp="menu" tabindex="0" aria-describedby="tip-menu"><strong>多级菜单</strong><small>按菜单路径和参数进入页面</small><span class="detail-tip" role="tooltip" id="tip-menu">从实时菜单获取路径与业务编号，保留跳转参数；菜单显示顺序变化时，重新定位目标。</span></li>
+    <li data-exp="popup" tabindex="0" aria-describedby="tip-popup"><strong>新窗口</strong><small>识别新窗口及其中的框架</small><span class="detail-tip" role="tooltip" id="tip-popup">触发控件后识别新窗口，再读取窗口内的框架和控件，不沿用原窗口的位置。</span></li>
+    <li data-exp="named_window" tabindex="0" aria-describedby="tip-named_window"><strong>窗口复用</strong><small>识别已有窗口再次被打开</small><span class="detail-tip" role="tooltip" id="tip-named_window">记录操作前后的窗口地址和导航状态，识别被重新使用的窗口，避免误认为没有打开。</span></li>
+    <li data-exp="nested_window" tabindex="0" aria-describedby="tip-nested_window"><strong>多层窗口</strong><small>在连续弹出的窗口之间切换</small><span class="detail-tip" role="tooltip" id="tip-nested_window">逐层识别窗口及其页面，完成内层操作后返回上一层，核对原页面数据是否保留。</span></li>
+    <li data-exp="tabs" tabindex="0" aria-describedby="tip-tabs"><strong>页签与滑动视图</strong><small>区分当前页面和未关闭的其他页面</small><span class="detail-tip" role="tooltip" id="tip-tabs">切换后检查当前视图的位置与页面内容；非活动页面可能仍在文档中，不能只按名称判断。</span></li>
+    <li data-exp="tree" tabindex="0" aria-describedby="tip-tree"><strong>树形控件</strong><small>展开、收起并选择节点</small><span class="detail-tip" role="tooltip" id="tip-tree">使用树节点自身的展开和选择控件，操作后检查节点状态与选中结果。</span></li>
+    <li data-exp="collapse" tabindex="0" aria-describedby="tip-collapse"><strong>区域折叠</strong><small>展开或收起页面中的内容区</small><span class="detail-tip" role="tooltip" id="tip-collapse">点击对应区域的展开或收起控件，再检查内容区是否按预期显示或隐藏。</span></li>
+  </ul></div>
+  <div class="group"><h3>输入与选择 · 10 类</h3><ul class="items">
+    <li data-exp="text" tabindex="0" aria-describedby="tip-text"><strong>文本输入</strong><small>填写、替换和清空字段</small><span class="detail-tip" role="tooltip" id="tip-text">使用输入控件替换或清空原值，完成后读取字段当前内容，确认输入真正生效。</span></li>
+    <li data-exp="textarea" tabindex="0" aria-describedby="tip-textarea"><strong>多行文本</strong><small>输入并核对多行内容</small><span class="detail-tip" role="tooltip" id="tip-textarea">在多行输入框中保留换行进行填写，再读取完整文本，确认内容一致。</span></li>
+    <li data-exp="select" tabindex="0" aria-describedby="tip-select"><strong>标准下拉框</strong><small>选择选项并检查联动</small><span class="detail-tip" role="tooltip" id="tip-select">选择标准下拉项并触发页面联动，然后同时检查选中值和相关字段变化。</span></li>
+    <li data-exp="code" tabindex="0" aria-describedby="tip-code"><strong>代码选择与回填</strong><small>核对编码、名称及实际绑定字段</small><span class="detail-tip" role="tooltip" id="tip-code">双击打开属于当前字段的代码列表，点击实际选项；按真实绑定关系核对编码和名称。</span></li>
+    <li data-exp="dependent" tabindex="0" aria-describedby="tip-dependent"><strong>字段联动</strong><small>检查选择后相关字段的变化</small><span class="detail-tip" role="tooltip" id="tip-dependent">按先后顺序选择上级和下级字段，等待列表刷新，并检查其他字段是否正确清空或回填。</span></li>
+    <li data-exp="date_blur" tabindex="0" aria-describedby="tip-date_blur"><strong>日期格式化</strong><small>输入后移开焦点以触发格式校验</small><span class="detail-tip" role="tooltip" id="tip-date_blur">输入日期后转移焦点，等待页面格式化与校验，再读取最终日期。</span></li>
+    <li data-exp="calendar_day" tabindex="0" aria-describedby="tip-calendar_day"><strong>日历选日</strong><small>选择日期并核对回填</small><span class="detail-tip" role="tooltip" id="tip-calendar_day">通过日历内容识别实际日历框架，点击目标日期后，检查输入框中的回填值。</span></li>
+    <li data-exp="calendar_month_year" tabindex="0" aria-describedby="tip-calendar_month_year"><strong>日历跨年月</strong><small>切换年份、月份后选择日期</small><span class="detail-tip" role="tooltip" id="tip-calendar_month_year">使用日历的年月切换控件，到达目标月份后选日，并核对最终日期。</span></li>
+    <li data-exp="checkbox_radio" tabindex="0" aria-describedby="tip-checkbox_radio"><strong>单选与复选</strong><small>勾选、取消并读取状态</small><span class="detail-tip" role="tooltip" id="tip-checkbox_radio">操作真实的单选或复选控件，分别核对勾选、取消和相关字段的联动状态。</span></li>
+    <li data-exp="keyboard" tabindex="0" aria-describedby="tip-keyboard"><strong>键盘交互</strong><small>触发异步选项并核对结果</small><span class="detail-tip" role="tooltip" id="tip-keyboard">输入或按键后等待当前字段的选项加载，再明确选择并核对结果，避免将列表出现误认作选择完成。</span></li>
+  </ul></div>
+  <div class="group"><h3>表格操作 · 8 类</h3><ul class="items">
+    <li data-exp="grid_select" tabindex="0" aria-describedby="tip-grid_select"><strong>选择表格行</strong><small>勾选实际行控件并核对选中</small><span class="detail-tip" role="tooltip" id="tip-grid_select">点击行内真正的单选控件，先核对选中行，再等待需要异步回填的详情就绪。</span></li>
+    <li data-exp="grid_pagination" tabindex="0" aria-describedby="tip-grid_pagination"><strong>表格分页</strong><small>翻页后核对数据变化</small><span class="detail-tip" role="tooltip" id="tip-grid_pagination">使用实际分页按钮切换页面，读取数据行确认内容已更新，必要时再返回原页。</span></li>
+    <li data-exp="grid_edit" tabindex="0" aria-describedby="tip-grid_edit"><strong>编辑单元格</strong><small>输入并读取表格中的值</small><span class="detail-tip" role="tooltip" id="tip-grid_edit">在可编辑单元格中输入，通过实际控件或表格数据读取结果；是否保存由当前任务决定。</span></li>
+    <li data-exp="grid_add_delete" tabindex="0" aria-describedby="tip-grid_add_delete"><strong>增删行</strong><small>增减前端行并检查行数</small><span class="detail-tip" role="tooltip" id="tip-grid_add_delete">通过表格自带按钮增减行，核对行数和原有数据；前端增删行与业务保存分别判断。</span></li>
+    <li data-exp="grid_check_all" tabindex="0" aria-describedby="tip-grid_check_all"><strong>多选与全选</strong><small>逐行核对选中与取消状态</small><span class="detail-tip" role="tooltip" id="tip-grid_check_all">使用表格的全选或多选控件，逐行检查选中与取消状态，确认动作完整生效。</span></li>
+    <li data-exp="grid_sort" tabindex="0" aria-describedby="tip-grid_sort"><strong>表格排序</strong><small>操作排序后检查数据顺序</small><span class="detail-tip" role="tooltip" id="tip-grid_sort">在可排序的结果表中点击表头，再读取多行数据，确认排列顺序发生预期变化。</span></li>
+    <li data-exp="grid_scroll" tabindex="0" aria-describedby="tip-grid_scroll"><strong>横向滚动</strong><small>滚动长表并确认位置变化</small><span class="detail-tip" role="tooltip" id="tip-grid_scroll">先执行滚轮操作；需要时滚动实际容器，并读取滚动位置确认表格确实移动。</span></li>
+    <li data-exp="grid_inline_code" tabindex="0" aria-describedby="tip-grid_inline_code"><strong>表格内代码选择</strong><small>处理单元格选择与联动；重绘后重新定位核对</small><span class="detail-tip" role="tooltip" id="tip-grid_inline_code">在单元格中选择实际选项并检查联动；若表格重绘，重新定位当前行并核对回填。</span></li>
+  </ul></div>
+  <div class="group"><h3>反馈、文件与恢复 · 8 类</h3><ul class="items">
+    <li data-exp="alert" tabindex="0" aria-describedby="tip-alert"><strong>提示框</strong><small>读取并处理系统提示</small><span class="detail-tip" role="tooltip" id="tip-alert">读取页面弹出的提示内容并处理提示框，根据文字判断下一步，而不只记录已点击。</span></li>
+    <li data-exp="confirm" tabindex="0" aria-describedby="tip-confirm"><strong>确认框</strong><small>按当前操作选择确认或取消</small><span class="detail-tip" role="tooltip" id="tip-confirm">针对当前授权动作选择确认或取消，读取提示并检查执行后的页面状态。</span></li>
+    <li data-exp="html_message" tabindex="0" aria-describedby="tip-html_message"><strong>进度与结果窗口</strong><small>等待处理结束并读取实际反馈</small><span class="detail-tip" role="tooltip" id="tip-html_message">等待进度窗口结束，读取随后出现的结果窗口正文；单靠窗口样式或地址参数无法判断成功。</span></li>
+    <li data-exp="upload_validation" tabindex="0" aria-describedby="tip-upload_validation"><strong>文件选择与格式校验</strong><small>检查未选择文件或格式错误的提示</small><span class="detail-tip" role="tooltip" id="tip-upload_validation">检查未选择文件或文件格式不合要求时的提示，确认页面校验确实生效。</span></li>
+    <li data-exp="upload_parse" tabindex="0" aria-describedby="tip-upload_parse"><strong>文件上传与回填</strong><small>核对上传解析和页面回调结果</small><span class="detail-tip" role="tooltip" id="tip-upload_parse">选择文件并执行上传后，继续检查解析响应、页面回调和字段回填，确认处理结果。</span></li>
+    <li data-exp="download_template" tabindex="0" aria-describedby="tip-download_template"><strong>下载模板</strong><small>检查文件存在及模板内容</small><span class="detail-tip" role="tooltip" id="tip-download_template">通过页面按钮下载模板，检查文件是否存在、大小是否正常，再读取内容核对。</span></li>
+    <li data-exp="download_export" tabindex="0" aria-describedby="tip-download_export"><strong>导出结果</strong><small>读取文件并与查询结果核对</small><span class="detail-tip" role="tooltip" id="tip-download_export">执行页面导出后读取实际文件，检查表头和内容是否与页面查询结果对应。</span></li>
+    <li data-exp="session_recovery" tabindex="0" aria-describedby="tip-session_recovery"><strong>会话恢复</strong><small>普通填写、点击登录，不重放业务操作</small><span class="detail-tip" role="tooltip" id="tip-session_recovery">会话失效时先保留现场，再通过普通填写、点击重新登录；菜单按当前页面读取，不重放业务动作。</span></li>
+  </ul></div>
+  <p class="pending"><strong>待实测 3 类：</strong>含时分秒的日期、输入型提示框、打印预览或文件。</p>
+  <p class="note">历史实测说明对应交互类型已有样本，不代表所有页面和业务状态均已验证。</p>
+</section>
+
+</article>
+</div>
+<script>
+(() => {
+  const items = document.querySelectorAll('#experience [data-exp], #operations [data-op]');
+  function placeTip(item) {
+    const tip = item.querySelector('.detail-tip');
+    const rect = item.getBoundingClientRect();
+    const spaceBelow = window.innerHeight - rect.bottom;
+    item.dataset.tipSide = spaceBelow < tip.offsetHeight + 12 && rect.top > spaceBelow ? 'above' : 'below';
+    const shift = Math.min(0, window.innerWidth - rect.left - tip.offsetWidth - 12);
+    tip.style.setProperty('--tip-shift', `${shift}px`);
+  }
+  items.forEach(item => {
+    item.addEventListener('pointerenter', () => placeTip(item));
+    item.addEventListener('focus', () => placeTip(item));
+  });
+  window.addEventListener('resize', () => {
+    const active = document.querySelector('#experience [data-exp]:hover, #experience [data-exp]:focus, #operations [data-op]:hover, #operations [data-op]:focus');
+    if (active) placeTip(active);
+  });
+})();
+</script>
+</body>
+</html>

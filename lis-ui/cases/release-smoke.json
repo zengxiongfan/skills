@@ -1,0 +1,21 @@
+{
+  "name": "installed-skill-release-smoke",
+  "steps": [
+    {"op":"menu","id":"3073"},
+    {"op":"fill","selector":"#ContNo","text":"AI_RELEASE_CHECK"},
+    {"op":"verify","checks":[{"selector":"#ContNo","equals":"AI_RELEASE_CHECK"}]},
+    {"op":"click","selector":"#querybutton"},
+    {"op":"code","selector":"#Sex","value":"0"},
+    {"op":"verify","checks":[{"selector":"#Sex","equals":"0"},{"selector":"#SexName","equals":"男"}]},
+    {"op":"fill","selector":"#firm","text":"19900102"},
+    {"op":"focus","selector":"#Telephone"},
+    {"op":"verify","checks":[{"selector":"#firm","equals":"1990-01-02"}]},
+    {"op":"calendar_day","selector":"#firm","day":15},
+    {"op":"verify","checks":[{"selector":"#firm","equals":"1990-01-15"}]},
+    {"op":"menu","id":"3007"},
+    {"op":"scroll","selector":"#spanPolGridDiv","x":300,"y":0},
+    {"op":"verify","checks":[{"expression":"document.querySelector('#spanPolGridDiv').scrollLeft>0","equals":true}]},
+    {"op":"menu","id":"2115"},
+    {"op":"explain","selector":"#uploadExcelData"}
+  ]
+}
