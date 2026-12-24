@@ -1,0 +1,52 @@
+{
+  "product": "PPLE014",
+  "name": "招商信诺稳享利两全保险（分红型）",
+  "riskType": "L",
+  "status": "usable",
+  "successCount": 3,
+  "failureCount": 0,
+  "plans": {
+    "-": {
+      "status": "usable",
+      "successCount": 3,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16（试算）",
+      "params": {
+        "driver": "premium",
+        "prem": [
+          10000
+        ],
+        "age": [
+          25,
+          39,
+          40
+        ],
+        "sex": [
+          0,
+          1
+        ]
+      },
+      "pitfalls": [],
+      "evidence": [
+        "P00025098365",
+        "P00025099048"
+      ]
+    }
+  },
+  "pitfalls": [],
+  "notes": [],
+  "evidence": [
+    "P00025098365",
+    "P00025099048"
+  ],
+  "recipe": {
+    "samples": 0,
+    "elements": {},
+    "modeElements": {},
+    "observed": {},
+    "observedMedian": {},
+    "sourceContno": null
+  },
+  "updatedAt": "2026-11-16T17:35:40",
+  "env": "UAT"
+}

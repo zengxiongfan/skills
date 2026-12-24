@@ -1,0 +1,72 @@
+{
+ "product": "PRLW024",
+ "name": "招商信诺瑞享鑫生臻悦版终身寿险（分红型）",
+ "category": "终身寿险",
+ "status": "verified",
+ "reason": null,
+ "plan": "08X",
+ "relation": null,
+ "persons": {
+  "same": true,
+  "insured": {
+   "sex": 0,
+   "age": 40,
+   "birthday": "1986-08-10"
+  },
+  "appnt": null
+ },
+ "driver": "premium",
+ "amount": null,
+ "prem": 10000,
+ "terms": {
+  "pay_intv": 0,
+  "insu_year": 150,
+  "pay_end_year": 0,
+  "get_year": null,
+  "get_period": 150,
+  "get_intv": 0,
+  "mult": 1
+ },
+ "duty": null,
+ "product_flags": {
+  "needDuty": null,
+  "forceRisk": null
+ },
+ "request_params": {
+  "ContPlanCode": "08X",
+  "DutyCode": null,
+  "Amnt": null,
+  "Prem": "10000.0",
+  "PayIntv": "0",
+  "InsuYear": "150",
+  "InsuYearFlag": "A",
+  "PayEndYear": "0",
+  "PayEndYearFlag": "Y",
+  "GetYear": null,
+  "GetYearFlag": "Y",
+  "GetPeriod": "150",
+  "GetPeriodFlag": "A",
+  "GetIntv": "0",
+  "Mult": "1",
+  "CValiDate": "2026-11-24"
+ },
+ "evidence": {
+  "contno": "P00025101618",
+  "prtno": "R1399082563",
+  "prem": "10000.0",
+  "amnt": "8406.4",
+  "appflag": "1"
+ },
+ "attempts_used": 1,
+ "attempt_log": [
+  {
+   "n": 1,
+   "contno": "P00025101618",
+   "result_code": "Y",
+   "result_msg": "承保接口请求处理成功！"
+  }
+ ],
+ "verifiedAt": "2026-11-23T11:38:02",
+ "command": "python scripts\\policy.py create --product PRLW024 --plan 08X --sex 0 --age 40 --prem 10000 --pay-intv 0 --insu-year 150 --pay-end-year 0 --commit --max-attempts 1",
+ "note": ""
+}

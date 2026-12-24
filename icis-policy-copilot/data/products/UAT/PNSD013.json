@@ -1,0 +1,48 @@
+{
+  "product": "PNSD013",
+  "name": "招商信诺实惠保重度恶性肿瘤疾病保险（互联网专属）",
+  "riskType": "H",
+  "status": "usable",
+  "successCount": 2,
+  "failureCount": 0,
+  "plans": {
+    "-": {
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16（试算）",
+      "params": {
+        "driver": "premium",
+        "prem": [
+          10000
+        ],
+        "age": [
+          40,
+          47
+        ],
+        "sex": [
+          1
+        ]
+      },
+      "pitfalls": [],
+      "evidence": [
+        "P00025099342"
+      ]
+    }
+  },
+  "pitfalls": [],
+  "notes": [],
+  "evidence": [
+    "P00025099342"
+  ],
+  "recipe": {
+    "samples": 0,
+    "elements": {},
+    "modeElements": {},
+    "observed": {},
+    "observedMedian": {},
+    "sourceContno": null
+  },
+  "updatedAt": "2026-11-16T17:35:40",
+  "env": "UAT"
+}

@@ -1,0 +1,61 @@
+{
+  "product": "PNLD028",
+  "name": "招商信诺百万康爱特定疾病保险",
+  "riskType": "H",
+  "status": "usable",
+  "successCount": 2,
+  "failureCount": 0,
+  "plans": {
+    "01X": {
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16T17:35:40",
+      "params": {
+        "driver": "amount",
+        "amount": [
+          100000
+        ],
+        "age": [
+          40
+        ],
+        "sex": [
+          0
+        ]
+      },
+      "pitfalls": [],
+      "evidence": [
+        "P00025099326"
+      ]
+    },
+    "87W": {
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16（试算）",
+      "params": {
+        "driver": "amount",
+        "age": [
+          40
+        ]
+      },
+      "pitfalls": [],
+      "evidence": []
+    }
+  },
+  "pitfalls": [],
+  "notes": [],
+  "evidence": [
+    "P00025099326"
+  ],
+  "recipe": {
+    "samples": 0,
+    "elements": {},
+    "modeElements": {},
+    "observed": {},
+    "observedMedian": {},
+    "sourceContno": null
+  },
+  "updatedAt": "2026-11-16T17:35:40",
+  "env": "UAT"
+}

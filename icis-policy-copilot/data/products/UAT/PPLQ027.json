@@ -1,0 +1,47 @@
+{
+  "product": "PPLQ027",
+  "name": "招商信诺玺悦人生（尊享版）年金保险A款（分红型）",
+  "riskType": "R",
+  "status": "usable",
+  "successCount": 2,
+  "failureCount": 0,
+  "plans": {
+    "-": {
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16（试算）",
+      "params": {
+        "driver": "premium",
+        "prem": [
+          10000
+        ],
+        "age": [
+          40
+        ],
+        "sex": [
+          1
+        ]
+      },
+      "pitfalls": [],
+      "evidence": [
+        "P00025099389"
+      ]
+    }
+  },
+  "pitfalls": [],
+  "notes": [],
+  "evidence": [
+    "P00025099389"
+  ],
+  "recipe": {
+    "samples": 0,
+    "elements": {},
+    "modeElements": {},
+    "observed": {},
+    "observedMedian": {},
+    "sourceContno": null
+  },
+  "updatedAt": "2026-11-16T17:35:40",
+  "env": "UAT"
+}

@@ -1,0 +1,72 @@
+{
+ "product": "PRLW023",
+ "name": "招商信诺和瑞人生（尊享版）终身寿险A款（分红型）",
+ "category": "终身寿险",
+ "status": "verified",
+ "reason": null,
+ "plan": null,
+ "relation": null,
+ "persons": {
+  "same": true,
+  "insured": {
+   "sex": 0,
+   "age": 40,
+   "birthday": "1986-01-21"
+  },
+  "appnt": null
+ },
+ "driver": "premium",
+ "amount": null,
+ "prem": 10000,
+ "terms": {
+  "pay_intv": 12,
+  "insu_year": 150,
+  "pay_end_year": 10,
+  "get_year": null,
+  "get_period": 150,
+  "get_intv": 0,
+  "mult": 1
+ },
+ "duty": null,
+ "product_flags": {
+  "needDuty": null,
+  "forceRisk": null
+ },
+ "request_params": {
+  "ContPlanCode": null,
+  "DutyCode": null,
+  "Amnt": null,
+  "Prem": "10000.0",
+  "PayIntv": "12",
+  "InsuYear": "150",
+  "InsuYearFlag": "A",
+  "PayEndYear": "10",
+  "PayEndYearFlag": "Y",
+  "GetYear": null,
+  "GetYearFlag": "A",
+  "GetPeriod": "150",
+  "GetPeriodFlag": "A",
+  "GetIntv": "0",
+  "Mult": "1",
+  "CValiDate": "2026-11-24"
+ },
+ "evidence": {
+  "contno": "P00025101617",
+  "prtno": "R1860408278",
+  "prem": "10000.0",
+  "amnt": "82354.1",
+  "appflag": "1"
+ },
+ "attempts_used": 1,
+ "attempt_log": [
+  {
+   "n": 1,
+   "contno": "P00025101617",
+   "result_code": "Y",
+   "result_msg": "承保接口请求处理成功！"
+  }
+ ],
+ "verifiedAt": "2026-11-23T11:37:48",
+ "command": "python scripts\\policy.py create --product PRLW023 --sex 0 --age 40 --prem 10000 --pay-intv 12 --insu-year 150 --pay-end-year 10 --commit --max-attempts 1",
+ "note": ""
+}

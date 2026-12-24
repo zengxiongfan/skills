@@ -1,0 +1,37 @@
+{
+  "product": "PPLP010",
+  "name": "招商信诺信享盈家悦享版养老年金保险（分红型）",
+  "riskType": "R",
+  "status": "usable",
+  "successCount": 1,
+  "failureCount": 0,
+  "plans": {
+    "-": {
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16（试算）",
+      "params": {
+        "driver": "premium",
+        "age": [
+          35
+        ]
+      },
+      "pitfalls": [],
+      "evidence": []
+    }
+  },
+  "pitfalls": [],
+  "notes": [],
+  "evidence": [],
+  "recipe": {
+    "samples": 0,
+    "elements": {},
+    "modeElements": {},
+    "observed": {},
+    "observedMedian": {},
+    "sourceContno": null
+  },
+  "updatedAt": "2026-11-16T17:35:40",
+  "env": "UAT"
+}

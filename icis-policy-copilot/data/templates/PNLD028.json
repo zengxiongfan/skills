@@ -1,0 +1,71 @@
+{
+ "product": "PNLD028",
+ "name": "招商信诺百万康爱特定疾病保险",
+ "category": "重疾",
+ "status": "verified",
+ "reason": null,
+ "plan": "01X",
+ "persons": {
+  "same": true,
+  "insured": {
+   "sex": 0,
+   "age": 40,
+   "birthday": "1986-03-04"
+  },
+  "appnt": null
+ },
+ "driver": "amount",
+ "amount": 100000,
+ "prem": null,
+ "terms": {
+  "pay_intv": 6,
+  "insu_year": 30,
+  "pay_end_year": 20,
+  "get_year": null,
+  "get_period": 30,
+  "get_intv": 0,
+  "mult": 1
+ },
+ "duty": null,
+ "product_flags": {
+  "needDuty": null,
+  "forceRisk": null
+ },
+ "request_params": {
+  "ContPlanCode": "01X",
+  "DutyCode": null,
+  "Amnt": "100000.0",
+  "Prem": null,
+  "PayIntv": "6",
+  "InsuYear": "30",
+  "InsuYearFlag": "Y",
+  "PayEndYear": "20",
+  "PayEndYearFlag": "Y",
+  "GetYear": null,
+  "GetYearFlag": "Y",
+  "GetPeriod": "30",
+  "GetPeriodFlag": "Y",
+  "GetIntv": "0",
+  "Mult": "1",
+  "CValiDate": "2026-11-24"
+ },
+ "evidence": {
+  "contno": "P00025101558",
+  "prtno": "R1217498071",
+  "prem": "1360.84",
+  "amnt": "100000.0",
+  "appflag": "1"
+ },
+ "attempts_used": 1,
+ "attempt_log": [
+  {
+   "n": 1,
+   "contno": "P00025101558",
+   "result_code": "Y",
+   "result_msg": "承保接口请求处理成功！"
+  }
+ ],
+ "verifiedAt": "2026-11-23T11:24:32",
+ "command": "python scripts\\policy.py create --product PNLD028 --plan 01X --sex 0 --age 40 --amount 100000 --pay-intv 6 --insu-year 30 --pay-end-year 20 --commit --max-attempts 1",
+ "note": "计划 01X；男 40 岁、保额 10 万、半年交、保 30 年/交 20 年"
+}

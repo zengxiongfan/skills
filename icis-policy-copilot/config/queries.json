@@ -1,0 +1,70 @@
+{
+  "product": {
+    "products": "SELECT r.RiskCode risk_code, r.RiskName risk_name, a.RiskType risk_type, a.RiskType1 risk_type1, a.RiskTypeDetail risk_type_detail, a.RiskPeriod risk_period, a.SubRiskFlag sub_risk_flag, a.StartDate start_date, a.EndDate end_date, a.MinInsuredAge min_insured_age, a.MaxInsuredAge max_insured_age, a.MinAppntAge min_appnt_age, a.MaxAppntAge max_appnt_age, a.EnsuPlanFlag ensu_plan_flag, a.SaleFlag sale_flag, a.InsuPeriodFlag insu_period_flag, a.MaxEndPeriod max_end_period FROM ICIS_PRD.LMRisk r JOIN ICIS_PRD.LMRiskApp a ON a.RiskCode = r.RiskCode WHERE r.RiskCode = :risk_code",
+    "plans": "SELECT p.ContPlanCode plan_code, p.ContPlanName plan_name, p.PlanType plan_type, p.StartDate start_date, p.EndDate end_date, p.SaleChnl sale_chnl, p.State state, r.MainRiskCode main_risk_code, r.RiskCode risk_code, r.ChooseFlag choose_flag FROM ICIS_PRD.LDPlan p JOIN ICIS_PRD.LDPlanRisk r ON r.ContPlanCode = p.ContPlanCode WHERE r.MainRiskCode = :risk_code",
+    "plan_params": "SELECT ContPlanCode plan_code, RiskCode risk_code, DutyCode duty_code, CalFactor cal_factor, CalFactorType cal_factor_type, CalFactorValue cal_factor_value, SureFlag sure_flag FROM ICIS_PRD.LDPlanDutyParam WHERE RiskCode = :risk_code OR ContPlanCode IN (SELECT ContPlanCode FROM ICIS_PRD.LDPlan WHERE MainRiskCode = :risk_code)",
+    "duties": "SELECT d.RiskCode risk_code, d.DutyCode duty_code, d.ChoFlag cho_flag, t.DutyName duty_name, t.CalMode cal_mode, t.AmntFlag amnt_flag, t.VPU vpu, t.PayEndYear pay_end_year, t.PayEndYearFlag pay_end_year_flag, t.InsuYear insu_year, t.InsuYearFlag insu_year_flag, t.GetYear get_year, t.GetYearFlag get_year_flag, t.PayEndYearRela pay_end_year_rela, t.GetYearRela get_year_rela, t.InsuYearRela insu_year_rela, t.AddAmntFlag add_amnt_flag FROM ICIS_PRD.LMRiskDuty d JOIN ICIS_PRD.LMDuty t ON t.DutyCode = d.DutyCode WHERE d.RiskCode = :risk_code",
+    "pay_plans": "SELECT d.RiskCode risk_code, r.DutyCode duty_code, p.PayPlanCode pay_plan_code, p.PayPlanName pay_plan_name, p.PayIntv pay_intv, p.PayEndYear pay_end_year, p.PayEndYearFlag pay_end_year_flag, p.CalCode cal_code, p.CnterCalCode cnter_cal_code, p.MinPay min_pay, p.DefaultVal default_val FROM ICIS_PRD.LMDutyPayRela r JOIN ICIS_PRD.LMDutyPay p ON p.PayPlanCode = r.PayPlanCode JOIN ICIS_PRD.LMRiskDuty d ON d.DutyCode = r.DutyCode WHERE d.RiskCode = :risk_code",
+    "get_plans": "SELECT d.RiskCode risk_code, r.DutyCode duty_code, g.GetDutyCode get_duty_code, g.GetDutyName get_duty_name, g.Type get_type, g.GetIntv get_intv, g.GetYear get_year, g.GetYearFlag get_year_flag, g.GetEndPeriod get_end_period, g.GetEndUnit get_end_unit, g.CalCode cal_code, g.GetLimit get_limit, g.MaxGet max_get FROM ICIS_PRD.LMDutyGetRela r JOIN ICIS_PRD.LMDutyGet g ON g.GetDutyCode = r.GetDutyCode JOIN ICIS_PRD.LMRiskDuty d ON d.DutyCode = r.DutyCode WHERE d.RiskCode = :risk_code",
+    "riders": "SELECT r.RiskCode risk_code, r.RelaRiskCode rela_risk_code, r.RelaCode rela_code, a.RiskName rela_risk_name FROM ICIS_PRD.LMRiskRela r LEFT JOIN ICIS_PRD.LMRiskApp a ON a.RiskCode = r.RelaRiskCode WHERE r.RiskCode = :risk_code AND r.RelaCode = '01'",
+    "limits": "SELECT RiskCode risk_code, ManageComGrp manage_com_grp, StartDate start_date, EndDate end_date, MinAmnt min_amnt, MaxAmnt max_amnt, MinPrem min_prem, MaxPrem max_prem, MinMult min_mult, MaxMult max_mult FROM ICIS_PRD.LMRiskComCtrl WHERE RiskCode = :risk_code",
+    "params": "SELECT RiskCode risk_code, DutyCode duty_code, OtherCode other_code, CtrlType ctrl_type, ParamsType params_type, ParamsCode params_code, ParamsName params_name FROM ICIS_PRD.LMRiskParamsDef WHERE RiskCode = :risk_code"
+  },
+  "search": {
+    "products": "\nSELECT r.RiskCode risk_code, r.RiskName risk_name, a.RiskType risk_type,\n       a.RiskType1 risk_type1, a.RiskPeriod risk_period,\n       a.StartDate start_date, a.EndDate end_date,\n       (SELECT COUNT(DISTINCT pl.ContPlanCode)\n          FROM ICIS_PRD.LDPlan pl\n          JOIN ICIS_PRD.LDPlanRisk plr ON plr.ContPlanCode = pl.ContPlanCode\n         WHERE plr.MainRiskCode = r.RiskCode) plan_count\n  FROM ICIS_PRD.LMRisk r\n  JOIN ICIS_PRD.LMRiskApp a ON a.RiskCode = r.RiskCode\n WHERE {where}\n ORDER BY r.RiskCode\n FETCH FIRST {limit} ROWS ONLY\n",
+    "product_exists": "SELECT 1 FROM ICIS_PRD.LMRiskApp WHERE RiskCode=:risk_code"
+  },
+  "record": {
+    "cont": "SELECT CONTNO contno, PRTNO prtno, APPFLAG appflag, UWFLAG uwflag, PREM prem, AMNT amnt, SUMPREM sumprem, CVALIDATE cvalidate, PAYINTV payintv, PAYMODE paymode, APPNTNAME appnt_name, INSUREDNAME insured_name, APPNTSEX appnt_sex, APPNTBIRTHDAY appnt_birthday, INSUREDSEX insured_sex, INSUREDBIRTHDAY insured_birthday FROM ICIS_PRD.LCCont WHERE CONTNO = :cont_no",
+    "cont_by_prt": "SELECT CONTNO contno, PRTNO prtno, APPFLAG appflag, UWFLAG uwflag, PREM prem, AMNT amnt, SUMPREM sumprem, CVALIDATE cvalidate, PAYINTV payintv, PAYMODE paymode, APPNTNAME appnt_name, INSUREDNAME insured_name, APPNTSEX appnt_sex, APPNTBIRTHDAY appnt_birthday, INSUREDSEX insured_sex, INSUREDBIRTHDAY insured_birthday FROM ICIS_PRD.LCCont WHERE PRTNO = :prt_no",
+    "pol": "SELECT POLNO polno, RISKCODE risk_code, AMNT amnt, PREM prem, INSUYEAR insu_year, INSUYEARFLAG insu_year_flag, PAYENDYEAR pay_end_year, PAYENDYEARFLAG pay_end_year_flag, PAYYEARS pay_years, GETYEAR get_year, GETYEARFLAG get_year_flag, GETPERIOD get_period, GETPERIODFLAG get_period_flag, PAYINTV payintv, ENDDATE end_date, GETSTARTDATE get_start_date, BONUSGETMODE bonus_get_mode, BONUSMAN bonus_man, LIVEGETMODE live_get_mode, DEADGETMODE dead_get_mode, APPFLAG appflag FROM ICIS_PRD.LCPol WHERE CONTNO = :cont_no ORDER BY POLNO",
+    "pol_by_prt": "SELECT POLNO polno, RISKCODE risk_code, AMNT amnt, PREM prem, INSUYEAR insu_year, INSUYEARFLAG insu_year_flag, PAYENDYEAR pay_end_year, PAYENDYEARFLAG pay_end_year_flag, PAYYEARS pay_years, GETYEAR get_year, GETYEARFLAG get_year_flag, GETPERIOD get_period, GETPERIODFLAG get_period_flag, PAYINTV payintv, ENDDATE end_date, GETSTARTDATE get_start_date, BONUSGETMODE bonus_get_mode, BONUSMAN bonus_man, LIVEGETMODE live_get_mode, DEADGETMODE dead_get_mode, APPFLAG appflag FROM ICIS_PRD.LCPol WHERE PRTNO = :prt_no ORDER BY POLNO"
+  },
+  "rules": {
+    "rules_by_prt": "\n        SELECT TYPE, RULETYPE, SUBRULETYPE, PRTNO, RISKCODE, UWCODE, CALCODE,\n               REMARK, REMARK2, CREATE_TIME\n        FROM ICIS_PRD.LCRULEVERIFYRESULT\n        WHERE PRTNO=:prt_no AND TYPE='R'\n        ORDER BY CREATE_TIME\n        FETCH FIRST {limit} ROWS ONLY\n    ",
+    "trace_cont": "\n        SELECT CONTNO, PRTNO, APPFLAG, UWFLAG, PREM, AMNT\n        FROM ICIS_PRD.LCCont WHERE CONTNO=:cont_no\n    ",
+    "trace_prt": "\n        SELECT CONTNO, PRTNO, APPFLAG, UWFLAG, PREM, AMNT\n        FROM ICIS_PRD.LCCont WHERE PRTNO=:prt_no\n    ",
+    "trace_calls": "\n        SELECT SERIALNO, TRANSCODE, CONTNO, PRTNO, RESULTCODE, RESULTMSG, CREATE_TIME\n        FROM ICIS_PRD.WEBJSONTRANSLOG\n        WHERE (CONTNO=:cont_no OR PRTNO=:prt_no)\n          AND TRANSCODE IN ('ruleEngineTB','ruleEngineHB')\n        ORDER BY CREATE_TIME\n    ",
+    "trace_rules": "\n        SELECT TYPE, RULETYPE, SUBRULETYPE, CONTNO, PRTNO, RISKCODE, UWCODE, CALCODE,\n               REMARK, REMARK2, CREATE_TIME\n        FROM ICIS_PRD.LCRULEVERIFYRESULT\n        WHERE (CONTNO=:cont_no OR PRTNO=:prt_no) AND TYPE='R'\n        ORDER BY CREATE_TIME\n    ",
+    "trace_uw": "\n        SELECT CONTNO, UWNO, PASSFLAG, STATE, AUTOUWFLAG, UWGRADE\n        FROM ICIS_PRD.LCCUWMASTER WHERE CONTNO=:cont_no ORDER BY UWNO\n    ",
+    "rule_history": "\n        SELECT TYPE, RULETYPE, SUBRULETYPE, PRTNO, RISKCODE, UWCODE, CALCODE,\n               REMARK, REMARK2, CREATE_TIME\n        FROM ICIS_PRD.LCRULEVERIFYRESULT\n        WHERE CALCODE=:calcode AND TYPE='R'\n        ORDER BY CREATE_TIME DESC\n        FETCH FIRST {limit} ROWS ONLY\n    "
+  },
+  "metadata": {
+    "tables": [
+      "LMRISK",
+      "LMRISKAPP",
+      "LDPLAN",
+      "LDPLANRISK",
+      "LDPLANDUTYPARAM",
+      "LMRISKDUTY",
+      "LMDUTY",
+      "LMDUTYPAYRELA",
+      "LMDUTYPAY",
+      "LMDUTYGETRELA",
+      "LMDUTYGET",
+      "LMRISKRELA",
+      "LMRISKCOMCTRL",
+      "LMRISKPARAMSDEF",
+      "LDCODE",
+      "LCCONT",
+      "LCPOL",
+      "LCAPPNT",
+      "LCINSURED",
+      "LCRULEVERIFYRESULT",
+      "WEBJSONTRANSLOG",
+      "LCCUWMASTER"
+    ],
+    "code_types": [
+      "pd_risktype",
+      "pd_risktype1",
+      "pd_riskperiod",
+      "pd_subriskflag",
+      "pd_calmode",
+      "payintv",
+      "sex",
+      "bonusgetmode"
+    ],
+    "columns": "\n    SELECT Owner owner, Table_Name table_name, Column_Name column_name,\n           Data_Type data_type, Data_Length data_length, Data_Precision data_precision,\n           Data_Scale data_scale, Nullable nullable, Column_Id column_id\n    FROM ALL_TAB_COLUMNS\n    WHERE Owner = 'ICIS_PRD' AND Table_Name IN ({tables})\n    ORDER BY Table_Name, Column_Id\n    ",
+    "codes": "\n    SELECT TRIM(CodeType) code_type, TRIM(Code) code, CodeName code_name, CodeAlias code_alias\n    FROM ICIS_PRD.LDCode\n    WHERE TRIM(CodeType) IN ({code_types})\n    ORDER BY CodeType, Code\n    "
+  }
+}

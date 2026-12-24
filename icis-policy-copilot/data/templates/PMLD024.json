@@ -1,0 +1,15 @@
+{
+  "product": "PMLD024",
+  "name": "招商信诺特定疾病保险B款",
+  "category": "重疾",
+  "status": "blocked",
+  "reason": "config_missing",
+  "detail": "核心返回：第1次「PMLD024,产品须以计划投保！」；带 Duty（needDuty=true，DutyCode=PMLD024092）后第2/3次均为 ResultMsg=null（L1，无规则/核保记录）。已核查 UAT3：LDPlan/LDPlanRisk 中 PMLD024 无任何计划行（历史成功单使用的 01S/19S/20S 等计划已不在配置中）；LMDUTY 仅有 4 个计划责任 PMLD024092~095；费率表 RATE_PMLD024_PMLD024266_1 按 CONTPLANCODE='计划一'/'计划二'/'计划三'/'计划四' 过滤且仅有 InsuYear 10/20、PayEndYear 5/10/20、PayIntv 12，而险种模式报文无法携带计划码，算费取不到费率行，故返回 null。实验后 needDuty 已撤销。",
+  "attempts_used": 3,
+  "attempt_log": [
+    {"n": 1, "contno": "P00025101509", "result_code": "N", "result_msg": "PMLD024,产品须以计划投保！", "params": "plan=- sex=0 age=39 amount=100000 pay_intv=12 insu_year=10 pay_end_year=10 needDuty=false"},
+    {"n": 2, "contno": "P00025101510", "result_code": "N", "result_msg": "null", "params": "plan=- sex=0 age=39 amount=300000 pay_intv=12 insu_year=20 pay_end_year=20 needDuty=true"},
+    {"n": 3, "contno": "P00025101511", "result_code": "N", "result_msg": "null", "params": "plan=- sex=0 age=39 amount=300000 pay_intv=12 insu_year=10 pay_end_year=5 needDuty=true"}
+  ],
+  "checkedAt": "2026-11-23T11:04:39"
+}

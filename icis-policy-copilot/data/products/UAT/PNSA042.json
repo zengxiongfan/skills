@@ -1,0 +1,100 @@
+{
+  "product": "PNSA042",
+  "name": "招商信诺一年期意外伤害保险A款（互联网专属）",
+  "riskType": "A",
+  "status": "usable",
+  "successCount": 6,
+  "failureCount": 0,
+  "plans": {
+    "81Q": {
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16（试算）",
+      "params": {
+        "driver": "amount",
+        "amount": [
+          100000.0
+        ],
+        "age": [
+          39
+        ],
+        "sex": [
+          0
+        ]
+      },
+      "pitfalls": [],
+      "evidence": [
+        "P00025098359"
+      ]
+    },
+    "D99": {
+      "status": "usable",
+      "successCount": 3,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16T17:35:40",
+      "params": {
+        "driver": "amount",
+        "amount": [
+          100000.0
+        ],
+        "age": [
+          40,
+          45,
+          60
+        ],
+        "sex": [
+          0,
+          1
+        ]
+      },
+      "pitfalls": [],
+      "evidence": [
+        "P00025098068",
+        "P00025098076",
+        "P00025099330"
+      ]
+    },
+    "-": {
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16T17:35:40",
+      "params": {
+        "driver": "amount",
+        "amount": [
+          100000.0
+        ],
+        "age": [
+          39
+        ],
+        "sex": [
+          0
+        ]
+      },
+      "pitfalls": [],
+      "evidence": [
+        "P00025098358"
+      ]
+    }
+  },
+  "pitfalls": [],
+  "notes": [],
+  "evidence": [
+    "P00025098359",
+    "P00025098068",
+    "P00025098076",
+    "P00025099330",
+    "P00025098358"
+  ],
+  "recipe": {
+    "samples": 0,
+    "elements": {},
+    "modeElements": {},
+    "observed": {},
+    "observedMedian": {},
+    "sourceContno": null
+  },
+  "updatedAt": "2026-11-16T17:35:40",
+  "env": "UAT"
+}

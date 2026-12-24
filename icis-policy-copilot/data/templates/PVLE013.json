@@ -1,0 +1,10 @@
+{
+ "product": "PVLE013",
+ "name": "招商信诺运筹帷幄两全保险C款（投资连结型）",
+ "category": "两全",
+ "status": "blocked",
+ "reason": "config_missing",
+ "detail": "投连险需投资账户信息。已确认 LMRISKTOACC 有 2 个账户（SSK60 灵动A型账户 / SMM20 货币A型账户），在报文 Risk 层补 InsuAccounts（各 5000，合计 10000 = 保费）后，核心仍报「同一缴费帐户下的所有投资帐户的投资金额之和不等于该缴费帐户下的总保费(0.0)」——核心读到的总保费是 0，说明投连校验顺序/取数口径与普通险不同（见 business-rules §10：FinanceAccounts 在模板里存在但 Count=0）。需核心侧确认投连账户报文的正确结构，模板采集侧无法在不改脚本的前提下突破。",
+ "attempts_used": 1,
+ "checkedAt": "2026-11-23T11:27:37"
+}

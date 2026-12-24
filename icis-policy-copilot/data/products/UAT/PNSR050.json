@@ -1,0 +1,37 @@
+{
+  "product": "PNSR050",
+  "name": "招商信诺母婴医疗保险（互联网专属）",
+  "riskType": "H",
+  "status": "usable",
+  "successCount": 1,
+  "failureCount": 0,
+  "plans": {
+    "54X": {
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16（试算）",
+      "params": {
+        "driver": "amount",
+        "age": [
+          25
+        ]
+      },
+      "pitfalls": [],
+      "evidence": []
+    }
+  },
+  "pitfalls": [],
+  "notes": [],
+  "evidence": [],
+  "recipe": {
+    "samples": 0,
+    "elements": {},
+    "modeElements": {},
+    "observed": {},
+    "observedMedian": {},
+    "sourceContno": null
+  },
+  "updatedAt": "2026-11-16T17:35:40",
+  "env": "UAT"
+}

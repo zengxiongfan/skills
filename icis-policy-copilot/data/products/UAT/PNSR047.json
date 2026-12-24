@@ -1,0 +1,39 @@
+{
+  "product": "PNSR047",
+  "name": "招商信诺智惠人生Ⅲ医疗保险",
+  "riskType": "H",
+  "status": "usable",
+  "successCount": 1,
+  "failureCount": 0,
+  "plans": {
+    "ZHRS1": {
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16（试算）",
+      "params": {
+        "driver": "amount",
+        "age": [
+          25
+        ]
+      },
+      "pitfalls": [],
+      "evidence": []
+    }
+  },
+  "pitfalls": [],
+  "notes": [],
+  "evidence": [],
+  "recipe": {
+    "samples": 0,
+    "elements": {},
+    "modeElements": {},
+    "observed": {},
+    "observedMedian": {},
+    "sourceContno": null
+  },
+  "updatedAt": "2026-11-23T11:05:22",
+  "needDuty": true,
+  "needDutyReason": "2026-11-23 按 references/business-rules.md §2 实测结论：不带 Duty 报保费计算失败，带第一个责任 PNSR047078 成功 prem=2736.66；LCPOL 历史成功单 P00025098966 prem=2736.66 一致",
+  "env": "UAT"
+}

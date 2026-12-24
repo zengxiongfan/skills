@@ -1,0 +1,58 @@
+{
+  "product": "PPLQ010",
+  "name": "招商信诺招盈三号年金保险（分红型）",
+  "riskType": "R",
+  "status": "blocked",
+  "successCount": 0,
+  "failureCount": 1,
+  "plans": {
+    "IL1": {
+      "status": "blocked",
+      "successCount": 0,
+      "failureCount": 1,
+      "lastSuccessAt": null,
+      "params": {
+        "driver": "amount",
+        "age": [
+          30
+        ]
+      },
+      "pitfalls": [
+        {
+          "plan": "IL1",
+          "error": "险种QULQ001的销售日期区间为2002-07-01至2017-09-30，投保单申请日期必须在此销售区间内!",
+          "lever": null,
+          "attempts": 1,
+          "note": "产品已停售：销售区间不含当前申请日期",
+          "seenAt": "2026-11-16",
+          "evidence": null
+        }
+      ],
+      "evidence": []
+    }
+  },
+  "pitfalls": [
+    {
+      "plan": "IL1",
+      "error": "险种QULQ001的销售日期区间为2002-07-01至2017-09-30，投保单申请日期必须在此销售区间内!",
+      "lever": null,
+      "attempts": 1,
+      "note": "产品已停售：销售区间不含当前申请日期",
+      "seenAt": "2026-11-16",
+      "evidence": null
+    }
+  ],
+  "notes": [],
+  "evidence": [],
+  "recipe": {
+    "samples": 0,
+    "elements": {},
+    "modeElements": {},
+    "observed": {},
+    "observedMedian": {},
+    "sourceContno": null
+  },
+  "updatedAt": "2026-11-16T17:35:40",
+  "blockedBy": "产品已停售：销售区间不含当前申请日期",
+  "env": "UAT"
+}

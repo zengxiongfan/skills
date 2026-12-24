@@ -1,0 +1,616 @@
+{
+  "version": 2,
+  "updatedAt": "2026-12-16T14:58:18",
+  "count": 76,
+  "products": {
+    "PMLP005": {
+      "name": "招商信诺养老年金保险B款（互联网专属）",
+      "riskType": "R",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PMLP005.json"
+    },
+    "PNGA001": {
+      "name": "招商信诺身故及残疾意外伤害保险",
+      "riskType": "A",
+      "status": "usable",
+      "successCount": 3,
+      "failureCount": 0,
+      "file": "PNGA001.json"
+    },
+    "PNGH009": {
+      "name": "招商信诺家庭定额给付医疗保险A款",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNGH009.json"
+    },
+    "PNLA006": {
+      "name": "招商信诺百万无忧意外伤害保险C款",
+      "riskType": "A",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNLA006.json"
+    },
+    "PNLC002": {
+      "name": "招商信诺财护宝终身护理保险B款（互联网专属）",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNLC002.json"
+    },
+    "PNLC003": {
+      "name": "招商信诺守护一生（臻享版）护理保险",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNLC003.json"
+    },
+    "PNLC004": {
+      "name": "招商信诺守护一生护理保险",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNLC004.json"
+    },
+    "PNLC005": {
+      "name": "招商信诺财护丰润护理保险",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNLC005.json"
+    },
+    "PNLD012": {
+      "name": "招商信诺少儿重大疾病保险B款（互联网专属）",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNLD012.json"
+    },
+    "PNLD021": {
+      "name": "招商信诺如意保重大疾病保险",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNLD021.json"
+    },
+    "PNLD025": {
+      "name": "招商信诺福享康健臻享版重大疾病保险",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNLD025.json"
+    },
+    "PNLD026": {
+      "name": "招商信诺爱享加倍2025重大疾病保险",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNLD026.json"
+    },
+    "PNLD027": {
+      "name": "招商信诺重大疾病保险C款（互联网专属）",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNLD027.json"
+    },
+    "PNLD028": {
+      "name": "招商信诺百万康爱特定疾病保险",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNLD028.json"
+    },
+    "PNLD031": {
+      "name": "招商信诺少儿重大疾病保险C款（互联网专属）",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNLD031.json"
+    },
+    "PNLW005": {
+      "name": "招商信诺安心人生（臻享版）终身寿险",
+      "riskType": "L",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNLW005.json"
+    },
+    "PNLW007": {
+      "name": "招商信诺传家典佑终身寿险C款",
+      "riskType": "L",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNLW007.json"
+    },
+    "PNSA024": {
+      "name": "招商信诺心意保一年期意外伤害保险",
+      "riskType": "A",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNSA024.json"
+    },
+    "PNSA042": {
+      "name": "招商信诺一年期意外伤害保险A款（互联网专属）",
+      "riskType": "A",
+      "status": "usable",
+      "successCount": 6,
+      "failureCount": 0,
+      "file": "PNSA042.json"
+    },
+    "PNSA043": {
+      "name": "招商信诺交通宝意外伤害保险（互联网专属）",
+      "riskType": "A",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNSA043.json"
+    },
+    "PNSA046": {
+      "name": "招商信诺海陆空意外伤害保险",
+      "riskType": "A",
+      "status": "usable",
+      "successCount": 3,
+      "failureCount": 0,
+      "file": "PNSA046.json"
+    },
+    "PNSD011": {
+      "name": "招商信诺心意保一年期重大疾病保险A款",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNSD011.json"
+    },
+    "PNSD013": {
+      "name": "招商信诺实惠保重度恶性肿瘤疾病保险（互联网专属）",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNSD013.json"
+    },
+    "PNSD014": {
+      "name": "招商信诺重大疾病保险D款（互联网专属）",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNSD014.json"
+    },
+    "PNSD015": {
+      "name": "招商信诺少儿白血病疾病保险（互联网专属）",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNSD015.json"
+    },
+    "PNSD016": {
+      "name": "招商信诺倍加护重度恶性肿瘤疾病保险（互联网专属）",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNSD016.json"
+    },
+    "PNSR035": {
+      "name": "招商信诺醇享人生Pro高端医疗保险",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNSR035.json"
+    },
+    "PNSR037": {
+      "name": "招商信诺爱相守癌症医疗保险",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNSR037.json"
+    },
+    "PNSR039": {
+      "name": "招商信诺少儿百万医疗保险A款（互联网专属）",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNSR039.json"
+    },
+    "PNSR040": {
+      "name": "招商信诺明医保医疗保险（互联网专属）",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNSR040.json"
+    },
+    "PNSR042": {
+      "name": "招商信诺特定药品费用医疗保险B款（互联网专属）",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNSR042.json"
+    },
+    "PNSR045": {
+      "name": "招商信诺百万医疗保险A款（互联网专属）",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNSR045.json"
+    },
+    "PNSR048": {
+      "name": "招商信诺醇悦人生Ⅲ高端医疗保险",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNSR048.json"
+    },
+    "PNSR049": {
+      "name": "招商信诺金小葵中高端意外医疗保险",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 7,
+      "failureCount": 0,
+      "file": "PNSR049.json"
+    },
+    "PNSR051": {
+      "name": "招商信诺成人百万医疗保险A款（互联网专属）",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNSR051.json"
+    },
+    "PNSR052": {
+      "name": "招商信诺悦健康2026中端医疗保险",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNSR052.json"
+    },
+    "PNSR053": {
+      "name": "招商信诺醇悦人生优享版医疗保险",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNSR053.json"
+    },
+    "PNSR054": {
+      "name": "招商信诺百万医疗保险B款（互联网专属）",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PNSR054.json"
+    },
+    "PPLE014": {
+      "name": "招商信诺稳享利两全保险（分红型）",
+      "riskType": "L",
+      "status": "usable",
+      "successCount": 3,
+      "failureCount": 0,
+      "file": "PPLE014.json"
+    },
+    "PPLP011": {
+      "name": "招商信诺信享盈家养老年金保险（分红型）",
+      "riskType": "R",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PPLP011.json"
+    },
+    "PPLQ012": {
+      "name": "招商信诺招盈二号（2018）年金保险（分红型）",
+      "riskType": "R",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PPLQ012.json"
+    },
+    "PPLQ023": {
+      "name": "招商信诺定期年金保险C款（分红型）",
+      "riskType": "R",
+      "status": "usable",
+      "successCount": 10,
+      "failureCount": 0,
+      "file": "PPLQ023.json"
+    },
+    "PPLQ025": {
+      "name": "招商信诺岁岁盈定期年金保险（分红型）",
+      "riskType": "R",
+      "status": "usable",
+      "successCount": 12,
+      "failureCount": 0,
+      "file": "PPLQ025.json"
+    },
+    "PPLQ027": {
+      "name": "招商信诺玺悦人生（尊享版）年金保险A款（分红型）",
+      "riskType": "R",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PPLQ027.json"
+    },
+    "PPLQ028": {
+      "name": "招商信诺玺悦人生（悦享版）年金保险A款（分红型）",
+      "riskType": "R",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PPLQ028.json"
+    },
+    "PPLW005": {
+      "name": "招商信诺福享康健长盈版终身寿险（分红型）",
+      "riskType": "L",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PPLW005.json"
+    },
+    "PRLW012": {
+      "name": "招商信诺传家和美终身寿险B款（分红型）",
+      "riskType": "L",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PRLW012.json"
+    },
+    "PRLW017": {
+      "name": "招商信诺信享传世尊享版终身寿险（分红型）",
+      "riskType": "L",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PRLW017.json"
+    },
+    "PRLW022": {
+      "name": "招商信诺传家典御（尊享版）终身寿险（分红型）",
+      "riskType": "L",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PRLW022.json"
+    },
+    "PRLW023": {
+      "name": "招商信诺和瑞人生（尊享版）终身寿险A款（分红型）",
+      "riskType": "L",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PRLW023.json"
+    },
+    "PRLW024": {
+      "name": "招商信诺瑞享鑫生臻悦版终身寿险（分红型）",
+      "riskType": "L",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PRLW024.json"
+    },
+    "PRLW025": {
+      "name": "招商信诺和瑞人生（悦享版）终身寿险A款（分红型）",
+      "riskType": "L",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PRLW025.json"
+    },
+    "PRLW026": {
+      "name": "招商信诺传家和美（悦享版）终身寿险A款（分红型）",
+      "riskType": "L",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PRLW026.json"
+    },
+    "PRLW027": {
+      "name": "招商信诺传家典御（悦享版）终身寿险（分红型）",
+      "riskType": "L",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PRLW027.json"
+    },
+    "PRLW028": {
+      "name": "招商信诺和瑞悦享终身寿险A款（分红型）",
+      "riskType": "L",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PRLW028.json"
+    },
+    "PULP002": {
+      "name": "招商信诺养老年金保险B款（万能型）",
+      "riskType": "R",
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "file": "PULP002.json"
+    },
+    "PMLD024": {
+      "name": "招商信诺特定疾病保险B款",
+      "riskType": "H",
+      "status": "unknown",
+      "successCount": 0,
+      "failureCount": 1,
+      "file": "PMLD024.json"
+    },
+    "PNLD022": {
+      "name": "招商信诺金小葵少儿重大疾病保险（互联网专属）",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "file": "PNLD022.json"
+    },
+    "PNSA044": {
+      "name": "招商信诺综合意外伤害保险A款（互联网专属）",
+      "riskType": "A",
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "file": "PNSA044.json"
+    },
+    "PNSA045": {
+      "name": "招商信诺综合意外伤害保险A款（互联网专属）",
+      "riskType": "A",
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "file": "PNSA045.json"
+    },
+    "PNSA047": {
+      "name": "招商信诺境外旅行意外伤害保险（互联网专属）",
+      "riskType": "A",
+      "status": "unknown",
+      "successCount": 0,
+      "failureCount": 1,
+      "file": "PNSA047.json"
+    },
+    "PNSD012": {
+      "name": "招商信诺特定疾病保险A款（互联网专属）",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "file": "PNSD012.json"
+    },
+    "PNSH005": {
+      "name": "招商信诺惠众住院收入保障保险",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "file": "PNSH005.json"
+    },
+    "PNSR043": {
+      "name": "招商信诺醇致人生高端医疗保险",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "file": "PNSR043.json"
+    },
+    "PNSR044": {
+      "name": "招商信诺醇致人生特享版高端医疗保险",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "file": "PNSR044.json"
+    },
+    "PNSR046": {
+      "name": "招商信诺家和健康尊享1号高端医疗保险",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "file": "PNSR046.json"
+    },
+    "PNSR047": {
+      "name": "招商信诺智惠人生Ⅲ医疗保险",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "file": "PNSR047.json"
+    },
+    "PNSR050": {
+      "name": "招商信诺母婴医疗保险（互联网专属）",
+      "riskType": "H",
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "file": "PNSR050.json"
+    },
+    "PPLP010": {
+      "name": "招商信诺信享盈家悦享版养老年金保险（分红型）",
+      "riskType": "R",
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "file": "PPLP010.json"
+    },
+    "PPLP012": {
+      "name": "招商信诺及时福养老年金保险（分红型）",
+      "riskType": "R",
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "file": "PPLP012.json"
+    },
+    "PPLP013": {
+      "name": "招商信诺自在人生（悦享版）养老年金保险D款（分红型）",
+      "riskType": "R",
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "file": "PPLP013.json"
+    },
+    "PPLQ010": {
+      "name": "招商信诺招盈三号年金保险（分红型）",
+      "riskType": "R",
+      "status": "blocked",
+      "successCount": 0,
+      "failureCount": 1,
+      "file": "PPLQ010.json"
+    },
+    "PPLQ026": {
+      "name": "招商信诺常青人生（尊享版）年金保险A款（分红型）",
+      "riskType": "R",
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "file": "PPLQ026.json"
+    },
+    "PRLW020": {
+      "name": "招商信诺信享传耀尊贵版终身寿险（分红型）",
+      "riskType": "L",
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "file": "PRLW020.json"
+    },
+    "PRLW029": {
+      "name": "招商信诺和瑞长盈终身寿险A款（分红型）",
+      "riskType": "L",
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "file": "PRLW029.json"
+    },
+    "PVLE013": {
+      "name": "招商信诺运筹帷幄两全保险C款（投资连结型）",
+      "riskType": "L",
+      "status": "blocked",
+      "successCount": 0,
+      "failureCount": 1,
+      "file": "PVLE013.json"
+    }
+  },
+  "env": "UAT"
+}

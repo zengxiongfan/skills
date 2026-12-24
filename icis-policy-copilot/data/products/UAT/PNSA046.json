@@ -1,0 +1,65 @@
+{
+  "product": "PNSA046",
+  "name": "招商信诺海陆空意外伤害保险",
+  "riskType": "A",
+  "status": "usable",
+  "successCount": 3,
+  "failureCount": 0,
+  "plans": {
+    "01N": {
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16T17:35:40",
+      "params": {
+        "driver": "amount",
+        "amount": [
+          100000.0
+        ],
+        "age": [
+          40,
+          60
+        ],
+        "sex": [
+          0,
+          1
+        ]
+      },
+      "pitfalls": [],
+      "evidence": [
+        "P00025098066",
+        "P00025099337"
+      ]
+    },
+    "89M": {
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16（试算）",
+      "params": {
+        "driver": "amount",
+        "age": [
+          40
+        ]
+      },
+      "pitfalls": [],
+      "evidence": []
+    }
+  },
+  "pitfalls": [],
+  "notes": [],
+  "evidence": [
+    "P00025098066",
+    "P00025099337"
+  ],
+  "recipe": {
+    "samples": 0,
+    "elements": {},
+    "modeElements": {},
+    "observed": {},
+    "observedMedian": {},
+    "sourceContno": null
+  },
+  "updatedAt": "2026-11-16T17:35:40",
+  "env": "UAT"
+}

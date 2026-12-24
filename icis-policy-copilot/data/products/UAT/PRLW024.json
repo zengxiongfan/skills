@@ -1,0 +1,61 @@
+{
+  "product": "PRLW024",
+  "name": "招商信诺瑞享鑫生臻悦版终身寿险（分红型）",
+  "riskType": "L",
+  "status": "usable",
+  "successCount": 2,
+  "failureCount": 0,
+  "plans": {
+    "08X": {
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16T17:35:40",
+      "params": {
+        "driver": "premium",
+        "prem": [
+          10000
+        ],
+        "age": [
+          40
+        ],
+        "sex": [
+          0
+        ]
+      },
+      "pitfalls": [],
+      "evidence": [
+        "P00025099400"
+      ]
+    },
+    "09X": {
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16（试算）",
+      "params": {
+        "driver": "premium",
+        "age": [
+          40
+        ]
+      },
+      "pitfalls": [],
+      "evidence": []
+    }
+  },
+  "pitfalls": [],
+  "notes": [],
+  "evidence": [
+    "P00025099400"
+  ],
+  "recipe": {
+    "samples": 0,
+    "elements": {},
+    "modeElements": {},
+    "observed": {},
+    "observedMedian": {},
+    "sourceContno": null
+  },
+  "updatedAt": "2026-11-16T17:35:41",
+  "env": "UAT"
+}

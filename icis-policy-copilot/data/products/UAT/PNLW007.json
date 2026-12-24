@@ -1,0 +1,50 @@
+{
+  "product": "PNLW007",
+  "name": "招商信诺传家典佑终身寿险C款",
+  "riskType": "L",
+  "status": "usable",
+  "successCount": 2,
+  "failureCount": 0,
+  "plans": {
+    "CJDY00601": {
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16（试算）",
+      "params": {
+        "driver": "amount",
+        "amount": [
+          100000
+        ],
+        "age": [
+          40,
+          55
+        ],
+        "sex": [
+          1
+        ]
+      },
+      "pitfalls": [],
+      "evidence": [
+        "P00025098367"
+      ]
+    }
+  },
+  "pitfalls": [],
+  "notes": [
+    "CJDY00601 趸交/150岁/女40岁 保额10万可承保成功（P00025101659、P00025098367），但响应带 TBCheckError：悦享计划起投基本保额50万元；AppFlag=1 不受影响，若需严格合规请用保额≥50万"
+  ],
+  "evidence": [
+    "P00025098367"
+  ],
+  "recipe": {
+    "samples": 0,
+    "elements": {},
+    "modeElements": {},
+    "observed": {},
+    "observedMedian": {},
+    "sourceContno": null
+  },
+  "updatedAt": "2026-11-23T15:00:43",
+  "env": "UAT"
+}

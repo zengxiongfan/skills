@@ -1,0 +1,10411 @@
+{
+ "source": "prompt-studio/data/catalog.js",
+ "catalog_generated_at": "2026-11-17T16:32:51+08:00",
+ "catalog_today": "2026-11-17",
+ "env": "UAT3",
+ "count": 77,
+ "products": [
+  {
+   "code": "PMLD024",
+   "name": "招商信诺特定疾病保险B款",
+   "category": "重疾",
+   "groups": [
+    "重疾"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H1",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": 50000,
+    "max_amnt": 400000,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "10",
+     "20"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "5",
+     "10",
+     "20"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 10,
+    "insu_year_flag": "Y",
+    "pay_end_year": 10,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ],
+    "insu_year": [
+     "10",
+     "20"
+    ],
+    "pay_end_year": [
+     "5",
+     "10",
+     "20"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "unknown",
+    "successCount": 0,
+    "failureCount": 1,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 4,
+   "warnings": []
+  },
+  {
+   "code": "PMLP005",
+   "name": "招商信诺养老年金保险B款（互联网专属）",
+   "category": "持续年金",
+   "groups": [
+    "年金",
+    "持续年金"
+   ],
+   "risk_type": "R",
+   "risk_type1": "R1",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "premium",
+   "cal_mode": "P",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "GetIntv": [
+     "1",
+     "12"
+    ],
+    "GetYear": [
+     "55",
+     "60"
+    ],
+    "GetYearFlag": [
+     "A"
+    ],
+    "InsuYear": [
+     "100"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "0",
+     "5",
+     "10",
+     "15",
+     "20"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0",
+     "1",
+     "3",
+     "6",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 100,
+    "insu_year_flag": "A",
+    "pay_end_year": 10,
+    "pay_end_year_flag": "Y",
+    "get_year": 55,
+    "get_intv": 12
+   },
+   "allowed": {
+    "pay_intv": [
+     "0",
+     "1",
+     "3",
+     "6",
+     "12"
+    ],
+    "insu_year": [
+     "100"
+    ],
+    "pay_end_year": [
+     "0",
+     "5",
+     "10",
+     "15",
+     "20"
+    ],
+    "get_year": [
+     "55",
+     "60"
+    ],
+    "get_period": [],
+    "get_intv": [
+     "1",
+     "12"
+    ]
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PNGA001",
+   "name": "招商信诺身故及残疾意外伤害保险",
+   "category": "意外",
+   "groups": [
+    "意外"
+   ],
+   "risk_type": "A",
+   "risk_type1": "",
+   "mode": "risk",
+   "plan_count": 2,
+   "default_plan": null,
+   "plans": [
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": 1000,
+    "max_amnt": 2000000,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "1"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 1,
+    "insu_year_flag": "Y",
+    "pay_end_year": 1,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ],
+    "insu_year": [
+     "1"
+    ],
+    "pay_end_year": [
+     "1"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 3,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [
+    {
+     "code": "QNGA001",
+     "name": "招商信诺附加机动车相关意外伤害保险"
+    },
+    {
+     "code": "QNGA002",
+     "name": "招商信诺附加旅行意外伤害保险"
+    },
+    {
+     "code": "QNGA003",
+     "name": "招商信诺附加残疾意外伤害保险"
+    },
+    {
+     "code": "QNGA004",
+     "name": "招商信诺附加公共运输工具意外伤害保险"
+    },
+    {
+     "code": "QNGA005",
+     "name": "招商信诺附加身故每月伙食补贴意外伤害保险"
+    },
+    {
+     "code": "QNGA007",
+     "name": "招商信诺附加海陆空公共运输工具意外伤害保险"
+    },
+    {
+     "code": "QNGA008",
+     "name": "招商信诺附加消费安心意外伤害保险"
+    },
+    {
+     "code": "QNGA016",
+     "name": "招商信诺附加航空意外伤害保险"
+    },
+    {
+     "code": "QNGA017",
+     "name": "招商信诺附加节假日意外伤害保险"
+    },
+    {
+     "code": "QNGA018",
+     "name": "招商信诺附加重大自然灾害意外伤害保险"
+    },
+    {
+     "code": "QNGA021",
+     "name": "招商信诺附加每月关爱津贴意外伤害保险"
+    },
+    {
+     "code": "QNGH001",
+     "name": "招商信诺附加住院手术医疗保险"
+    }
+   ],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PNGH009",
+   "name": "招商信诺家庭定额给付医疗保险A款",
+   "category": "医疗",
+   "groups": [
+    "医疗"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H2",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "1"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 1,
+    "insu_year_flag": "Y",
+    "pay_end_year": 1,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ],
+    "insu_year": [
+     "1"
+    ],
+    "pay_end_year": [
+     "1"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 5,
+   "warnings": []
+  },
+  {
+   "code": "PNLA006",
+   "name": "招商信诺百万无忧意外伤害保险C款",
+   "category": "意外",
+   "groups": [
+    "意外"
+   ],
+   "risk_type": "A",
+   "risk_type1": "",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": 1000,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "30"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "10"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 30,
+    "insu_year_flag": "Y",
+    "pay_end_year": 10,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ],
+    "insu_year": [
+     "30"
+    ],
+    "pay_end_year": [
+     "10"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [
+    {
+     "code": "QNLE006",
+     "name": "招商信诺附加百万无忧两全保险C款"
+    }
+   ],
+   "duties": 2,
+   "warnings": []
+  },
+  {
+   "code": "PNLC002",
+   "name": "招商信诺财护宝终身护理保险B款（互联网专属）",
+   "category": "护理",
+   "groups": [
+    "护理"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H4",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "premium",
+   "cal_mode": "P",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "0",
+     "3",
+     "5",
+     "10",
+     "20"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0",
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 150,
+    "insu_year_flag": "A",
+    "pay_end_year": 10,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "0",
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "150"
+    ],
+    "pay_end_year": [
+     "0",
+     "3",
+     "5",
+     "10",
+     "20"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PNLC003",
+   "name": "招商信诺守护一生（臻享版）护理保险",
+   "category": "护理",
+   "groups": [
+    "护理"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H4",
+   "mode": "plan",
+   "plan_count": 8,
+   "default_plan": "37W",
+   "plans": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "5",
+     "10",
+     "15",
+     "20"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 150,
+    "insu_year_flag": "A",
+    "pay_end_year": 5,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ],
+    "insu_year": [
+     "150"
+    ],
+    "pay_end_year": [
+     "5",
+     "10",
+     "15",
+     "20"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [
+    {
+     "code": "QNLE010",
+     "name": "招商信诺附加守护一生（臻享版）两全保险"
+    }
+   ],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PNLC004",
+   "name": "招商信诺守护一生护理保险",
+   "category": "护理",
+   "groups": [
+    "护理"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H4",
+   "mode": "plan",
+   "plan_count": 4,
+   "default_plan": "33W",
+   "plans": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "5",
+     "10",
+     "15",
+     "20"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 150,
+    "insu_year_flag": "A",
+    "pay_end_year": 5,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ],
+    "insu_year": [
+     "150"
+    ],
+    "pay_end_year": [
+     "5",
+     "10",
+     "15",
+     "20"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": [
+    "plan_not_approved"
+   ]
+  },
+  {
+   "code": "PNLC005",
+   "name": "招商信诺财护丰润护理保险",
+   "category": "护理",
+   "groups": [
+    "护理"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H4",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "premium",
+   "cal_mode": "P",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "10",
+     "20"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 150,
+    "insu_year_flag": "A",
+    "pay_end_year": 10,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "150"
+    ],
+    "pay_end_year": [
+     "10",
+     "20"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PNLD012",
+   "name": "招商信诺少儿重大疾病保险B款（互联网专属）",
+   "category": "重疾",
+   "groups": [
+    "重疾"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H1",
+   "mode": "risk",
+   "plan_count": 4,
+   "default_plan": null,
+   "plans": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "23"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "23"
+    ],
+    "PayEndYearFlag": [
+     "A"
+    ],
+    "PayIntv": [
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 23,
+    "insu_year_flag": "A",
+    "pay_end_year": 23,
+    "pay_end_year_flag": "A",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "23"
+    ],
+    "pay_end_year": [
+     "23"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 4,
+   "warnings": []
+  },
+  {
+   "code": "PNLD021",
+   "name": "招商信诺如意保重大疾病保险",
+   "category": "重疾",
+   "groups": [
+    "重疾"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H1",
+   "mode": "plan",
+   "plan_count": 10,
+   "default_plan": "64V",
+   "plans": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": 1000,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "20",
+     "30",
+     "70"
+    ],
+    "InsuYearFlag": [
+     "A",
+     "Y"
+    ],
+    "PayEndYear": [
+     "10",
+     "15",
+     "20",
+     "30"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 20,
+    "insu_year_flag": "Y",
+    "pay_end_year": 10,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ],
+    "insu_year": [
+     "20",
+     "30",
+     "70"
+    ],
+    "pay_end_year": [
+     "10",
+     "15",
+     "20",
+     "30"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": [
+    "plan_not_approved"
+   ]
+  },
+  {
+   "code": "PNLD022",
+   "name": "招商信诺金小葵少儿重大疾病保险（互联网专属）",
+   "category": "重疾",
+   "groups": [
+    "重疾"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H1",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "25"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "25"
+    ],
+    "PayEndYearFlag": [
+     "A"
+    ],
+    "PayIntv": [
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 25,
+    "insu_year_flag": "A",
+    "pay_end_year": 25,
+    "pay_end_year_flag": "A",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "25"
+    ],
+    "pay_end_year": [
+     "25"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 1,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 2,
+   "warnings": []
+  },
+  {
+   "code": "PNLD025",
+   "name": "招商信诺福享康健臻享版重大疾病保险",
+   "category": "重疾",
+   "groups": [
+    "重疾"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H1",
+   "mode": "plan",
+   "plan_count": 16,
+   "default_plan": "01W",
+   "plans": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "70",
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "10",
+     "15",
+     "20",
+     "30"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 70,
+    "insu_year_flag": "A",
+    "pay_end_year": 10,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ],
+    "insu_year": [
+     "70",
+     "150"
+    ],
+    "pay_end_year": [
+     "10",
+     "15",
+     "20",
+     "30"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [
+    {
+     "code": "QNLE009",
+     "name": "招商信诺附加福享康健臻享版两全保险"
+    }
+   ],
+   "duties": 4,
+   "warnings": [
+    "plan_not_approved"
+   ]
+  },
+  {
+   "code": "PNLD026",
+   "name": "招商信诺爱享加倍2025重大疾病保险",
+   "category": "重疾",
+   "groups": [
+    "重疾"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H1",
+   "mode": "plan",
+   "plan_count": 12,
+   "default_plan": "AXZJ00307",
+   "plans": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "0",
+     "5",
+     "10",
+     "15",
+     "20",
+     "30"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0",
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 0,
+    "insu_year": 150,
+    "insu_year_flag": "A",
+    "pay_end_year": 0,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "0",
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "150"
+    ],
+    "pay_end_year": [
+     "0",
+     "5",
+     "10",
+     "15",
+     "20",
+     "30"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 2,
+   "warnings": [
+    "plan_not_approved"
+   ]
+  },
+  {
+   "code": "PNLD027",
+   "name": "招商信诺重大疾病保险C款（互联网专属）",
+   "category": "重疾",
+   "groups": [
+    "重疾"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H1",
+   "mode": "risk",
+   "plan_count": 2,
+   "default_plan": null,
+   "plans": [
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "10"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "10"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 10,
+    "insu_year_flag": "Y",
+    "pay_end_year": 10,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "10"
+    ],
+    "pay_end_year": [
+     "10"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 2,
+   "warnings": []
+  },
+  {
+   "code": "PNLD028",
+   "name": "招商信诺百万康爱特定疾病保险",
+   "category": "重疾",
+   "groups": [
+    "重疾"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H1",
+   "mode": "plan",
+   "plan_count": 20,
+   "default_plan": "01X",
+   "plans": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "20",
+     "30"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "10",
+     "15",
+     "20"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 30,
+    "insu_year_flag": "Y",
+    "pay_end_year": 20,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ],
+    "insu_year": [
+     "20",
+     "30"
+    ],
+    "pay_end_year": [
+     "10",
+     "15",
+     "20"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [
+    {
+     "code": "QNLE011",
+     "name": "招商信诺附加百万康爱两全保险"
+    }
+   ],
+   "duties": 4,
+   "warnings": [
+    "plan_not_approved"
+   ]
+  },
+  {
+   "code": "PNLD031",
+   "name": "招商信诺少儿重大疾病保险C款（互联网专属）",
+   "category": "重疾",
+   "groups": [
+    "重疾"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H1",
+   "mode": "risk",
+   "plan_count": 12,
+   "default_plan": null,
+   "plans": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "23"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "23"
+    ],
+    "PayEndYearFlag": [
+     "A"
+    ],
+    "PayIntv": [
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 23,
+    "insu_year_flag": "A",
+    "pay_end_year": 23,
+    "pay_end_year_flag": "A",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "23"
+    ],
+    "pay_end_year": [
+     "23"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 12,
+   "warnings": []
+  },
+  {
+   "code": "PNLW005",
+   "name": "招商信诺安心人生（臻享版）终身寿险",
+   "category": "终身寿险",
+   "groups": [
+    "寿险",
+    "终身寿险"
+   ],
+   "risk_type": "L",
+   "risk_type1": "L2",
+   "mode": "plan",
+   "plan_count": 4,
+   "default_plan": "87V",
+   "plans": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "3",
+     "5",
+     "10",
+     "15"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 150,
+    "insu_year_flag": "A",
+    "pay_end_year": 3,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ],
+    "insu_year": [
+     "150"
+    ],
+    "pay_end_year": [
+     "3",
+     "5",
+     "10",
+     "15"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": [
+    "plan_not_approved"
+   ]
+  },
+  {
+   "code": "PNLW007",
+   "name": "招商信诺传家典佑终身寿险C款",
+   "category": "终身寿险",
+   "groups": [
+    "寿险",
+    "终身寿险"
+   ],
+   "risk_type": "L",
+   "risk_type1": "L2",
+   "mode": "plan",
+   "plan_count": 12,
+   "default_plan": "CJDY00601",
+   "plans": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "0",
+     "3",
+     "5",
+     "10",
+     "20",
+     "30"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0",
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 0,
+    "insu_year": 150,
+    "insu_year_flag": "A",
+    "pay_end_year": 0,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "0",
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "150"
+    ],
+    "pay_end_year": [
+     "0",
+     "3",
+     "5",
+     "10",
+     "20",
+     "30"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 2,
+   "warnings": []
+  },
+  {
+   "code": "PNSA024",
+   "name": "招商信诺心意保一年期意外伤害保险",
+   "category": "意外",
+   "groups": [
+    "意外"
+   ],
+   "risk_type": "A",
+   "risk_type1": "",
+   "mode": "risk",
+   "plan_count": 1,
+   "default_plan": null,
+   "plans": [
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": 50000,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "1"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 1,
+    "insu_year_flag": "Y",
+    "pay_end_year": 1,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ],
+    "insu_year": [
+     "1"
+    ],
+    "pay_end_year": [
+     "1"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PNSA042",
+   "name": "招商信诺一年期意外伤害保险A款（互联网专属）",
+   "category": "意外",
+   "groups": [
+    "意外"
+   ],
+   "risk_type": "A",
+   "risk_type1": "",
+   "mode": "plan",
+   "plan_count": 2,
+   "default_plan": "81Q",
+   "plans": [
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": 50,
+    "max_amnt": 1000000,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "1"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0",
+     "1",
+     "3",
+     "6"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 0,
+    "insu_year": 1,
+    "insu_year_flag": "Y",
+    "pay_end_year": 0,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "0",
+     "1",
+     "3",
+     "6"
+    ],
+    "insu_year": [
+     "1"
+    ],
+    "pay_end_year": [
+     "1"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 6,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": [
+    "plan_not_approved"
+   ]
+  },
+  {
+   "code": "PNSA043",
+   "name": "招商信诺交通宝意外伤害保险（互联网专属）",
+   "category": "意外",
+   "groups": [
+    "意外"
+   ],
+   "risk_type": "A",
+   "risk_type1": "",
+   "mode": "plan",
+   "plan_count": 68,
+   "default_plan": "25L",
+   "plans": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": 1000,
+    "max_amnt": 1000000,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "16",
+     "17",
+     "18",
+     "19",
+     "20",
+     "21",
+     "22",
+     "23",
+     "24",
+     "25",
+     "26",
+     "27",
+     "28",
+     "29",
+     "30",
+     "31",
+     "32",
+     "33",
+     "34",
+     "35",
+     "36",
+     "37",
+     "38",
+     "39",
+     "40",
+     "41",
+     "42",
+     "43",
+     "44",
+     "45",
+     "46",
+     "47",
+     "48",
+     "49",
+     "50",
+     "51",
+     "52",
+     "53",
+     "54",
+     "55",
+     "56",
+     "57",
+     "58",
+     "59",
+     "60",
+     "61",
+     "62",
+     "63",
+     "64",
+     "65",
+     "66",
+     "67",
+     "68",
+     "69",
+     "70",
+     "71",
+     "72",
+     "73",
+     "74",
+     "75",
+     "76",
+     "77",
+     "78",
+     "79",
+     "80",
+     "81",
+     "82",
+     "83",
+     "84",
+     "85",
+     "86",
+     "87",
+     "88",
+     "89",
+     "90",
+     "91",
+     "92",
+     "93",
+     "94",
+     "95",
+     "96",
+     "97",
+     "98",
+     "99",
+     "100",
+     "101",
+     "102",
+     "103",
+     "104",
+     "105",
+     "106",
+     "107",
+     "108",
+     "109",
+     "110",
+     "111",
+     "112",
+     "113",
+     "114",
+     "115",
+     "116",
+     "117",
+     "118",
+     "119",
+     "120",
+     "121",
+     "122",
+     "123",
+     "124",
+     "125",
+     "126",
+     "127",
+     "128",
+     "129",
+     "130",
+     "131",
+     "132",
+     "133",
+     "134",
+     "135",
+     "136",
+     "137",
+     "138",
+     "139",
+     "140",
+     "141",
+     "142",
+     "143",
+     "144",
+     "145",
+     "146",
+     "147",
+     "148",
+     "149",
+     "150",
+     "151",
+     "152",
+     "153",
+     "154",
+     "155",
+     "156",
+     "157",
+     "158",
+     "159",
+     "160",
+     "161",
+     "162",
+     "163",
+     "164",
+     "165",
+     "166",
+     "167",
+     "168",
+     "169",
+     "170",
+     "171",
+     "172",
+     "173",
+     "174",
+     "175",
+     "176",
+     "177",
+     "178",
+     "179",
+     "180",
+     "181",
+     "182",
+     "183",
+     "184",
+     "185",
+     "186",
+     "187",
+     "188",
+     "189",
+     "190",
+     "191",
+     "192",
+     "193",
+     "194",
+     "195",
+     "196",
+     "197",
+     "198",
+     "199",
+     "200",
+     "201",
+     "202",
+     "203",
+     "204",
+     "205",
+     "206",
+     "207",
+     "208",
+     "209",
+     "210",
+     "211",
+     "212",
+     "213",
+     "214",
+     "215",
+     "216",
+     "217",
+     "218",
+     "219",
+     "220",
+     "221",
+     "222",
+     "223",
+     "224",
+     "225",
+     "226",
+     "227",
+     "228",
+     "229",
+     "230",
+     "231",
+     "232",
+     "233",
+     "234",
+     "235",
+     "236",
+     "237",
+     "238",
+     "239",
+     "240",
+     "241",
+     "242",
+     "243",
+     "244",
+     "245",
+     "246",
+     "247",
+     "248",
+     "249",
+     "250",
+     "251",
+     "252",
+     "253",
+     "254",
+     "255",
+     "256",
+     "257",
+     "258",
+     "259",
+     "260",
+     "261",
+     "262",
+     "263",
+     "264",
+     "265",
+     "266",
+     "267",
+     "268",
+     "269",
+     "270",
+     "271",
+     "272",
+     "273",
+     "274",
+     "275",
+     "276",
+     "277",
+     "278",
+     "279",
+     "280",
+     "281",
+     "282",
+     "283",
+     "284",
+     "285",
+     "286",
+     "287",
+     "288",
+     "289",
+     "290",
+     "291",
+     "292",
+     "293",
+     "294",
+     "295",
+     "296",
+     "297",
+     "298",
+     "299",
+     "300",
+     "301",
+     "302",
+     "303",
+     "304",
+     "305",
+     "306",
+     "307",
+     "308",
+     "309",
+     "310",
+     "311",
+     "312",
+     "313",
+     "314",
+     "315",
+     "316",
+     "317",
+     "318",
+     "319",
+     "320",
+     "321",
+     "322",
+     "323",
+     "324",
+     "325",
+     "326",
+     "327",
+     "328",
+     "329",
+     "330",
+     "331",
+     "332",
+     "333",
+     "334",
+     "335",
+     "336",
+     "337",
+     "338",
+     "339",
+     "340",
+     "341",
+     "342",
+     "343",
+     "344",
+     "345",
+     "346",
+     "347",
+     "348",
+     "349",
+     "350",
+     "351",
+     "352",
+     "353",
+     "354",
+     "355",
+     "356",
+     "357",
+     "358",
+     "359",
+     "360",
+     "361",
+     "362",
+     "363",
+     "364",
+     "365"
+    ],
+    "InsuYearFlag": [
+     "D",
+     "Y"
+    ],
+    "PayEndYear": [
+     "0"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 0,
+    "insu_year": 30,
+    "insu_year_flag": "D",
+    "pay_end_year": 0,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "0"
+    ],
+    "insu_year": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "16",
+     "17",
+     "18",
+     "19",
+     "20",
+     "21",
+     "22",
+     "23",
+     "24",
+     "25",
+     "26",
+     "27",
+     "28",
+     "29",
+     "30",
+     "31",
+     "32",
+     "33",
+     "34",
+     "35",
+     "36",
+     "37",
+     "38",
+     "39",
+     "40",
+     "41",
+     "42",
+     "43",
+     "44",
+     "45",
+     "46",
+     "47",
+     "48",
+     "49",
+     "50",
+     "51",
+     "52",
+     "53",
+     "54",
+     "55",
+     "56",
+     "57",
+     "58",
+     "59",
+     "60",
+     "61",
+     "62",
+     "63",
+     "64",
+     "65",
+     "66",
+     "67",
+     "68",
+     "69",
+     "70",
+     "71",
+     "72",
+     "73",
+     "74",
+     "75",
+     "76",
+     "77",
+     "78",
+     "79",
+     "80",
+     "81",
+     "82",
+     "83",
+     "84",
+     "85",
+     "86",
+     "87",
+     "88",
+     "89",
+     "90",
+     "91",
+     "92",
+     "93",
+     "94",
+     "95",
+     "96",
+     "97",
+     "98",
+     "99",
+     "100",
+     "101",
+     "102",
+     "103",
+     "104",
+     "105",
+     "106",
+     "107",
+     "108",
+     "109",
+     "110",
+     "111",
+     "112",
+     "113",
+     "114",
+     "115",
+     "116",
+     "117",
+     "118",
+     "119",
+     "120",
+     "121",
+     "122",
+     "123",
+     "124",
+     "125",
+     "126",
+     "127",
+     "128",
+     "129",
+     "130",
+     "131",
+     "132",
+     "133",
+     "134",
+     "135",
+     "136",
+     "137",
+     "138",
+     "139",
+     "140",
+     "141",
+     "142",
+     "143",
+     "144",
+     "145",
+     "146",
+     "147",
+     "148",
+     "149",
+     "150",
+     "151",
+     "152",
+     "153",
+     "154",
+     "155",
+     "156",
+     "157",
+     "158",
+     "159",
+     "160",
+     "161",
+     "162",
+     "163",
+     "164",
+     "165",
+     "166",
+     "167",
+     "168",
+     "169",
+     "170",
+     "171",
+     "172",
+     "173",
+     "174",
+     "175",
+     "176",
+     "177",
+     "178",
+     "179",
+     "180",
+     "181",
+     "182",
+     "183",
+     "184",
+     "185",
+     "186",
+     "187",
+     "188",
+     "189",
+     "190",
+     "191",
+     "192",
+     "193",
+     "194",
+     "195",
+     "196",
+     "197",
+     "198",
+     "199",
+     "200",
+     "201",
+     "202",
+     "203",
+     "204",
+     "205",
+     "206",
+     "207",
+     "208",
+     "209",
+     "210",
+     "211",
+     "212",
+     "213",
+     "214",
+     "215",
+     "216",
+     "217",
+     "218",
+     "219",
+     "220",
+     "221",
+     "222",
+     "223",
+     "224",
+     "225",
+     "226",
+     "227",
+     "228",
+     "229",
+     "230",
+     "231",
+     "232",
+     "233",
+     "234",
+     "235",
+     "236",
+     "237",
+     "238",
+     "239",
+     "240",
+     "241",
+     "242",
+     "243",
+     "244",
+     "245",
+     "246",
+     "247",
+     "248",
+     "249",
+     "250",
+     "251",
+     "252",
+     "253",
+     "254",
+     "255",
+     "256",
+     "257",
+     "258",
+     "259",
+     "260",
+     "261",
+     "262",
+     "263",
+     "264",
+     "265",
+     "266",
+     "267",
+     "268",
+     "269",
+     "270",
+     "271",
+     "272",
+     "273",
+     "274",
+     "275",
+     "276",
+     "277",
+     "278",
+     "279",
+     "280",
+     "281",
+     "282",
+     "283",
+     "284",
+     "285",
+     "286",
+     "287",
+     "288",
+     "289",
+     "290",
+     "291",
+     "292",
+     "293",
+     "294",
+     "295",
+     "296",
+     "297",
+     "298",
+     "299",
+     "300",
+     "301",
+     "302",
+     "303",
+     "304",
+     "305",
+     "306",
+     "307",
+     "308",
+     "309",
+     "310",
+     "311",
+     "312",
+     "313",
+     "314",
+     "315",
+     "316",
+     "317",
+     "318",
+     "319",
+     "320",
+     "321",
+     "322",
+     "323",
+     "324",
+     "325",
+     "326",
+     "327",
+     "328",
+     "329",
+     "330",
+     "331",
+     "332",
+     "333",
+     "334",
+     "335",
+     "336",
+     "337",
+     "338",
+     "339",
+     "340",
+     "341",
+     "342",
+     "343",
+     "344",
+     "345",
+     "346",
+     "347",
+     "348",
+     "349",
+     "350",
+     "351",
+     "352",
+     "353",
+     "354",
+     "355",
+     "356",
+     "357",
+     "358",
+     "359",
+     "360",
+     "361",
+     "362",
+     "363",
+     "364",
+     "365"
+    ],
+    "pay_end_year": [
+     "0"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 4,
+   "warnings": [
+    "plan_not_approved"
+   ]
+  },
+  {
+   "code": "PNSA044",
+   "name": "招商信诺综合意外伤害保险A款（互联网专属）",
+   "category": "意外",
+   "groups": [
+    "意外"
+   ],
+   "risk_type": "A",
+   "risk_type1": "",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "16",
+     "17",
+     "18",
+     "19",
+     "20",
+     "21",
+     "22",
+     "23",
+     "24",
+     "25",
+     "26",
+     "27",
+     "28",
+     "29",
+     "30",
+     "31",
+     "32",
+     "33",
+     "34",
+     "35",
+     "36",
+     "37",
+     "38",
+     "39",
+     "40",
+     "41",
+     "42",
+     "43",
+     "44",
+     "45",
+     "46",
+     "47",
+     "48",
+     "49",
+     "50",
+     "51",
+     "52",
+     "53",
+     "54",
+     "55",
+     "56",
+     "57",
+     "58",
+     "59",
+     "60",
+     "61",
+     "62",
+     "63",
+     "64",
+     "65",
+     "66",
+     "67",
+     "68",
+     "69",
+     "70",
+     "71",
+     "72",
+     "73",
+     "74",
+     "75",
+     "76",
+     "77",
+     "78",
+     "79",
+     "80",
+     "81",
+     "82",
+     "83",
+     "84",
+     "85",
+     "86",
+     "87",
+     "88",
+     "89",
+     "90",
+     "91",
+     "92",
+     "93",
+     "94",
+     "95",
+     "96",
+     "97",
+     "98",
+     "99",
+     "100",
+     "101",
+     "102",
+     "103",
+     "104",
+     "105",
+     "106",
+     "107",
+     "108",
+     "109",
+     "110",
+     "111",
+     "112",
+     "113",
+     "114",
+     "115",
+     "116",
+     "117",
+     "118",
+     "119",
+     "120",
+     "121",
+     "122",
+     "123",
+     "124",
+     "125",
+     "126",
+     "127",
+     "128",
+     "129",
+     "130",
+     "131",
+     "132",
+     "133",
+     "134",
+     "135",
+     "136",
+     "137",
+     "138",
+     "139",
+     "140",
+     "141",
+     "142",
+     "143",
+     "144",
+     "145",
+     "146",
+     "147",
+     "148",
+     "149",
+     "150",
+     "151",
+     "152",
+     "153",
+     "154",
+     "155",
+     "156",
+     "157",
+     "158",
+     "159",
+     "160",
+     "161",
+     "162",
+     "163",
+     "164",
+     "165",
+     "166",
+     "167",
+     "168",
+     "169",
+     "170",
+     "171",
+     "172",
+     "173",
+     "174",
+     "175",
+     "176",
+     "177",
+     "178",
+     "179",
+     "180",
+     "181",
+     "182",
+     "183",
+     "184",
+     "185",
+     "186",
+     "187",
+     "188",
+     "189",
+     "190",
+     "191",
+     "192",
+     "193",
+     "194",
+     "195",
+     "196",
+     "197",
+     "198",
+     "199",
+     "200",
+     "201",
+     "202",
+     "203",
+     "204",
+     "205",
+     "206",
+     "207",
+     "208",
+     "209",
+     "210",
+     "211",
+     "212",
+     "213",
+     "214",
+     "215",
+     "216",
+     "217",
+     "218",
+     "219",
+     "220",
+     "221",
+     "222",
+     "223",
+     "224",
+     "225",
+     "226",
+     "227",
+     "228",
+     "229",
+     "230",
+     "231",
+     "232",
+     "233",
+     "234",
+     "235",
+     "236",
+     "237",
+     "238",
+     "239",
+     "240",
+     "241",
+     "242",
+     "243",
+     "244",
+     "245",
+     "246",
+     "247",
+     "248",
+     "249",
+     "250",
+     "251",
+     "252",
+     "253",
+     "254",
+     "255",
+     "256",
+     "257",
+     "258",
+     "259",
+     "260",
+     "261",
+     "262",
+     "263",
+     "264",
+     "265",
+     "266",
+     "267",
+     "268",
+     "269",
+     "270",
+     "271",
+     "272",
+     "273",
+     "274",
+     "275",
+     "276",
+     "277",
+     "278",
+     "279",
+     "280",
+     "281",
+     "282",
+     "283",
+     "284",
+     "285",
+     "286",
+     "287",
+     "288",
+     "289",
+     "290",
+     "291",
+     "292",
+     "293",
+     "294",
+     "295",
+     "296",
+     "297",
+     "298",
+     "299",
+     "300",
+     "301",
+     "302",
+     "303",
+     "304",
+     "305",
+     "306",
+     "307",
+     "308",
+     "309",
+     "310",
+     "311",
+     "312",
+     "313",
+     "314",
+     "315",
+     "316",
+     "317",
+     "318",
+     "319",
+     "320",
+     "321",
+     "322",
+     "323",
+     "324",
+     "325",
+     "326",
+     "327",
+     "328",
+     "329",
+     "330",
+     "331",
+     "332",
+     "333",
+     "334",
+     "335",
+     "336",
+     "337",
+     "338",
+     "339",
+     "340",
+     "341",
+     "342",
+     "343",
+     "344",
+     "345",
+     "346",
+     "347",
+     "348",
+     "349",
+     "350",
+     "351",
+     "352",
+     "353",
+     "354",
+     "355",
+     "356",
+     "357",
+     "358",
+     "359",
+     "360",
+     "361",
+     "362",
+     "363",
+     "364",
+     "365"
+    ],
+    "InsuYearFlag": [
+     "D",
+     "Y"
+    ],
+    "PayEndYear": [
+     "0"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 0,
+    "insu_year": 150,
+    "insu_year_flag": "Y",
+    "pay_end_year": 0,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "0"
+    ],
+    "insu_year": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "16",
+     "17",
+     "18",
+     "19",
+     "20",
+     "21",
+     "22",
+     "23",
+     "24",
+     "25",
+     "26",
+     "27",
+     "28",
+     "29",
+     "30",
+     "31",
+     "32",
+     "33",
+     "34",
+     "35",
+     "36",
+     "37",
+     "38",
+     "39",
+     "40",
+     "41",
+     "42",
+     "43",
+     "44",
+     "45",
+     "46",
+     "47",
+     "48",
+     "49",
+     "50",
+     "51",
+     "52",
+     "53",
+     "54",
+     "55",
+     "56",
+     "57",
+     "58",
+     "59",
+     "60",
+     "61",
+     "62",
+     "63",
+     "64",
+     "65",
+     "66",
+     "67",
+     "68",
+     "69",
+     "70",
+     "71",
+     "72",
+     "73",
+     "74",
+     "75",
+     "76",
+     "77",
+     "78",
+     "79",
+     "80",
+     "81",
+     "82",
+     "83",
+     "84",
+     "85",
+     "86",
+     "87",
+     "88",
+     "89",
+     "90",
+     "91",
+     "92",
+     "93",
+     "94",
+     "95",
+     "96",
+     "97",
+     "98",
+     "99",
+     "100",
+     "101",
+     "102",
+     "103",
+     "104",
+     "105",
+     "106",
+     "107",
+     "108",
+     "109",
+     "110",
+     "111",
+     "112",
+     "113",
+     "114",
+     "115",
+     "116",
+     "117",
+     "118",
+     "119",
+     "120",
+     "121",
+     "122",
+     "123",
+     "124",
+     "125",
+     "126",
+     "127",
+     "128",
+     "129",
+     "130",
+     "131",
+     "132",
+     "133",
+     "134",
+     "135",
+     "136",
+     "137",
+     "138",
+     "139",
+     "140",
+     "141",
+     "142",
+     "143",
+     "144",
+     "145",
+     "146",
+     "147",
+     "148",
+     "149",
+     "150",
+     "151",
+     "152",
+     "153",
+     "154",
+     "155",
+     "156",
+     "157",
+     "158",
+     "159",
+     "160",
+     "161",
+     "162",
+     "163",
+     "164",
+     "165",
+     "166",
+     "167",
+     "168",
+     "169",
+     "170",
+     "171",
+     "172",
+     "173",
+     "174",
+     "175",
+     "176",
+     "177",
+     "178",
+     "179",
+     "180",
+     "181",
+     "182",
+     "183",
+     "184",
+     "185",
+     "186",
+     "187",
+     "188",
+     "189",
+     "190",
+     "191",
+     "192",
+     "193",
+     "194",
+     "195",
+     "196",
+     "197",
+     "198",
+     "199",
+     "200",
+     "201",
+     "202",
+     "203",
+     "204",
+     "205",
+     "206",
+     "207",
+     "208",
+     "209",
+     "210",
+     "211",
+     "212",
+     "213",
+     "214",
+     "215",
+     "216",
+     "217",
+     "218",
+     "219",
+     "220",
+     "221",
+     "222",
+     "223",
+     "224",
+     "225",
+     "226",
+     "227",
+     "228",
+     "229",
+     "230",
+     "231",
+     "232",
+     "233",
+     "234",
+     "235",
+     "236",
+     "237",
+     "238",
+     "239",
+     "240",
+     "241",
+     "242",
+     "243",
+     "244",
+     "245",
+     "246",
+     "247",
+     "248",
+     "249",
+     "250",
+     "251",
+     "252",
+     "253",
+     "254",
+     "255",
+     "256",
+     "257",
+     "258",
+     "259",
+     "260",
+     "261",
+     "262",
+     "263",
+     "264",
+     "265",
+     "266",
+     "267",
+     "268",
+     "269",
+     "270",
+     "271",
+     "272",
+     "273",
+     "274",
+     "275",
+     "276",
+     "277",
+     "278",
+     "279",
+     "280",
+     "281",
+     "282",
+     "283",
+     "284",
+     "285",
+     "286",
+     "287",
+     "288",
+     "289",
+     "290",
+     "291",
+     "292",
+     "293",
+     "294",
+     "295",
+     "296",
+     "297",
+     "298",
+     "299",
+     "300",
+     "301",
+     "302",
+     "303",
+     "304",
+     "305",
+     "306",
+     "307",
+     "308",
+     "309",
+     "310",
+     "311",
+     "312",
+     "313",
+     "314",
+     "315",
+     "316",
+     "317",
+     "318",
+     "319",
+     "320",
+     "321",
+     "322",
+     "323",
+     "324",
+     "325",
+     "326",
+     "327",
+     "328",
+     "329",
+     "330",
+     "331",
+     "332",
+     "333",
+     "334",
+     "335",
+     "336",
+     "337",
+     "338",
+     "339",
+     "340",
+     "341",
+     "342",
+     "343",
+     "344",
+     "345",
+     "346",
+     "347",
+     "348",
+     "349",
+     "350",
+     "351",
+     "352",
+     "353",
+     "354",
+     "355",
+     "356",
+     "357",
+     "358",
+     "359",
+     "360",
+     "361",
+     "362",
+     "363",
+     "364",
+     "365"
+    ],
+    "pay_end_year": [
+     "0"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 1,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 11,
+   "warnings": []
+  },
+  {
+   "code": "PNSA045",
+   "name": "招商信诺综合意外伤害保险A款（互联网专属）",
+   "category": "意外",
+   "groups": [
+    "意外"
+   ],
+   "risk_type": "A",
+   "risk_type1": "",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "16",
+     "17",
+     "18",
+     "19",
+     "20",
+     "21",
+     "22",
+     "23",
+     "24",
+     "25",
+     "26",
+     "27",
+     "28",
+     "29",
+     "30",
+     "31",
+     "32",
+     "33",
+     "34",
+     "35",
+     "36",
+     "37",
+     "38",
+     "39",
+     "40",
+     "41",
+     "42",
+     "43",
+     "44",
+     "45",
+     "46",
+     "47",
+     "48",
+     "49",
+     "50",
+     "51",
+     "52",
+     "53",
+     "54",
+     "55",
+     "56",
+     "57",
+     "58",
+     "59",
+     "60",
+     "61",
+     "62",
+     "63",
+     "64",
+     "65",
+     "66",
+     "67",
+     "68",
+     "69",
+     "70",
+     "71",
+     "72",
+     "73",
+     "74",
+     "75",
+     "76",
+     "77",
+     "78",
+     "79",
+     "80",
+     "81",
+     "82",
+     "83",
+     "84",
+     "85",
+     "86",
+     "87",
+     "88",
+     "89",
+     "90",
+     "91",
+     "92",
+     "93",
+     "94",
+     "95",
+     "96",
+     "97",
+     "98",
+     "99",
+     "100",
+     "101",
+     "102",
+     "103",
+     "104",
+     "105",
+     "106",
+     "107",
+     "108",
+     "109",
+     "110",
+     "111",
+     "112",
+     "113",
+     "114",
+     "115",
+     "116",
+     "117",
+     "118",
+     "119",
+     "120",
+     "121",
+     "122",
+     "123",
+     "124",
+     "125",
+     "126",
+     "127",
+     "128",
+     "129",
+     "130",
+     "131",
+     "132",
+     "133",
+     "134",
+     "135",
+     "136",
+     "137",
+     "138",
+     "139",
+     "140",
+     "141",
+     "142",
+     "143",
+     "144",
+     "145",
+     "146",
+     "147",
+     "148",
+     "149",
+     "150",
+     "151",
+     "152",
+     "153",
+     "154",
+     "155",
+     "156",
+     "157",
+     "158",
+     "159",
+     "160",
+     "161",
+     "162",
+     "163",
+     "164",
+     "165",
+     "166",
+     "167",
+     "168",
+     "169",
+     "170",
+     "171",
+     "172",
+     "173",
+     "174",
+     "175",
+     "176",
+     "177",
+     "178",
+     "179",
+     "180",
+     "181",
+     "182",
+     "183",
+     "184",
+     "185",
+     "186",
+     "187",
+     "188",
+     "189",
+     "190",
+     "191",
+     "192",
+     "193",
+     "194",
+     "195",
+     "196",
+     "197",
+     "198",
+     "199",
+     "200",
+     "201",
+     "202",
+     "203",
+     "204",
+     "205",
+     "206",
+     "207",
+     "208",
+     "209",
+     "210",
+     "211",
+     "212",
+     "213",
+     "214",
+     "215",
+     "216",
+     "217",
+     "218",
+     "219",
+     "220",
+     "221",
+     "222",
+     "223",
+     "224",
+     "225",
+     "226",
+     "227",
+     "228",
+     "229",
+     "230",
+     "231",
+     "232",
+     "233",
+     "234",
+     "235",
+     "236",
+     "237",
+     "238",
+     "239",
+     "240",
+     "241",
+     "242",
+     "243",
+     "244",
+     "245",
+     "246",
+     "247",
+     "248",
+     "249",
+     "250",
+     "251",
+     "252",
+     "253",
+     "254",
+     "255",
+     "256",
+     "257",
+     "258",
+     "259",
+     "260",
+     "261",
+     "262",
+     "263",
+     "264",
+     "265",
+     "266",
+     "267",
+     "268",
+     "269",
+     "270",
+     "271",
+     "272",
+     "273",
+     "274",
+     "275",
+     "276",
+     "277",
+     "278",
+     "279",
+     "280",
+     "281",
+     "282",
+     "283",
+     "284",
+     "285",
+     "286",
+     "287",
+     "288",
+     "289",
+     "290",
+     "291",
+     "292",
+     "293",
+     "294",
+     "295",
+     "296",
+     "297",
+     "298",
+     "299",
+     "300",
+     "301",
+     "302",
+     "303",
+     "304",
+     "305",
+     "306",
+     "307",
+     "308",
+     "309",
+     "310",
+     "311",
+     "312",
+     "313",
+     "314",
+     "315",
+     "316",
+     "317",
+     "318",
+     "319",
+     "320",
+     "321",
+     "322",
+     "323",
+     "324",
+     "325",
+     "326",
+     "327",
+     "328",
+     "329",
+     "330",
+     "331",
+     "332",
+     "333",
+     "334",
+     "335",
+     "336",
+     "337",
+     "338",
+     "339",
+     "340",
+     "341",
+     "342",
+     "343",
+     "344",
+     "345",
+     "346",
+     "347",
+     "348",
+     "349",
+     "350",
+     "351",
+     "352",
+     "353",
+     "354",
+     "355",
+     "356",
+     "357",
+     "358",
+     "359",
+     "360",
+     "361",
+     "362",
+     "363",
+     "364",
+     "365"
+    ],
+    "InsuYearFlag": [
+     "D",
+     "Y"
+    ],
+    "PayEndYear": [
+     "0"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 0,
+    "insu_year": 150,
+    "insu_year_flag": "Y",
+    "pay_end_year": 0,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "0"
+    ],
+    "insu_year": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "16",
+     "17",
+     "18",
+     "19",
+     "20",
+     "21",
+     "22",
+     "23",
+     "24",
+     "25",
+     "26",
+     "27",
+     "28",
+     "29",
+     "30",
+     "31",
+     "32",
+     "33",
+     "34",
+     "35",
+     "36",
+     "37",
+     "38",
+     "39",
+     "40",
+     "41",
+     "42",
+     "43",
+     "44",
+     "45",
+     "46",
+     "47",
+     "48",
+     "49",
+     "50",
+     "51",
+     "52",
+     "53",
+     "54",
+     "55",
+     "56",
+     "57",
+     "58",
+     "59",
+     "60",
+     "61",
+     "62",
+     "63",
+     "64",
+     "65",
+     "66",
+     "67",
+     "68",
+     "69",
+     "70",
+     "71",
+     "72",
+     "73",
+     "74",
+     "75",
+     "76",
+     "77",
+     "78",
+     "79",
+     "80",
+     "81",
+     "82",
+     "83",
+     "84",
+     "85",
+     "86",
+     "87",
+     "88",
+     "89",
+     "90",
+     "91",
+     "92",
+     "93",
+     "94",
+     "95",
+     "96",
+     "97",
+     "98",
+     "99",
+     "100",
+     "101",
+     "102",
+     "103",
+     "104",
+     "105",
+     "106",
+     "107",
+     "108",
+     "109",
+     "110",
+     "111",
+     "112",
+     "113",
+     "114",
+     "115",
+     "116",
+     "117",
+     "118",
+     "119",
+     "120",
+     "121",
+     "122",
+     "123",
+     "124",
+     "125",
+     "126",
+     "127",
+     "128",
+     "129",
+     "130",
+     "131",
+     "132",
+     "133",
+     "134",
+     "135",
+     "136",
+     "137",
+     "138",
+     "139",
+     "140",
+     "141",
+     "142",
+     "143",
+     "144",
+     "145",
+     "146",
+     "147",
+     "148",
+     "149",
+     "150",
+     "151",
+     "152",
+     "153",
+     "154",
+     "155",
+     "156",
+     "157",
+     "158",
+     "159",
+     "160",
+     "161",
+     "162",
+     "163",
+     "164",
+     "165",
+     "166",
+     "167",
+     "168",
+     "169",
+     "170",
+     "171",
+     "172",
+     "173",
+     "174",
+     "175",
+     "176",
+     "177",
+     "178",
+     "179",
+     "180",
+     "181",
+     "182",
+     "183",
+     "184",
+     "185",
+     "186",
+     "187",
+     "188",
+     "189",
+     "190",
+     "191",
+     "192",
+     "193",
+     "194",
+     "195",
+     "196",
+     "197",
+     "198",
+     "199",
+     "200",
+     "201",
+     "202",
+     "203",
+     "204",
+     "205",
+     "206",
+     "207",
+     "208",
+     "209",
+     "210",
+     "211",
+     "212",
+     "213",
+     "214",
+     "215",
+     "216",
+     "217",
+     "218",
+     "219",
+     "220",
+     "221",
+     "222",
+     "223",
+     "224",
+     "225",
+     "226",
+     "227",
+     "228",
+     "229",
+     "230",
+     "231",
+     "232",
+     "233",
+     "234",
+     "235",
+     "236",
+     "237",
+     "238",
+     "239",
+     "240",
+     "241",
+     "242",
+     "243",
+     "244",
+     "245",
+     "246",
+     "247",
+     "248",
+     "249",
+     "250",
+     "251",
+     "252",
+     "253",
+     "254",
+     "255",
+     "256",
+     "257",
+     "258",
+     "259",
+     "260",
+     "261",
+     "262",
+     "263",
+     "264",
+     "265",
+     "266",
+     "267",
+     "268",
+     "269",
+     "270",
+     "271",
+     "272",
+     "273",
+     "274",
+     "275",
+     "276",
+     "277",
+     "278",
+     "279",
+     "280",
+     "281",
+     "282",
+     "283",
+     "284",
+     "285",
+     "286",
+     "287",
+     "288",
+     "289",
+     "290",
+     "291",
+     "292",
+     "293",
+     "294",
+     "295",
+     "296",
+     "297",
+     "298",
+     "299",
+     "300",
+     "301",
+     "302",
+     "303",
+     "304",
+     "305",
+     "306",
+     "307",
+     "308",
+     "309",
+     "310",
+     "311",
+     "312",
+     "313",
+     "314",
+     "315",
+     "316",
+     "317",
+     "318",
+     "319",
+     "320",
+     "321",
+     "322",
+     "323",
+     "324",
+     "325",
+     "326",
+     "327",
+     "328",
+     "329",
+     "330",
+     "331",
+     "332",
+     "333",
+     "334",
+     "335",
+     "336",
+     "337",
+     "338",
+     "339",
+     "340",
+     "341",
+     "342",
+     "343",
+     "344",
+     "345",
+     "346",
+     "347",
+     "348",
+     "349",
+     "350",
+     "351",
+     "352",
+     "353",
+     "354",
+     "355",
+     "356",
+     "357",
+     "358",
+     "359",
+     "360",
+     "361",
+     "362",
+     "363",
+     "364",
+     "365"
+    ],
+    "pay_end_year": [
+     "0"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 1,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 11,
+   "warnings": []
+  },
+  {
+   "code": "PNSA046",
+   "name": "招商信诺海陆空意外伤害保险",
+   "category": "意外",
+   "groups": [
+    "意外"
+   ],
+   "risk_type": "A",
+   "risk_type1": "",
+   "mode": "plan",
+   "plan_count": 76,
+   "default_plan": "01N",
+   "plans": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": 1000,
+    "max_amnt": 1000000,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "16",
+     "17",
+     "18",
+     "19",
+     "20",
+     "21",
+     "22",
+     "23",
+     "24",
+     "25",
+     "26",
+     "27",
+     "28",
+     "29",
+     "30",
+     "31",
+     "32",
+     "33",
+     "34",
+     "35",
+     "36",
+     "37",
+     "38",
+     "39",
+     "40",
+     "41",
+     "42",
+     "43",
+     "44",
+     "45",
+     "46",
+     "47",
+     "48",
+     "49",
+     "50",
+     "51",
+     "52",
+     "53",
+     "54",
+     "55",
+     "56",
+     "57",
+     "58",
+     "59",
+     "60",
+     "61",
+     "62",
+     "63",
+     "64",
+     "65",
+     "66",
+     "67",
+     "68",
+     "69",
+     "70",
+     "71",
+     "72",
+     "73",
+     "74",
+     "75",
+     "76",
+     "77",
+     "78",
+     "79",
+     "80",
+     "81",
+     "82",
+     "83",
+     "84",
+     "85",
+     "86",
+     "87",
+     "88",
+     "89",
+     "90",
+     "91",
+     "92",
+     "93",
+     "94",
+     "95",
+     "96",
+     "97",
+     "98",
+     "99",
+     "100",
+     "101",
+     "102",
+     "103",
+     "104",
+     "105",
+     "106",
+     "107",
+     "108",
+     "109",
+     "110",
+     "111",
+     "112",
+     "113",
+     "114",
+     "115",
+     "116",
+     "117",
+     "118",
+     "119",
+     "120",
+     "121",
+     "122",
+     "123",
+     "124",
+     "125",
+     "126",
+     "127",
+     "128",
+     "129",
+     "130",
+     "131",
+     "132",
+     "133",
+     "134",
+     "135",
+     "136",
+     "137",
+     "138",
+     "139",
+     "140",
+     "141",
+     "142",
+     "143",
+     "144",
+     "145",
+     "146",
+     "147",
+     "148",
+     "149",
+     "150",
+     "151",
+     "152",
+     "153",
+     "154",
+     "155",
+     "156",
+     "157",
+     "158",
+     "159",
+     "160",
+     "161",
+     "162",
+     "163",
+     "164",
+     "165",
+     "166",
+     "167",
+     "168",
+     "169",
+     "170",
+     "171",
+     "172",
+     "173",
+     "174",
+     "175",
+     "176",
+     "177",
+     "178",
+     "179",
+     "180",
+     "181",
+     "182",
+     "183",
+     "184",
+     "185",
+     "186",
+     "187",
+     "188",
+     "189",
+     "190",
+     "191",
+     "192",
+     "193",
+     "194",
+     "195",
+     "196",
+     "197",
+     "198",
+     "199",
+     "200",
+     "201",
+     "202",
+     "203",
+     "204",
+     "205",
+     "206",
+     "207",
+     "208",
+     "209",
+     "210",
+     "211",
+     "212",
+     "213",
+     "214",
+     "215",
+     "216",
+     "217",
+     "218",
+     "219",
+     "220",
+     "221",
+     "222",
+     "223",
+     "224",
+     "225",
+     "226",
+     "227",
+     "228",
+     "229",
+     "230",
+     "231",
+     "232",
+     "233",
+     "234",
+     "235",
+     "236",
+     "237",
+     "238",
+     "239",
+     "240",
+     "241",
+     "242",
+     "243",
+     "244",
+     "245",
+     "246",
+     "247",
+     "248",
+     "249",
+     "250",
+     "251",
+     "252",
+     "253",
+     "254",
+     "255",
+     "256",
+     "257",
+     "258",
+     "259",
+     "260",
+     "261",
+     "262",
+     "263",
+     "264",
+     "265",
+     "266",
+     "267",
+     "268",
+     "269",
+     "270",
+     "271",
+     "272",
+     "273",
+     "274",
+     "275",
+     "276",
+     "277",
+     "278",
+     "279",
+     "280",
+     "281",
+     "282",
+     "283",
+     "284",
+     "285",
+     "286",
+     "287",
+     "288",
+     "289",
+     "290",
+     "291",
+     "292",
+     "293",
+     "294",
+     "295",
+     "296",
+     "297",
+     "298",
+     "299",
+     "300",
+     "301",
+     "302",
+     "303",
+     "304",
+     "305",
+     "306",
+     "307",
+     "308",
+     "309",
+     "310",
+     "311",
+     "312",
+     "313",
+     "314",
+     "315",
+     "316",
+     "317",
+     "318",
+     "319",
+     "320",
+     "321",
+     "322",
+     "323",
+     "324",
+     "325",
+     "326",
+     "327",
+     "328",
+     "329",
+     "330",
+     "331",
+     "332",
+     "333",
+     "334",
+     "335",
+     "336",
+     "337",
+     "338",
+     "339",
+     "340",
+     "341",
+     "342",
+     "343",
+     "344",
+     "345",
+     "346",
+     "347",
+     "348",
+     "349",
+     "350",
+     "351",
+     "352",
+     "353",
+     "354",
+     "355",
+     "356",
+     "357",
+     "358",
+     "359",
+     "360",
+     "361",
+     "362",
+     "363",
+     "364",
+     "365"
+    ],
+    "InsuYearFlag": [
+     "D",
+     "Y"
+    ],
+    "PayEndYear": [
+     "0"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 0,
+    "insu_year": 1,
+    "insu_year_flag": "Y",
+    "pay_end_year": 0,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "0"
+    ],
+    "insu_year": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "16",
+     "17",
+     "18",
+     "19",
+     "20",
+     "21",
+     "22",
+     "23",
+     "24",
+     "25",
+     "26",
+     "27",
+     "28",
+     "29",
+     "30",
+     "31",
+     "32",
+     "33",
+     "34",
+     "35",
+     "36",
+     "37",
+     "38",
+     "39",
+     "40",
+     "41",
+     "42",
+     "43",
+     "44",
+     "45",
+     "46",
+     "47",
+     "48",
+     "49",
+     "50",
+     "51",
+     "52",
+     "53",
+     "54",
+     "55",
+     "56",
+     "57",
+     "58",
+     "59",
+     "60",
+     "61",
+     "62",
+     "63",
+     "64",
+     "65",
+     "66",
+     "67",
+     "68",
+     "69",
+     "70",
+     "71",
+     "72",
+     "73",
+     "74",
+     "75",
+     "76",
+     "77",
+     "78",
+     "79",
+     "80",
+     "81",
+     "82",
+     "83",
+     "84",
+     "85",
+     "86",
+     "87",
+     "88",
+     "89",
+     "90",
+     "91",
+     "92",
+     "93",
+     "94",
+     "95",
+     "96",
+     "97",
+     "98",
+     "99",
+     "100",
+     "101",
+     "102",
+     "103",
+     "104",
+     "105",
+     "106",
+     "107",
+     "108",
+     "109",
+     "110",
+     "111",
+     "112",
+     "113",
+     "114",
+     "115",
+     "116",
+     "117",
+     "118",
+     "119",
+     "120",
+     "121",
+     "122",
+     "123",
+     "124",
+     "125",
+     "126",
+     "127",
+     "128",
+     "129",
+     "130",
+     "131",
+     "132",
+     "133",
+     "134",
+     "135",
+     "136",
+     "137",
+     "138",
+     "139",
+     "140",
+     "141",
+     "142",
+     "143",
+     "144",
+     "145",
+     "146",
+     "147",
+     "148",
+     "149",
+     "150",
+     "151",
+     "152",
+     "153",
+     "154",
+     "155",
+     "156",
+     "157",
+     "158",
+     "159",
+     "160",
+     "161",
+     "162",
+     "163",
+     "164",
+     "165",
+     "166",
+     "167",
+     "168",
+     "169",
+     "170",
+     "171",
+     "172",
+     "173",
+     "174",
+     "175",
+     "176",
+     "177",
+     "178",
+     "179",
+     "180",
+     "181",
+     "182",
+     "183",
+     "184",
+     "185",
+     "186",
+     "187",
+     "188",
+     "189",
+     "190",
+     "191",
+     "192",
+     "193",
+     "194",
+     "195",
+     "196",
+     "197",
+     "198",
+     "199",
+     "200",
+     "201",
+     "202",
+     "203",
+     "204",
+     "205",
+     "206",
+     "207",
+     "208",
+     "209",
+     "210",
+     "211",
+     "212",
+     "213",
+     "214",
+     "215",
+     "216",
+     "217",
+     "218",
+     "219",
+     "220",
+     "221",
+     "222",
+     "223",
+     "224",
+     "225",
+     "226",
+     "227",
+     "228",
+     "229",
+     "230",
+     "231",
+     "232",
+     "233",
+     "234",
+     "235",
+     "236",
+     "237",
+     "238",
+     "239",
+     "240",
+     "241",
+     "242",
+     "243",
+     "244",
+     "245",
+     "246",
+     "247",
+     "248",
+     "249",
+     "250",
+     "251",
+     "252",
+     "253",
+     "254",
+     "255",
+     "256",
+     "257",
+     "258",
+     "259",
+     "260",
+     "261",
+     "262",
+     "263",
+     "264",
+     "265",
+     "266",
+     "267",
+     "268",
+     "269",
+     "270",
+     "271",
+     "272",
+     "273",
+     "274",
+     "275",
+     "276",
+     "277",
+     "278",
+     "279",
+     "280",
+     "281",
+     "282",
+     "283",
+     "284",
+     "285",
+     "286",
+     "287",
+     "288",
+     "289",
+     "290",
+     "291",
+     "292",
+     "293",
+     "294",
+     "295",
+     "296",
+     "297",
+     "298",
+     "299",
+     "300",
+     "301",
+     "302",
+     "303",
+     "304",
+     "305",
+     "306",
+     "307",
+     "308",
+     "309",
+     "310",
+     "311",
+     "312",
+     "313",
+     "314",
+     "315",
+     "316",
+     "317",
+     "318",
+     "319",
+     "320",
+     "321",
+     "322",
+     "323",
+     "324",
+     "325",
+     "326",
+     "327",
+     "328",
+     "329",
+     "330",
+     "331",
+     "332",
+     "333",
+     "334",
+     "335",
+     "336",
+     "337",
+     "338",
+     "339",
+     "340",
+     "341",
+     "342",
+     "343",
+     "344",
+     "345",
+     "346",
+     "347",
+     "348",
+     "349",
+     "350",
+     "351",
+     "352",
+     "353",
+     "354",
+     "355",
+     "356",
+     "357",
+     "358",
+     "359",
+     "360",
+     "361",
+     "362",
+     "363",
+     "364",
+     "365"
+    ],
+    "pay_end_year": [
+     "0"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 3,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 4,
+   "warnings": []
+  },
+  {
+   "code": "PNSA047",
+   "name": "招商信诺境外旅行意外伤害保险（互联网专属）",
+   "category": "意外",
+   "groups": [
+    "意外"
+   ],
+   "risk_type": "A",
+   "risk_type1": "",
+   "mode": "plan",
+   "plan_count": 3,
+   "default_plan": "09Q",
+   "plans": [
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "16",
+     "17",
+     "18",
+     "19",
+     "20",
+     "21",
+     "22",
+     "23",
+     "24",
+     "25",
+     "26",
+     "27",
+     "28",
+     "29",
+     "30",
+     "31",
+     "32",
+     "33",
+     "34",
+     "35",
+     "36",
+     "37",
+     "38",
+     "39",
+     "40",
+     "41",
+     "42",
+     "43",
+     "44",
+     "45",
+     "46",
+     "47",
+     "48",
+     "49",
+     "50",
+     "51",
+     "52",
+     "53",
+     "54",
+     "55",
+     "56",
+     "57",
+     "58",
+     "59",
+     "60",
+     "61",
+     "62",
+     "63",
+     "64",
+     "65",
+     "66",
+     "67",
+     "68",
+     "69",
+     "70",
+     "71",
+     "72",
+     "73",
+     "74",
+     "75",
+     "76",
+     "77",
+     "78",
+     "79",
+     "80",
+     "81",
+     "82",
+     "83",
+     "84",
+     "85",
+     "86",
+     "87",
+     "88",
+     "89",
+     "90",
+     "91",
+     "92",
+     "93",
+     "94",
+     "95",
+     "96",
+     "97",
+     "98",
+     "99",
+     "100",
+     "101",
+     "102",
+     "103",
+     "104",
+     "105",
+     "106",
+     "107",
+     "108",
+     "109",
+     "110",
+     "111",
+     "112",
+     "113",
+     "114",
+     "115",
+     "116",
+     "117",
+     "118",
+     "119",
+     "120",
+     "121",
+     "122",
+     "123",
+     "124",
+     "125",
+     "126",
+     "127",
+     "128",
+     "129",
+     "130",
+     "131",
+     "132",
+     "133",
+     "134",
+     "135",
+     "136",
+     "137",
+     "138",
+     "139",
+     "140",
+     "141",
+     "142",
+     "143",
+     "144",
+     "145",
+     "146",
+     "147",
+     "148",
+     "149",
+     "150",
+     "151",
+     "152",
+     "153",
+     "154",
+     "155",
+     "156",
+     "157",
+     "158",
+     "159",
+     "160",
+     "161",
+     "162",
+     "163",
+     "164",
+     "165",
+     "166",
+     "167",
+     "168",
+     "169",
+     "170",
+     "171",
+     "172",
+     "173",
+     "174",
+     "175",
+     "176",
+     "177",
+     "178",
+     "179",
+     "180",
+     "181",
+     "182"
+    ],
+    "InsuYearFlag": [
+     "D",
+     "Y"
+    ],
+    "PayEndYear": [
+     "0"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 0,
+    "insu_year": 150,
+    "insu_year_flag": "Y",
+    "pay_end_year": 0,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "0"
+    ],
+    "insu_year": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "16",
+     "17",
+     "18",
+     "19",
+     "20",
+     "21",
+     "22",
+     "23",
+     "24",
+     "25",
+     "26",
+     "27",
+     "28",
+     "29",
+     "30",
+     "31",
+     "32",
+     "33",
+     "34",
+     "35",
+     "36",
+     "37",
+     "38",
+     "39",
+     "40",
+     "41",
+     "42",
+     "43",
+     "44",
+     "45",
+     "46",
+     "47",
+     "48",
+     "49",
+     "50",
+     "51",
+     "52",
+     "53",
+     "54",
+     "55",
+     "56",
+     "57",
+     "58",
+     "59",
+     "60",
+     "61",
+     "62",
+     "63",
+     "64",
+     "65",
+     "66",
+     "67",
+     "68",
+     "69",
+     "70",
+     "71",
+     "72",
+     "73",
+     "74",
+     "75",
+     "76",
+     "77",
+     "78",
+     "79",
+     "80",
+     "81",
+     "82",
+     "83",
+     "84",
+     "85",
+     "86",
+     "87",
+     "88",
+     "89",
+     "90",
+     "91",
+     "92",
+     "93",
+     "94",
+     "95",
+     "96",
+     "97",
+     "98",
+     "99",
+     "100",
+     "101",
+     "102",
+     "103",
+     "104",
+     "105",
+     "106",
+     "107",
+     "108",
+     "109",
+     "110",
+     "111",
+     "112",
+     "113",
+     "114",
+     "115",
+     "116",
+     "117",
+     "118",
+     "119",
+     "120",
+     "121",
+     "122",
+     "123",
+     "124",
+     "125",
+     "126",
+     "127",
+     "128",
+     "129",
+     "130",
+     "131",
+     "132",
+     "133",
+     "134",
+     "135",
+     "136",
+     "137",
+     "138",
+     "139",
+     "140",
+     "141",
+     "142",
+     "143",
+     "144",
+     "145",
+     "146",
+     "147",
+     "148",
+     "149",
+     "150",
+     "151",
+     "152",
+     "153",
+     "154",
+     "155",
+     "156",
+     "157",
+     "158",
+     "159",
+     "160",
+     "161",
+     "162",
+     "163",
+     "164",
+     "165",
+     "166",
+     "167",
+     "168",
+     "169",
+     "170",
+     "171",
+     "172",
+     "173",
+     "174",
+     "175",
+     "176",
+     "177",
+     "178",
+     "179",
+     "180",
+     "181",
+     "182"
+    ],
+    "pay_end_year": [
+     "0"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "unknown",
+    "successCount": 0,
+    "failureCount": 1,
+    "elements": {}
+   },
+   "riders": [
+    {
+     "code": "QNSR012",
+     "name": "招商信诺附加泰国突发急性病住院医疗保险（互联网专属）"
+    }
+   ],
+   "duties": 5,
+   "warnings": [
+    "plan_not_approved"
+   ]
+  },
+  {
+   "code": "PNSD011",
+   "name": "招商信诺心意保一年期重大疾病保险A款",
+   "category": "重疾",
+   "groups": [
+    "重疾"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H1",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "1"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 1,
+    "insu_year_flag": "Y",
+    "pay_end_year": 1,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ],
+    "insu_year": [
+     "1"
+    ],
+    "pay_end_year": [
+     "1"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PNSD012",
+   "name": "招商信诺特定疾病保险A款（互联网专属）",
+   "category": "重疾",
+   "groups": [
+    "重疾"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H1",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1",
+     "180",
+     "270"
+    ],
+    "InsuYearFlag": [
+     "D",
+     "Y"
+    ],
+    "PayEndYear": [
+     "0"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 0,
+    "insu_year": 1,
+    "insu_year_flag": "D",
+    "pay_end_year": 0,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "0"
+    ],
+    "insu_year": [
+     "1",
+     "180",
+     "270"
+    ],
+    "pay_end_year": [
+     "0"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 1,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 5,
+   "warnings": []
+  },
+  {
+   "code": "PNSD013",
+   "name": "招商信诺实惠保重度恶性肿瘤疾病保险（互联网专属）",
+   "category": "重疾",
+   "groups": [
+    "重疾"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H1",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "premium",
+   "cal_mode": "P",
+   "limits": {
+    "min_amnt": 430,
+    "max_amnt": 107170,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "1"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 1,
+    "insu_year": 1,
+    "insu_year_flag": "Y",
+    "pay_end_year": 1,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1"
+    ],
+    "insu_year": [
+     "1"
+    ],
+    "pay_end_year": [
+     "1"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PNSD014",
+   "name": "招商信诺重大疾病保险D款（互联网专属）",
+   "category": "重疾",
+   "groups": [
+    "重疾"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H1",
+   "mode": "plan",
+   "plan_count": 5,
+   "default_plan": "65W",
+   "plans": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1",
+     "30",
+     "60",
+     "90",
+     "180"
+    ],
+    "InsuYearFlag": [
+     "D",
+     "Y"
+    ],
+    "PayEndYear": [
+     "0"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 0,
+    "insu_year": 30,
+    "insu_year_flag": "D",
+    "pay_end_year": 0,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "0"
+    ],
+    "insu_year": [
+     "1",
+     "30",
+     "60",
+     "90",
+     "180"
+    ],
+    "pay_end_year": [
+     "0"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": [
+    "plan_not_approved"
+   ]
+  },
+  {
+   "code": "PNSD015",
+   "name": "招商信诺少儿白血病疾病保险（互联网专属）",
+   "category": "重疾",
+   "groups": [
+    "重疾"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H1",
+   "mode": "risk",
+   "plan_count": 1,
+   "default_plan": null,
+   "plans": [
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": 50000,
+    "max_amnt": 200000,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "1"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 1,
+    "insu_year_flag": "Y",
+    "pay_end_year": 1,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "1"
+    ],
+    "pay_end_year": [
+     "1"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PNSD016",
+   "name": "招商信诺倍加护重度恶性肿瘤疾病保险（互联网专属）",
+   "category": "重疾",
+   "groups": [
+    "重疾"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H1",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": 100000,
+    "max_amnt": 100000,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "1"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 1,
+    "insu_year_flag": "Y",
+    "pay_end_year": 1,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "1"
+    ],
+    "pay_end_year": [
+     "1"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PNSH005",
+   "name": "招商信诺惠众住院收入保障保险",
+   "category": "医疗",
+   "groups": [
+    "医疗"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H2",
+   "mode": "risk",
+   "plan_count": 1,
+   "default_plan": null,
+   "plans": [
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": 10,
+    "max_amnt": 2000,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "1"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 1,
+    "insu_year_flag": "Y",
+    "pay_end_year": 1,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ],
+    "insu_year": [
+     "1"
+    ],
+    "pay_end_year": [
+     "1"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 1,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PNSR035",
+   "name": "招商信诺醇享人生Pro高端医疗保险",
+   "category": "医疗",
+   "groups": [
+    "医疗"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H2",
+   "mode": "plan",
+   "plan_count": 4,
+   "default_plan": "IG2",
+   "plans": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": 6000000,
+    "max_amnt": 8000000,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "1"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 1,
+    "insu_year_flag": "Y",
+    "pay_end_year": 1,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "12"
+    ],
+    "insu_year": [
+     "1"
+    ],
+    "pay_end_year": [
+     "1"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 3,
+   "warnings": [
+    "plan_not_approved"
+   ]
+  },
+  {
+   "code": "PNSR037",
+   "name": "招商信诺爱相守癌症医疗保险",
+   "category": "医疗",
+   "groups": [
+    "医疗"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H2",
+   "mode": "risk",
+   "plan_count": 9,
+   "default_plan": null,
+   "plans": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": 4000000,
+    "max_amnt": 6060000,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "1"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 1,
+    "insu_year_flag": "Y",
+    "pay_end_year": 1,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "1"
+    ],
+    "pay_end_year": [
+     "1"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 3,
+   "warnings": []
+  },
+  {
+   "code": "PNSR039",
+   "name": "招商信诺少儿百万医疗保险A款（互联网专属）",
+   "category": "医疗",
+   "groups": [
+    "医疗"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H2",
+   "mode": "risk",
+   "plan_count": 9,
+   "default_plan": null,
+   "plans": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": 4000000,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "1"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 1,
+    "insu_year_flag": "Y",
+    "pay_end_year": 1,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "1"
+    ],
+    "pay_end_year": [
+     "1"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 8,
+   "warnings": []
+  },
+  {
+   "code": "PNSR040",
+   "name": "招商信诺明医保医疗保险（互联网专属）",
+   "category": "医疗",
+   "groups": [
+    "医疗"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H2",
+   "mode": "plan",
+   "plan_count": 6,
+   "default_plan": "PTA",
+   "plans": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "1"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 1,
+    "insu_year_flag": "Y",
+    "pay_end_year": 1,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "1"
+    ],
+    "pay_end_year": [
+     "1"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 6,
+   "warnings": [
+    "plan_not_approved"
+   ]
+  },
+  {
+   "code": "PNSR042",
+   "name": "招商信诺特定药品费用医疗保险B款（互联网专属）",
+   "category": "医疗",
+   "groups": [
+    "医疗"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H2",
+   "mode": "risk",
+   "plan_count": 2,
+   "default_plan": null,
+   "plans": [
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": 2120000,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "1"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 1,
+    "insu_year_flag": "Y",
+    "pay_end_year": 1,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "1"
+    ],
+    "pay_end_year": [
+     "1"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PNSR043",
+   "name": "招商信诺醇致人生高端医疗保险",
+   "category": "医疗",
+   "groups": [
+    "医疗"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H2",
+   "mode": "plan",
+   "plan_count": 4,
+   "default_plan": "CZ1",
+   "plans": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": 8000000,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "1"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 1,
+    "insu_year_flag": "Y",
+    "pay_end_year": 1,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "12"
+    ],
+    "insu_year": [
+     "1"
+    ],
+    "pay_end_year": [
+     "1"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 1,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 4,
+   "warnings": []
+  },
+  {
+   "code": "PNSR044",
+   "name": "招商信诺醇致人生特享版高端医疗保险",
+   "category": "医疗",
+   "groups": [
+    "医疗"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H2",
+   "mode": "plan",
+   "plan_count": 4,
+   "default_plan": "CZTX1",
+   "plans": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": 8000000,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "1"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 1,
+    "insu_year_flag": "Y",
+    "pay_end_year": 1,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "12"
+    ],
+    "insu_year": [
+     "1"
+    ],
+    "pay_end_year": [
+     "1"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 1,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 4,
+   "warnings": []
+  },
+  {
+   "code": "PNSR045",
+   "name": "招商信诺百万医疗保险A款（互联网专属）",
+   "category": "医疗",
+   "groups": [
+    "医疗"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H2",
+   "mode": "plan",
+   "plan_count": 5,
+   "default_plan": "29W",
+   "plans": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "1"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 1,
+    "insu_year_flag": "Y",
+    "pay_end_year": 1,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "1"
+    ],
+    "pay_end_year": [
+     "1"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 8,
+   "warnings": [
+    "plan_not_approved"
+   ]
+  },
+  {
+   "code": "PNSR046",
+   "name": "招商信诺家和健康尊享1号高端医疗保险",
+   "category": "医疗",
+   "groups": [
+    "医疗"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H2",
+   "mode": "plan",
+   "plan_count": 12,
+   "default_plan": "JHJK00101",
+   "plans": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": 8000000,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "1"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 1,
+    "insu_year_flag": "Y",
+    "pay_end_year": 1,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "12"
+    ],
+    "insu_year": [
+     "1"
+    ],
+    "pay_end_year": [
+     "1"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 1,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 4,
+   "warnings": [
+    "plan_not_approved"
+   ]
+  },
+  {
+   "code": "PNSR047",
+   "name": "招商信诺智惠人生Ⅲ医疗保险",
+   "category": "医疗",
+   "groups": [
+    "医疗"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H2",
+   "mode": "plan",
+   "plan_count": 4,
+   "default_plan": "ZHRS1",
+   "plans": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": 6000000,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "1"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 1,
+    "insu_year_flag": "Y",
+    "pay_end_year": 1,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "12"
+    ],
+    "insu_year": [
+     "1"
+    ],
+    "pay_end_year": [
+     "1"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 1,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 4,
+   "warnings": [
+    "plan_not_approved"
+   ]
+  },
+  {
+   "code": "PNSR048",
+   "name": "招商信诺醇悦人生Ⅲ高端医疗保险",
+   "category": "医疗",
+   "groups": [
+    "医疗"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H2",
+   "mode": "plan",
+   "plan_count": 3,
+   "default_plan": "IP6",
+   "plans": [
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": 6000000,
+    "max_amnt": 8000000,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "1"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 1,
+    "insu_year_flag": "Y",
+    "pay_end_year": 1,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "12"
+    ],
+    "insu_year": [
+     "1"
+    ],
+    "pay_end_year": [
+     "1"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 2,
+   "warnings": []
+  },
+  {
+   "code": "PNSR049",
+   "name": "招商信诺金小葵中高端意外医疗保险",
+   "category": "医疗",
+   "groups": [
+    "医疗"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H2",
+   "mode": "plan",
+   "plan_count": 2,
+   "default_plan": "AMR1",
+   "plans": [
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": 100000,
+    "max_amnt": 400000,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "1"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 1,
+    "insu_year_flag": "Y",
+    "pay_end_year": 1,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "12"
+    ],
+    "insu_year": [
+     "1"
+    ],
+    "pay_end_year": [
+     "1"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 7,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [
+    {
+     "code": "QNSH045",
+     "name": "招商信诺附加意外骨折津贴医疗保险"
+    },
+    {
+     "code": "QNSH046",
+     "name": "招商信诺附加意外重大烧烫伤津贴医疗保险"
+    },
+    {
+     "code": "QNSH047",
+     "name": "招商信诺附加意外狂犬疫苗津贴医疗保险"
+    }
+   ],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PNSR050",
+   "name": "招商信诺母婴医疗保险（互联网专属）",
+   "category": "医疗",
+   "groups": [
+    "医疗"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H2",
+   "mode": "risk",
+   "plan_count": 65,
+   "default_plan": null,
+   "plans": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "1"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 1,
+    "insu_year_flag": "Y",
+    "pay_end_year": 1,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "1"
+    ],
+    "pay_end_year": [
+     "1"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 1,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 12,
+   "warnings": [
+    "no_limits"
+   ]
+  },
+  {
+   "code": "PNSR051",
+   "name": "招商信诺成人百万医疗保险A款（互联网专属）",
+   "category": "医疗",
+   "groups": [
+    "医疗"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H2",
+   "mode": "plan",
+   "plan_count": 6,
+   "default_plan": "76X",
+   "plans": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "1"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 1,
+    "insu_year_flag": "Y",
+    "pay_end_year": 1,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "1"
+    ],
+    "pay_end_year": [
+     "1"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 6,
+   "warnings": [
+    "plan_not_approved"
+   ]
+  },
+  {
+   "code": "PNSR052",
+   "name": "招商信诺悦健康2026中端医疗保险",
+   "category": "医疗",
+   "groups": [
+    "医疗"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H2",
+   "mode": "plan",
+   "plan_count": 3,
+   "default_plan": "YJ5",
+   "plans": [
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": 5000000,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "1"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 1,
+    "insu_year_flag": "Y",
+    "pay_end_year": 1,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "12"
+    ],
+    "insu_year": [
+     "1"
+    ],
+    "pay_end_year": [
+     "1"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": [
+    "plan_not_approved"
+   ]
+  },
+  {
+   "code": "PNSR053",
+   "name": "招商信诺醇悦人生优享版医疗保险",
+   "category": "医疗",
+   "groups": [
+    "医疗"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H2",
+   "mode": "plan",
+   "plan_count": 1,
+   "default_plan": "DelightPremium",
+   "plans": [
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": 6000000,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "1"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 1,
+    "insu_year_flag": "Y",
+    "pay_end_year": 1,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "12"
+    ],
+    "insu_year": [
+     "1"
+    ],
+    "pay_end_year": [
+     "1"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 2,
+   "warnings": [
+    "plan_not_approved"
+   ]
+  },
+  {
+   "code": "PNSR054",
+   "name": "招商信诺百万医疗保险B款（互联网专属）",
+   "category": "医疗",
+   "groups": [
+    "医疗"
+   ],
+   "risk_type": "H",
+   "risk_type1": "H2",
+   "mode": "plan",
+   "plan_count": 9,
+   "default_plan": "04Y",
+   "plans": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "1"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "1"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 1,
+    "insu_year_flag": "Y",
+    "pay_end_year": 1,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "1"
+    ],
+    "pay_end_year": [
+     "1"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 10,
+   "warnings": []
+  },
+  {
+   "code": "PPLE014",
+   "name": "招商信诺稳享利两全保险（分红型）",
+   "category": "两全",
+   "groups": [
+    "寿险",
+    "两全"
+   ],
+   "risk_type": "L",
+   "risk_type1": "L3",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "premium",
+   "cal_mode": "P",
+   "limits": {
+    "min_amnt": 1000,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "6"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "2"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 6,
+    "insu_year_flag": "Y",
+    "pay_end_year": 2,
+    "pay_end_year_flag": "Y",
+    "get_year": 6,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ],
+    "insu_year": [
+     "6"
+    ],
+    "pay_end_year": [
+     "2"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 3,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [
+    {
+     "code": "QPLE001",
+     "name": "招商信诺附加稳享利两全保险（分红型）"
+    }
+   ],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PPLP010",
+   "name": "招商信诺信享盈家悦享版养老年金保险（分红型）",
+   "category": "持续年金",
+   "groups": [
+    "年金",
+    "持续年金"
+   ],
+   "risk_type": "R",
+   "risk_type1": "R1",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "premium",
+   "cal_mode": "P",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "GetIntv": [
+     "1",
+     "12"
+    ],
+    "GetYear": [
+     "1",
+     "55",
+     "60",
+     "65"
+    ],
+    "GetYearFlag": [
+     "A",
+     "H"
+    ],
+    "InsuYear": [
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "0",
+     "3",
+     "5"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0",
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 150,
+    "insu_year_flag": "A",
+    "pay_end_year": 3,
+    "pay_end_year_flag": "Y",
+    "get_year": 1,
+    "get_intv": 12
+   },
+   "allowed": {
+    "pay_intv": [
+     "0",
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "150"
+    ],
+    "pay_end_year": [
+     "0",
+     "3",
+     "5"
+    ],
+    "get_year": [
+     "1",
+     "55",
+     "60",
+     "65"
+    ],
+    "get_period": [],
+    "get_intv": [
+     "1",
+     "12"
+    ]
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 1,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PPLP011",
+   "name": "招商信诺信享盈家养老年金保险（分红型）",
+   "category": "持续年金",
+   "groups": [
+    "年金",
+    "持续年金"
+   ],
+   "risk_type": "R",
+   "risk_type1": "R1",
+   "mode": "plan",
+   "plan_count": 18,
+   "default_plan": "47W",
+   "plans": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "premium",
+   "cal_mode": "P",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "GetIntv": [
+     "1",
+     "12"
+    ],
+    "GetYear": [
+     "1",
+     "55",
+     "58",
+     "60",
+     "63",
+     "65"
+    ],
+    "GetYearFlag": [
+     "A",
+     "H"
+    ],
+    "InsuYear": [
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "0",
+     "3",
+     "5",
+     "10"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0",
+     "1",
+     "3",
+     "6",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 150,
+    "insu_year_flag": "A",
+    "pay_end_year": 3,
+    "pay_end_year_flag": "Y",
+    "get_year": 55,
+    "get_intv": 12
+   },
+   "allowed": {
+    "pay_intv": [
+     "0",
+     "1",
+     "3",
+     "6",
+     "12"
+    ],
+    "insu_year": [
+     "150"
+    ],
+    "pay_end_year": [
+     "0",
+     "3",
+     "5",
+     "10"
+    ],
+    "get_year": [
+     "1",
+     "55",
+     "58",
+     "60",
+     "63",
+     "65"
+    ],
+    "get_period": [],
+    "get_intv": [
+     "1",
+     "12"
+    ]
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": [
+    "plan_not_approved"
+   ]
+  },
+  {
+   "code": "PPLP012",
+   "name": "招商信诺及时福养老年金保险（分红型）",
+   "category": "持续年金",
+   "groups": [
+    "年金",
+    "持续年金"
+   ],
+   "risk_type": "R",
+   "risk_type1": "R1",
+   "mode": "plan",
+   "plan_count": 16,
+   "default_plan": "71W",
+   "plans": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "premium",
+   "cal_mode": "P",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "GetIntv": [
+     "1",
+     "12"
+    ],
+    "GetYear": [
+     "1",
+     "55",
+     "60",
+     "65"
+    ],
+    "GetYearFlag": [
+     "A",
+     "H"
+    ],
+    "InsuYear": [
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "0",
+     "3",
+     "5",
+     "10"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0",
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 0,
+    "insu_year": 150,
+    "insu_year_flag": "A",
+    "pay_end_year": 0,
+    "pay_end_year_flag": "Y",
+    "get_year": 55,
+    "get_intv": 12
+   },
+   "allowed": {
+    "pay_intv": [
+     "0",
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "150"
+    ],
+    "pay_end_year": [
+     "0",
+     "3",
+     "5",
+     "10"
+    ],
+    "get_year": [
+     "1",
+     "55",
+     "60",
+     "65"
+    ],
+    "get_period": [],
+    "get_intv": [
+     "1",
+     "12"
+    ]
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 1,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": [
+    "plan_not_approved"
+   ]
+  },
+  {
+   "code": "PPLP013",
+   "name": "招商信诺自在人生（悦享版）养老年金保险D款（分红型）",
+   "category": "持续年金",
+   "groups": [
+    "年金",
+    "持续年金"
+   ],
+   "risk_type": "R",
+   "risk_type1": "R1",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "premium",
+   "cal_mode": "P",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "GetIntv": [
+     "1",
+     "12"
+    ],
+    "GetYear": [
+     "1",
+     "55",
+     "58",
+     "60",
+     "63",
+     "65",
+     "70"
+    ],
+    "GetYearFlag": [
+     "A",
+     "Y"
+    ],
+    "InsuYear": [
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "0",
+     "3",
+     "5",
+     "10"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0",
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 150,
+    "insu_year_flag": "A",
+    "pay_end_year": 10,
+    "pay_end_year_flag": "Y",
+    "get_year": 1,
+    "get_intv": 12
+   },
+   "allowed": {
+    "pay_intv": [
+     "0",
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "150"
+    ],
+    "pay_end_year": [
+     "0",
+     "3",
+     "5",
+     "10"
+    ],
+    "get_year": [
+     "1",
+     "55",
+     "58",
+     "60",
+     "63",
+     "65",
+     "70"
+    ],
+    "get_period": [],
+    "get_intv": [
+     "1",
+     "12"
+    ]
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 1,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [
+    {
+     "code": "PULP002",
+     "name": "招商信诺养老年金保险B款（万能型）"
+    }
+   ],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PPLQ010",
+   "name": "招商信诺招盈三号年金保险（分红型）",
+   "category": "非持续年金",
+   "groups": [
+    "年金",
+    "非持续年金"
+   ],
+   "risk_type": "R",
+   "risk_type1": "R2",
+   "mode": "plan",
+   "plan_count": 6,
+   "default_plan": "IL1",
+   "plans": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": 1000,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "88"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "3",
+     "5",
+     "10"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 88,
+    "insu_year_flag": "A",
+    "pay_end_year": 3,
+    "pay_end_year_flag": "Y",
+    "get_year": 1,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ],
+    "insu_year": [
+     "88"
+    ],
+    "pay_end_year": [
+     "3",
+     "5",
+     "10"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "blocked",
+    "successCount": 0,
+    "failureCount": 1,
+    "elements": {}
+   },
+   "riders": [
+    {
+     "code": "QMLT003",
+     "name": "招商信诺附加招盈三号定期寿险"
+    },
+    {
+     "code": "QULQ001",
+     "name": "招商信诺附加年金保险A款（万能型）"
+    }
+   ],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PPLQ012",
+   "name": "招商信诺招盈二号（2018）年金保险（分红型）",
+   "category": "持续年金",
+   "groups": [
+    "年金",
+    "持续年金"
+   ],
+   "risk_type": "R",
+   "risk_type1": "R1",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "premium",
+   "cal_mode": "P",
+   "limits": {
+    "min_amnt": 1000,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "GetIntv": [
+     "1",
+     "12"
+    ],
+    "InsuYear": [
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "3",
+     "5",
+     "10"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 150,
+    "insu_year_flag": "A",
+    "pay_end_year": 10,
+    "pay_end_year_flag": "Y",
+    "get_year": 5,
+    "get_intv": 12
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ],
+    "insu_year": [
+     "150"
+    ],
+    "pay_end_year": [
+     "3",
+     "5",
+     "10"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": [
+     "1",
+     "12"
+    ]
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [
+    {
+     "code": "PULQ001",
+     "name": "招商信诺年金保险（万能型）"
+    },
+    {
+     "code": "QMLA009",
+     "name": "招商信诺附加臻安航空意外伤害保险B款"
+    },
+    {
+     "code": "QMLT005",
+     "name": "招商信诺附加臻爱定期寿险"
+    }
+   ],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PPLQ023",
+   "name": "招商信诺定期年金保险C款（分红型）",
+   "category": "持续年金",
+   "groups": [
+    "年金",
+    "持续年金"
+   ],
+   "risk_type": "R",
+   "risk_type1": "R1",
+   "mode": "plan",
+   "plan_count": 16,
+   "default_plan": "13W",
+   "plans": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "premium",
+   "cal_mode": "P",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "GetIntv": [
+     "12"
+    ],
+    "GetYear": [
+     "5"
+    ],
+    "GetYearFlag": [
+     "Y"
+    ],
+    "InsuYear": [
+     "8",
+     "10"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "0",
+     "3",
+     "4",
+     "5"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0",
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 0,
+    "insu_year": 8,
+    "insu_year_flag": "Y",
+    "pay_end_year": 0,
+    "pay_end_year_flag": "Y",
+    "get_year": 5,
+    "get_intv": 12
+   },
+   "allowed": {
+    "pay_intv": [
+     "0",
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "8",
+     "10"
+    ],
+    "pay_end_year": [
+     "0",
+     "3",
+     "4",
+     "5"
+    ],
+    "get_year": [
+     "5"
+    ],
+    "get_period": [],
+    "get_intv": [
+     "12"
+    ]
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 10,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 2,
+   "warnings": []
+  },
+  {
+   "code": "PPLQ025",
+   "name": "招商信诺岁岁盈定期年金保险（分红型）",
+   "category": "持续年金",
+   "groups": [
+    "年金",
+    "持续年金"
+   ],
+   "risk_type": "R",
+   "risk_type1": "R1",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "premium",
+   "cal_mode": "P",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "GetIntv": [
+     "1",
+     "12"
+    ],
+    "GetYear": [
+     "5"
+    ],
+    "GetYearFlag": [
+     "Y"
+    ],
+    "InsuYear": [
+     "10",
+     "15",
+     "20"
+    ],
+    "InsuYearFlag": [
+     "Y"
+    ],
+    "PayEndYear": [
+     "0",
+     "3",
+     "5"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0",
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 10,
+    "insu_year_flag": "Y",
+    "pay_end_year": 3,
+    "pay_end_year_flag": "Y",
+    "get_year": 5,
+    "get_intv": 12
+   },
+   "allowed": {
+    "pay_intv": [
+     "0",
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "10",
+     "15",
+     "20"
+    ],
+    "pay_end_year": [
+     "0",
+     "3",
+     "5"
+    ],
+    "get_year": [
+     "5"
+    ],
+    "get_period": [],
+    "get_intv": [
+     "1",
+     "12"
+    ]
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 12,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PPLQ026",
+   "name": "招商信诺常青人生（尊享版）年金保险A款（分红型）",
+   "category": "持续年金",
+   "groups": [
+    "年金",
+    "持续年金"
+   ],
+   "risk_type": "R",
+   "risk_type1": "R1",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "premium",
+   "cal_mode": "P",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "GetIntv": [
+     "1",
+     "12"
+    ],
+    "GetYear": [
+     "5",
+     "18",
+     "25",
+     "60"
+    ],
+    "GetYearFlag": [
+     "A",
+     "Y"
+    ],
+    "InsuYear": [
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "0",
+     "3",
+     "5",
+     "10"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0",
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 150,
+    "insu_year_flag": "A",
+    "pay_end_year": 10,
+    "pay_end_year_flag": "Y",
+    "get_year": 5,
+    "get_intv": 12
+   },
+   "allowed": {
+    "pay_intv": [
+     "0",
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "150"
+    ],
+    "pay_end_year": [
+     "0",
+     "3",
+     "5",
+     "10"
+    ],
+    "get_year": [
+     "5",
+     "18",
+     "25",
+     "60"
+    ],
+    "get_period": [],
+    "get_intv": [
+     "1",
+     "12"
+    ]
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 1,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [
+    {
+     "code": "PULP002",
+     "name": "招商信诺养老年金保险B款（万能型）"
+    }
+   ],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PPLQ027",
+   "name": "招商信诺玺悦人生（尊享版）年金保险A款（分红型）",
+   "category": "持续年金",
+   "groups": [
+    "年金",
+    "持续年金"
+   ],
+   "risk_type": "R",
+   "risk_type1": "R1",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "premium",
+   "cal_mode": "P",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "GetIntv": [
+     "1",
+     "12"
+    ],
+    "GetYear": [
+     "5",
+     "6",
+     "7"
+    ],
+    "GetYearFlag": [
+     "Y"
+    ],
+    "InsuYear": [
+     "105"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "0",
+     "3",
+     "5"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0",
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 105,
+    "insu_year_flag": "A",
+    "pay_end_year": 3,
+    "pay_end_year_flag": "Y",
+    "get_year": 5,
+    "get_intv": 12
+   },
+   "allowed": {
+    "pay_intv": [
+     "0",
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "105"
+    ],
+    "pay_end_year": [
+     "0",
+     "3",
+     "5"
+    ],
+    "get_year": [
+     "5",
+     "6",
+     "7"
+    ],
+    "get_period": [],
+    "get_intv": [
+     "1",
+     "12"
+    ]
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [
+    {
+     "code": "PULP002",
+     "name": "招商信诺养老年金保险B款（万能型）"
+    }
+   ],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PPLQ028",
+   "name": "招商信诺玺悦人生（悦享版）年金保险A款（分红型）",
+   "category": "持续年金",
+   "groups": [
+    "年金",
+    "持续年金"
+   ],
+   "risk_type": "R",
+   "risk_type1": "R1",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "premium",
+   "cal_mode": "P",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "GetIntv": [
+     "1",
+     "12"
+    ],
+    "GetYear": [
+     "5",
+     "6",
+     "7"
+    ],
+    "GetYearFlag": [
+     "Y"
+    ],
+    "InsuYear": [
+     "100"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "0",
+     "3",
+     "5"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0",
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 100,
+    "insu_year_flag": "A",
+    "pay_end_year": 3,
+    "pay_end_year_flag": "Y",
+    "get_year": 5,
+    "get_intv": 12
+   },
+   "allowed": {
+    "pay_intv": [
+     "0",
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "100"
+    ],
+    "pay_end_year": [
+     "0",
+     "3",
+     "5"
+    ],
+    "get_year": [
+     "5",
+     "6",
+     "7"
+    ],
+    "get_period": [],
+    "get_intv": [
+     "1",
+     "12"
+    ]
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [
+    {
+     "code": "PULP002",
+     "name": "招商信诺养老年金保险B款（万能型）"
+    }
+   ],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PPLW005",
+   "name": "招商信诺福享康健长盈版终身寿险（分红型）",
+   "category": "终身寿险",
+   "groups": [
+    "寿险",
+    "终身寿险"
+   ],
+   "risk_type": "L",
+   "risk_type1": "L2",
+   "mode": "plan",
+   "plan_count": 12,
+   "default_plan": "79X",
+   "plans": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": 50000,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "5",
+     "10",
+     "15",
+     "20"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 150,
+    "insu_year_flag": "A",
+    "pay_end_year": 5,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "1",
+     "3",
+     "6",
+     "12"
+    ],
+    "insu_year": [
+     "150"
+    ],
+    "pay_end_year": [
+     "5",
+     "10",
+     "15",
+     "20"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [
+    {
+     "code": "QNLD045",
+     "name": "招商信诺附加提前给付重大疾病保险A款"
+    },
+    {
+     "code": "QNLD046",
+     "name": "招商信诺附加福享康健长盈版疾病保险"
+    }
+   ],
+   "duties": 1,
+   "warnings": [
+    "plan_not_approved"
+   ]
+  },
+  {
+   "code": "PRLW012",
+   "name": "招商信诺传家和美终身寿险B款（分红型）",
+   "category": "终身寿险",
+   "groups": [
+    "寿险",
+    "终身寿险"
+   ],
+   "risk_type": "L",
+   "risk_type1": "L2",
+   "mode": "plan",
+   "plan_count": 18,
+   "default_plan": "CJHM0121",
+   "plans": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "0",
+     "3",
+     "5",
+     "10",
+     "20"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0",
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 0,
+    "insu_year": 150,
+    "insu_year_flag": "A",
+    "pay_end_year": 0,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "0",
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "150"
+    ],
+    "pay_end_year": [
+     "0",
+     "3",
+     "5",
+     "10",
+     "20"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 2,
+   "warnings": [
+    "plan_not_approved"
+   ]
+  },
+  {
+   "code": "PRLW017",
+   "name": "招商信诺信享传世尊享版终身寿险（分红型）",
+   "category": "终身寿险",
+   "groups": [
+    "寿险",
+    "终身寿险"
+   ],
+   "risk_type": "L",
+   "risk_type1": "L2",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "premium",
+   "cal_mode": "P",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "0",
+     "3",
+     "5",
+     "10"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0",
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 150,
+    "insu_year_flag": "A",
+    "pay_end_year": 10,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "0",
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "150"
+    ],
+    "pay_end_year": [
+     "0",
+     "3",
+     "5",
+     "10"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PRLW020",
+   "name": "招商信诺信享传耀尊贵版终身寿险（分红型）",
+   "category": "终身寿险",
+   "groups": [
+    "寿险",
+    "终身寿险"
+   ],
+   "risk_type": "L",
+   "risk_type1": "L2",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "0",
+     "3",
+     "5",
+     "10",
+     "15",
+     "20"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0",
+     "1",
+     "3",
+     "6",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 150,
+    "insu_year_flag": "A",
+    "pay_end_year": 10,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "0",
+     "1",
+     "3",
+     "6",
+     "12"
+    ],
+    "insu_year": [
+     "150"
+    ],
+    "pay_end_year": [
+     "0",
+     "3",
+     "5",
+     "10",
+     "15",
+     "20"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 1,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 2,
+   "warnings": []
+  },
+  {
+   "code": "PRLW022",
+   "name": "招商信诺传家典御（尊享版）终身寿险（分红型）",
+   "category": "终身寿险",
+   "groups": [
+    "寿险",
+    "终身寿险"
+   ],
+   "risk_type": "L",
+   "risk_type1": "L2",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "0",
+     "3",
+     "5",
+     "10",
+     "20",
+     "30"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0",
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 150,
+    "insu_year_flag": "A",
+    "pay_end_year": 10,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "0",
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "150"
+    ],
+    "pay_end_year": [
+     "0",
+     "3",
+     "5",
+     "10",
+     "20",
+     "30"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PRLW023",
+   "name": "招商信诺和瑞人生（尊享版）终身寿险A款（分红型）",
+   "category": "终身寿险",
+   "groups": [
+    "寿险",
+    "终身寿险"
+   ],
+   "risk_type": "L",
+   "risk_type1": "L2",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "premium",
+   "cal_mode": "P",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "0",
+     "3",
+     "5",
+     "10"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0",
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 150,
+    "insu_year_flag": "A",
+    "pay_end_year": 10,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "0",
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "150"
+    ],
+    "pay_end_year": [
+     "0",
+     "3",
+     "5",
+     "10"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PRLW024",
+   "name": "招商信诺瑞享鑫生臻悦版终身寿险（分红型）",
+   "category": "终身寿险",
+   "groups": [
+    "寿险",
+    "终身寿险"
+   ],
+   "risk_type": "L",
+   "risk_type1": "L2",
+   "mode": "plan",
+   "plan_count": 4,
+   "default_plan": "08X",
+   "plans": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "driver": "premium",
+   "cal_mode": "P",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "0",
+     "3",
+     "5",
+     "10"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0",
+     "1",
+     "3",
+     "6",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 0,
+    "insu_year": 150,
+    "insu_year_flag": "A",
+    "pay_end_year": 0,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "0",
+     "1",
+     "3",
+     "6",
+     "12"
+    ],
+    "insu_year": [
+     "150"
+    ],
+    "pay_end_year": [
+     "0",
+     "3",
+     "5",
+     "10"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PRLW025",
+   "name": "招商信诺和瑞人生（悦享版）终身寿险A款（分红型）",
+   "category": "终身寿险",
+   "groups": [
+    "寿险",
+    "终身寿险"
+   ],
+   "risk_type": "L",
+   "risk_type1": "L2",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "premium",
+   "cal_mode": "P",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "0",
+     "3",
+     "5",
+     "10"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0",
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 150,
+    "insu_year_flag": "A",
+    "pay_end_year": 10,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "0",
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "150"
+    ],
+    "pay_end_year": [
+     "0",
+     "3",
+     "5",
+     "10"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PRLW026",
+   "name": "招商信诺传家和美（悦享版）终身寿险A款（分红型）",
+   "category": "终身寿险",
+   "groups": [
+    "寿险",
+    "终身寿险"
+   ],
+   "risk_type": "L",
+   "risk_type1": "L2",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "0",
+     "3",
+     "5",
+     "10",
+     "20"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0",
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 150,
+    "insu_year_flag": "A",
+    "pay_end_year": 10,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "0",
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "150"
+    ],
+    "pay_end_year": [
+     "0",
+     "3",
+     "5",
+     "10",
+     "20"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PRLW027",
+   "name": "招商信诺传家典御（悦享版）终身寿险（分红型）",
+   "category": "终身寿险",
+   "groups": [
+    "寿险",
+    "终身寿险"
+   ],
+   "risk_type": "L",
+   "risk_type1": "L2",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "amount",
+   "cal_mode": "G",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "0",
+     "3",
+     "5",
+     "10",
+     "20",
+     "30"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0",
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 150,
+    "insu_year_flag": "A",
+    "pay_end_year": 10,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "0",
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "150"
+    ],
+    "pay_end_year": [
+     "0",
+     "3",
+     "5",
+     "10",
+     "20",
+     "30"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PRLW028",
+   "name": "招商信诺和瑞悦享终身寿险A款（分红型）",
+   "category": "终身寿险",
+   "groups": [
+    "寿险",
+    "终身寿险"
+   ],
+   "risk_type": "L",
+   "risk_type1": "L2",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "premium",
+   "cal_mode": "P",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "0",
+     "3",
+     "5",
+     "10"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0",
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 150,
+    "insu_year_flag": "A",
+    "pay_end_year": 10,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "0",
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "150"
+    ],
+    "pay_end_year": [
+     "0",
+     "3",
+     "5",
+     "10"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PRLW029",
+   "name": "招商信诺和瑞长盈终身寿险A款（分红型）",
+   "category": "终身寿险",
+   "groups": [
+    "寿险",
+    "终身寿险"
+   ],
+   "risk_type": "L",
+   "risk_type1": "L2",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "premium",
+   "cal_mode": "P",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "0"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 0,
+    "insu_year": 150,
+    "insu_year_flag": "A",
+    "pay_end_year": 0,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "0"
+    ],
+    "insu_year": [
+     "150"
+    ],
+    "pay_end_year": [
+     "0"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 1,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PRLW031",
+   "name": "招商信诺和瑞尊享终身寿险A款（分红型）",
+   "category": "终身寿险",
+   "groups": [
+    "寿险",
+    "终身寿险"
+   ],
+   "risk_type": "L",
+   "risk_type1": "L2",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "premium",
+   "cal_mode": "P",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "0",
+     "3",
+     "5",
+     "10"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0",
+     "1",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 150,
+    "insu_year_flag": "A",
+    "pay_end_year": 10,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "0",
+     "1",
+     "12"
+    ],
+    "insu_year": [
+     "150"
+    ],
+    "pay_end_year": [
+     "0",
+     "3",
+     "5",
+     "10"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": null,
+    "successCount": null,
+    "failureCount": null,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PULP002",
+   "name": "招商信诺养老年金保险B款（万能型）",
+   "category": "持续年金",
+   "groups": [
+    "年金",
+    "持续年金"
+   ],
+   "risk_type": "R",
+   "risk_type1": "R1",
+   "mode": "risk",
+   "plan_count": 0,
+   "default_plan": null,
+   "plans": [],
+   "driver": "premium",
+   "cal_mode": "P",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "GetIntv": [
+     "12"
+    ],
+    "InsuYear": [
+     "150"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "0"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 0,
+    "insu_year": 150,
+    "insu_year_flag": "Y",
+    "pay_end_year": 0,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 12
+   },
+   "allowed": {
+    "pay_intv": [
+     "0"
+    ],
+    "insu_year": [
+     "150"
+    ],
+    "pay_end_year": [
+     "0"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": [
+     "12"
+    ]
+   },
+   "experience": {
+    "status": "usable",
+    "successCount": 2,
+    "failureCount": 0,
+    "elements": {}
+   },
+   "riders": [
+    {
+     "code": "PPLP008",
+     "name": "招商信诺自在人生（悦享版）养老年金保险B款（分红型）"
+    },
+    {
+     "code": "PPLQ018",
+     "name": "招商信诺招盈十号（尊享版）年金保险B款（分红型）"
+    },
+    {
+     "code": "PPLQ021",
+     "name": "招商信诺玺悦一号年金保险（分红型）"
+    }
+   ],
+   "duties": 1,
+   "warnings": []
+  },
+  {
+   "code": "PVLE013",
+   "name": "招商信诺运筹帷幄两全保险C款（投资连结型）",
+   "category": "两全",
+   "groups": [
+    "寿险",
+    "两全"
+   ],
+   "risk_type": "L",
+   "risk_type1": "L3",
+   "mode": "plan",
+   "plan_count": 2,
+   "default_plan": "W02",
+   "plans": [
+    null,
+    null
+   ],
+   "driver": "premium",
+   "cal_mode": "P",
+   "limits": {
+    "min_amnt": null,
+    "max_amnt": null,
+    "min_prem": null,
+    "max_prem": null,
+    "min_mult": null,
+    "max_mult": null
+   },
+   "whitelist": {
+    "InsuYear": [
+     "100"
+    ],
+    "InsuYearFlag": [
+     "A"
+    ],
+    "PayEndYear": [
+     "5"
+    ],
+    "PayEndYearFlag": [
+     "Y"
+    ],
+    "PayIntv": [
+     "0",
+     "1",
+     "3",
+     "6",
+     "12"
+    ]
+   },
+   "defaults": {
+    "pay_intv": 12,
+    "insu_year": 100,
+    "insu_year_flag": "A",
+    "pay_end_year": 5,
+    "pay_end_year_flag": "Y",
+    "get_year": 0,
+    "get_intv": 0
+   },
+   "allowed": {
+    "pay_intv": [
+     "0",
+     "1",
+     "3",
+     "6",
+     "12"
+    ],
+    "insu_year": [
+     "100"
+    ],
+    "pay_end_year": [
+     "5"
+    ],
+    "get_year": [],
+    "get_period": [],
+    "get_intv": []
+   },
+   "experience": {
+    "status": "blocked",
+    "successCount": 0,
+    "failureCount": 1,
+    "elements": {}
+   },
+   "riders": [],
+   "duties": 1,
+   "warnings": []
+  }
+ ]
+}

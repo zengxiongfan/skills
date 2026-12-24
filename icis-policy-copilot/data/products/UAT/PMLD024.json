@@ -1,0 +1,61 @@
+{
+  "product": "PMLD024",
+  "name": "招商信诺特定疾病保险B款",
+  "riskType": "H",
+  "status": "unknown",
+  "successCount": 0,
+  "failureCount": 1,
+  "plans": {
+    "-": {
+      "status": "unknown",
+      "successCount": 0,
+      "failureCount": 1,
+      "lastSuccessAt": null,
+      "params": {
+        "driver": "amount",
+        "age": [
+          25
+        ]
+      },
+      "pitfalls": [
+        {
+          "plan": "-",
+          "error": "null",
+          "lever": null,
+          "attempts": 1,
+          "note": "未归类失败：null",
+          "seenAt": "2026-11-16",
+          "evidence": null
+        }
+      ],
+      "evidence": []
+    }
+  },
+  "pitfalls": [
+    {
+      "plan": "-",
+      "error": "null",
+      "lever": null,
+      "attempts": 1,
+      "note": "未归类失败：null",
+      "seenAt": "2026-11-16",
+      "evidence": null
+    }
+  ],
+  "notes": [
+    "2026-11-23 实测（PS-20261123-044）：核心报「产品须以计划投保」；LDPlan/LDPlanRisk/LDPlanDutyParam 均无 PMLD024 计划数据（历史 67 张成功单带 ContPlanCode 01S/19S/20S 等，配置已不在 UAT3）。临时 needDuty=true（Duty=PMLD024092 计划一）可越过该提示，但随后一律返回 null（L1，LCPol/规则/台账均无记录）；费率表 RATE_PMLD024_PMLD024266_1 无「期间10年+交10年」组合，改为「期间10年+交5年」（有费率）后仍 null；清理领取类要素后仍 null。结论：UAT3 配置缺口，PMLD024 当前不可造；实验后已撤销 needDuty。"
+  ],
+  "evidence": [],
+  "recipe": {
+    "samples": 0,
+    "elements": {},
+    "modeElements": {},
+    "observed": {},
+    "observedMedian": {},
+    "sourceContno": null
+  },
+  "updatedAt": "2026-11-23T11:04:35",
+  "needDuty": false,
+  "needDutyReason": "2026-11-23 批次4实验：needDuty 未帮助成功（仍返回 null），已撤销",
+  "env": "UAT"
+}

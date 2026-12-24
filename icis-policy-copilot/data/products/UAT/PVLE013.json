@@ -1,0 +1,58 @@
+{
+  "product": "PVLE013",
+  "name": "招商信诺运筹帷幄两全保险C款（投资连结型）",
+  "riskType": "L",
+  "status": "blocked",
+  "successCount": 0,
+  "failureCount": 1,
+  "plans": {
+    "W01": {
+      "status": "blocked",
+      "successCount": 0,
+      "failureCount": 1,
+      "lastSuccessAt": null,
+      "params": {
+        "driver": "premium",
+        "age": [
+          25
+        ]
+      },
+      "pitfalls": [
+        {
+          "plan": "W01",
+          "error": "同一缴费帐户下的所有投资帐户的投资金额之和不等于该缴费帐户下的总保费(0.0),请重新录入",
+          "lever": null,
+          "attempts": 1,
+          "note": "投连险账户金额校验依赖 LCPrem（承保落库后才生成）",
+          "seenAt": "2026-11-16",
+          "evidence": null
+        }
+      ],
+      "evidence": []
+    }
+  },
+  "pitfalls": [
+    {
+      "plan": "W01",
+      "error": "同一缴费帐户下的所有投资帐户的投资金额之和不等于该缴费帐户下的总保费(0.0),请重新录入",
+      "lever": null,
+      "attempts": 1,
+      "note": "投连险账户金额校验依赖 LCPrem（承保落库后才生成）",
+      "seenAt": "2026-11-16",
+      "evidence": null
+    }
+  ],
+  "notes": [],
+  "evidence": [],
+  "recipe": {
+    "samples": 0,
+    "elements": {},
+    "modeElements": {},
+    "observed": {},
+    "observedMedian": {},
+    "sourceContno": null
+  },
+  "updatedAt": "2026-11-23T11:27:37",
+  "blockedBy": "投连险账户金额校验依赖 LCPrem（承保落库后才生成）",
+  "env": "UAT"
+}

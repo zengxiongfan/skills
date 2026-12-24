@@ -1,0 +1,58 @@
+{
+  "product": "PNSA047",
+  "name": "招商信诺境外旅行意外伤害保险（互联网专属）",
+  "riskType": "A",
+  "status": "unknown",
+  "successCount": 0,
+  "failureCount": 1,
+  "plans": {
+    "48P": {
+      "status": "risky",
+      "successCount": 0,
+      "failureCount": 1,
+      "lastSuccessAt": null,
+      "params": {
+        "driver": "amount",
+        "age": [
+          36
+        ]
+      },
+      "pitfalls": [
+        {
+          "plan": "48P",
+          "error": "保费计算失败：请确认缴费期间、保险期间、投保年龄、保费、保额、年金信息录入是否正确。",
+          "lever": null,
+          "attempts": 1,
+          "note": "费率组合无行：需换年龄/期限/缴费方式组合",
+          "seenAt": "2026-11-16",
+          "evidence": null
+        }
+      ],
+      "evidence": [],
+      "blockedBy": "费率组合无行：需换年龄/期限/缴费方式组合"
+    }
+  },
+  "pitfalls": [
+    {
+      "plan": "48P",
+      "error": "保费计算失败：请确认缴费期间、保险期间、投保年龄、保费、保额、年金信息录入是否正确。",
+      "lever": null,
+      "attempts": 1,
+      "note": "费率组合无行：需换年龄/期限/缴费方式组合",
+      "seenAt": "2026-11-16",
+      "evidence": null
+    }
+  ],
+  "notes": [],
+  "evidence": [],
+  "recipe": {
+    "samples": 0,
+    "elements": {},
+    "modeElements": {},
+    "observed": {},
+    "observedMedian": {},
+    "sourceContno": null
+  },
+  "updatedAt": "2026-11-23T11:26:11",
+  "env": "UAT"
+}

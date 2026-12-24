@@ -1,0 +1,47 @@
+{
+  "product": "PNSR048",
+  "name": "招商信诺醇悦人生Ⅲ高端医疗保险",
+  "riskType": "H",
+  "status": "usable",
+  "successCount": 2,
+  "failureCount": 0,
+  "plans": {
+    "IP6": {
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16（试算）",
+      "params": {
+        "driver": "amount",
+        "amount": [
+          6000000
+        ],
+        "age": [
+          40
+        ],
+        "sex": [
+          1
+        ]
+      },
+      "pitfalls": [],
+      "evidence": [
+        "P00025099367"
+      ]
+    }
+  },
+  "pitfalls": [],
+  "notes": [],
+  "evidence": [
+    "P00025099367"
+  ],
+  "recipe": {
+    "samples": 0,
+    "elements": {},
+    "modeElements": {},
+    "observed": {},
+    "observedMedian": {},
+    "sourceContno": null
+  },
+  "updatedAt": "2026-11-16T17:35:40",
+  "env": "UAT"
+}

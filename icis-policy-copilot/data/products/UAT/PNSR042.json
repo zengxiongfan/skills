@@ -1,0 +1,61 @@
+{
+  "product": "PNSR042",
+  "name": "招商信诺特定药品费用医疗保险B款（互联网专属）",
+  "riskType": "H",
+  "status": "usable",
+  "successCount": 2,
+  "failureCount": 0,
+  "plans": {
+    "91V": {
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16T17:35:40",
+      "params": {
+        "driver": "amount",
+        "amount": [
+          100000
+        ],
+        "age": [
+          40
+        ],
+        "sex": [
+          0
+        ]
+      },
+      "pitfalls": [],
+      "evidence": [
+        "P00025099355"
+      ]
+    },
+    "SM1": {
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16（试算）",
+      "params": {
+        "driver": "amount",
+        "age": [
+          6
+        ]
+      },
+      "pitfalls": [],
+      "evidence": []
+    }
+  },
+  "pitfalls": [],
+  "notes": [],
+  "evidence": [
+    "P00025099355"
+  ],
+  "recipe": {
+    "samples": 0,
+    "elements": {},
+    "modeElements": {},
+    "observed": {},
+    "observedMedian": {},
+    "sourceContno": null
+  },
+  "updatedAt": "2026-11-16T17:35:40",
+  "env": "UAT"
+}

@@ -1,0 +1,71 @@
+{
+ "product": "PNSD016",
+ "name": "招商信诺倍加护重度恶性肿瘤疾病保险（互联网专属）",
+ "category": "重疾",
+ "status": "verified",
+ "reason": null,
+ "plan": null,
+ "persons": {
+  "same": true,
+  "insured": {
+   "sex": 0,
+   "age": 40,
+   "birthday": "1986-01-04"
+  },
+  "appnt": null
+ },
+ "driver": "amount",
+ "amount": 100000,
+ "prem": null,
+ "terms": {
+  "pay_intv": 12,
+  "insu_year": 1,
+  "pay_end_year": 1,
+  "get_year": null,
+  "get_period": 1,
+  "get_intv": 0,
+  "mult": 1
+ },
+ "duty": null,
+ "product_flags": {
+  "needDuty": null,
+  "forceRisk": null
+ },
+ "request_params": {
+  "ContPlanCode": null,
+  "DutyCode": null,
+  "Amnt": "100000.0",
+  "Prem": null,
+  "PayIntv": "12",
+  "InsuYear": "1",
+  "InsuYearFlag": "Y",
+  "PayEndYear": "1",
+  "PayEndYearFlag": "Y",
+  "GetYear": null,
+  "GetYearFlag": "Y",
+  "GetPeriod": "1",
+  "GetPeriodFlag": "Y",
+  "GetIntv": "0",
+  "Mult": "1",
+  "CValiDate": "2026-11-24"
+ },
+ "evidence": {
+  "contno": "P00025101583",
+  "prtno": "R1678056874",
+  "prem": "767.44",
+  "amnt": "100000.0",
+  "appflag": "1"
+ },
+ "attempts_used": 1,
+ "attempt_log": [
+  {
+   "n": 1,
+   "contno": "P00025101583",
+   "result_code": "Y",
+   "result_msg": "承保接口请求处理成功！"
+  }
+ ],
+ "verifiedAt": "2026-11-23T11:29:49",
+ "command": "python scripts\\policy.py create --product PNSD016 --sex 0 --age 40 --amount 100000 --pay-intv 12 --insu-year 1 --pay-end-year 1 --commit --max-attempts 1",
+ "note": "无计划；男 40 岁、保额 10 万、年交、1 年期"
+}

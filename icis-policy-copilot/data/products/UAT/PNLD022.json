@@ -1,0 +1,39 @@
+{
+  "product": "PNLD022",
+  "name": "招商信诺金小葵少儿重大疾病保险（互联网专属）",
+  "riskType": "H",
+  "status": "usable",
+  "successCount": 1,
+  "failureCount": 0,
+  "plans": {
+    "-": {
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16（试算）",
+      "params": {
+        "driver": "amount",
+        "age": [
+          10
+        ]
+      },
+      "pitfalls": [],
+      "evidence": []
+    }
+  },
+  "pitfalls": [],
+  "notes": [],
+  "evidence": [],
+  "recipe": {
+    "samples": 0,
+    "elements": {},
+    "modeElements": {},
+    "observed": {},
+    "observedMedian": {},
+    "sourceContno": null
+  },
+  "updatedAt": "2026-11-23T11:06:27",
+  "needDuty": true,
+  "needDutyReason": "2026-11-23 批次4：核心报「产品须以计划投保」且 LDPlan/LDPlanRisk 无 PNLD022 计划；按 business-rules §3 带责任明细（DutyCode=PNLD022060 计划一）走险种模式",
+  "env": "UAT"
+}

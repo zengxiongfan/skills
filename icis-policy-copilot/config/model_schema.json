@@ -1,0 +1,96 @@
+{
+  "tables": {
+    "products": {
+      "primary_key": ["risk_code"],
+      "columns": [
+        ["risk_code", "TEXT"], ["risk_name", "TEXT"], ["risk_type", "TEXT"],
+        ["risk_type1", "TEXT"], ["risk_type_detail", "TEXT"], ["risk_period", "TEXT"],
+        ["sub_risk_flag", "TEXT"], ["start_date", "TEXT"], ["end_date", "TEXT"],
+        ["min_insured_age", "INTEGER"], ["max_insured_age", "INTEGER"],
+        ["min_appnt_age", "INTEGER"], ["max_appnt_age", "INTEGER"],
+        ["ensu_plan_flag", "TEXT"], ["sale_flag", "TEXT"],
+        ["insu_period_flag", "TEXT"], ["max_end_period", "INTEGER"]
+      ],
+      "indexes": []
+    },
+    "plans": {
+      "primary_key": ["plan_code", "risk_code"],
+      "columns": [
+        ["plan_code", "TEXT"], ["plan_name", "TEXT"], ["plan_type", "TEXT"],
+        ["start_date", "TEXT"], ["end_date", "TEXT"], ["sale_chnl", "TEXT"],
+        ["state", "TEXT"], ["main_risk_code", "TEXT"], ["risk_code", "TEXT"],
+        ["choose_flag", "TEXT"]
+      ],
+      "indexes": [["main_risk_code"]]
+    },
+    "plan_params": {
+      "primary_key": [],
+      "columns": [
+        ["plan_code", "TEXT"], ["risk_code", "TEXT"], ["duty_code", "TEXT"],
+        ["cal_factor", "TEXT"], ["cal_factor_type", "TEXT"],
+        ["cal_factor_value", "TEXT"], ["sure_flag", "TEXT"]
+      ],
+      "indexes": [["plan_code", "risk_code", "cal_factor"]]
+    },
+    "duties": {
+      "primary_key": ["risk_code", "duty_code"],
+      "columns": [
+        ["risk_code", "TEXT"], ["duty_code", "TEXT"], ["cho_flag", "TEXT"],
+        ["duty_name", "TEXT"], ["cal_mode", "TEXT"], ["amnt_flag", "TEXT"],
+        ["vpu", "REAL"], ["pay_end_year", "INTEGER"], ["pay_end_year_flag", "TEXT"],
+        ["insu_year", "INTEGER"], ["insu_year_flag", "TEXT"],
+        ["get_year", "INTEGER"], ["get_year_flag", "TEXT"],
+        ["pay_end_year_rela", "TEXT"], ["get_year_rela", "TEXT"],
+        ["insu_year_rela", "TEXT"], ["add_amnt_flag", "TEXT"]
+      ],
+      "indexes": []
+    },
+    "pay_plans": {
+      "primary_key": [],
+      "columns": [
+        ["risk_code", "TEXT"], ["duty_code", "TEXT"], ["pay_plan_code", "TEXT"],
+        ["pay_plan_name", "TEXT"], ["pay_intv", "INTEGER"], ["pay_end_year", "INTEGER"],
+        ["pay_end_year_flag", "TEXT"], ["cal_code", "TEXT"], ["cnter_cal_code", "TEXT"],
+        ["min_pay", "REAL"], ["default_val", "REAL"]
+      ],
+      "indexes": [["risk_code", "duty_code"]]
+    },
+    "get_plans": {
+      "primary_key": [],
+      "columns": [
+        ["risk_code", "TEXT"], ["duty_code", "TEXT"], ["get_duty_code", "TEXT"],
+        ["get_duty_name", "TEXT"], ["get_type", "TEXT"], ["get_intv", "INTEGER"],
+        ["get_year", "INTEGER"], ["get_year_flag", "TEXT"],
+        ["get_end_period", "INTEGER"], ["get_end_unit", "TEXT"],
+        ["cal_code", "TEXT"], ["get_limit", "REAL"], ["max_get", "REAL"]
+      ],
+      "indexes": [["risk_code", "duty_code"]]
+    },
+    "riders": {
+      "primary_key": ["risk_code", "rela_risk_code", "rela_code"],
+      "columns": [
+        ["risk_code", "TEXT"], ["rela_risk_code", "TEXT"], ["rela_code", "TEXT"],
+        ["rela_risk_name", "TEXT"]
+      ],
+      "indexes": []
+    },
+    "limits": {
+      "primary_key": [],
+      "columns": [
+        ["risk_code", "TEXT"], ["manage_com_grp", "TEXT"], ["start_date", "TEXT"],
+        ["end_date", "TEXT"], ["min_amnt", "REAL"], ["max_amnt", "REAL"],
+        ["min_prem", "REAL"], ["max_prem", "REAL"], ["min_mult", "REAL"], ["max_mult", "REAL"]
+      ],
+      "indexes": [["risk_code"]]
+    },
+    "params": {
+      "primary_key": [],
+      "columns": [
+        ["risk_code", "TEXT"], ["duty_code", "TEXT"], ["other_code", "TEXT"],
+        ["ctrl_type", "TEXT"], ["params_type", "TEXT"], ["params_code", "TEXT"],
+        ["params_name", "TEXT"]
+      ],
+      "indexes": [["risk_code", "params_type"]]
+    }
+  }
+}

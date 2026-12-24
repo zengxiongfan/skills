@@ -1,0 +1,45 @@
+{
+  "product": "PNSD012",
+  "name": "招商信诺特定疾病保险A款（互联网专属）",
+  "riskType": "H",
+  "status": "usable",
+  "successCount": 1,
+  "failureCount": 0,
+  "plans": {
+    "-": {
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16（试算）",
+      "params": {
+        "driver": "amount",
+        "age": [
+          41
+        ]
+      },
+      "pitfalls": [],
+      "evidence": []
+    }
+  },
+  "pitfalls": [],
+  "notes": [],
+  "evidence": [],
+  "recipe": {
+    "samples": 0,
+    "elements": {
+      "InsuYear": "1",
+      "InsuYearFlag": "Y",
+      "PayEndYear": "0",
+      "PayEndYearFlag": "Y",
+      "PayIntv": "0"
+    },
+    "modeElements": {},
+    "observed": {},
+    "observedMedian": {},
+    "sourceContno": "P00025101432"
+  },
+  "updatedAt": "2026-11-23T11:27:53",
+  "needDuty": true,
+  "needDutyReason": "2026-11-23 默认模板：5 个责任全为可选(C)，不带 Duty 承保报 ResultMsg=null（L1），按 business-rules §6 带责任明细 PNSD012076",
+  "env": "UAT"
+}

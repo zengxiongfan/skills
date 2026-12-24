@@ -1,0 +1,64 @@
+{
+  "product": "PNSR035",
+  "name": "招商信诺醇享人生Pro高端医疗保险",
+  "category": "医疗",
+  "status": "verified",
+  "reason": null,
+  "plan": "IG2",
+  "persons": {
+    "same": true,
+    "insured": {
+      "sex": 1,
+      "age": 40,
+      "birthday": "1986-09-01"
+    },
+    "appnt": null
+  },
+  "driver": "amount",
+  "amount": 6000000.0,
+  "prem": null,
+  "terms": {
+    "pay_intv": 12,
+    "insu_year": 1,
+    "pay_end_year": 1,
+    "get_year": null,
+    "get_period": 1,
+    "get_intv": 0,
+    "mult": 1
+  },
+  "duty": null,
+  "product_flags": {
+    "needDuty": null,
+    "forceRisk": null
+  },
+  "request_params": {
+    "ContPlanCode": "IG2",
+    "DutyCode": null,
+    "Amnt": "6000000.0",
+    "Prem": null,
+    "PayIntv": "12",
+    "InsuYear": "1",
+    "InsuYearFlag": "Y",
+    "PayEndYear": "1",
+    "PayEndYearFlag": "Y",
+    "GetYear": null,
+    "GetYearFlag": "Y",
+    "GetPeriod": "1",
+    "GetPeriodFlag": "Y",
+    "GetIntv": "0",
+    "Mult": "1",
+    "CValiDate": "2026-11-24"
+  },
+  "evidence": {
+    "contno": "P00025101506",
+    "prtno": "R1550913578",
+    "prem": "80851.0",
+    "amnt": "0.0",
+    "appflag": "1"
+  },
+  "attempts_used": 1,
+  "attempt_log": [],
+  "verifiedAt": "2026-11-23T11:03:50",
+  "command": "python scripts\\policy.py create --product PNSR035 --plan IG2 --sex 1 --age 40 --amount 6000000 --pay-intv 12 --insu-year 1 --pay-end-year 1 --commit --max-attempts 1",
+  "note": ""
+}

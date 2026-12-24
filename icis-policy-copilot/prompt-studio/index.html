@@ -1,0 +1,2543 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-type="software" data-radius="sharp" data-buttons="solid" data-motion="on">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="theme-color" content="#f4f4f4">
+<meta name="description" content="ICIS 承保造单提示词工作台：按产品配置选好参数，一键生成可复制的标准提示词。">
+<title>造单提示词工作台 · ICIS UAT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ─────────────────────────────────────────────────────────────
+     tasteskill 2.5 · dealt for this page
+     palette  white-link-blue   (bg #ffffff · surface #f4f4f4 · ink #111111 · accent #1a4be0)
+     type     instrument        (Instrument Sans + DM Mono)
+     radius   sharp             (4 / 6 / 8)
+     buttons  solid             (one filled primary, one secondary)
+     A working tool, not a marketing page: the ladder is the product here,
+     so the type scale is the tool's, not the hero's.
+     ───────────────────────────────────────────────────────────── */
+  :root{
+    --p-bg:#ffffff; --p-surface:#eceff4; --p-ink:#111111; --p-muted:#6b7280;
+    --p-accent:#1a4be0; --p-accent-ink:#ffffff;
+    --p-line:#e3e7ee;
+    --p-line-strong:#ccd3de;
+    --p-card-head:#f7f9fc;
+    --p-seg-track:#e6ebf2;
+    --p-shadow:0 1px 2px rgb(16 24 40 / 5%), 0 1px 3px rgb(16 24 40 / 6%);
+    --p-shadow-lift:0 2px 4px rgb(16 24 40 / 6%), 0 8px 20px rgb(16 24 40 / 8%);
+
+    --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:64px;
+    --gut:40px; --nav:64px;
+
+    --font:"Instrument Sans", system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    --mono:"DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    --t-h1:21px; --lh-h1:28px;
+    --t-h2:16px; --lh-h2:24px;
+    --t-body:16px; --lh-body:26px;
+    --t-small:14px; --lh-small:20px;
+    --t-label:13px; --lh-label:18px;
+
+    --r-lg:8px; --r-md:6px; --r-sm:4px;
+
+    --m-in:150ms; --m-out:120ms; --m-press:90ms;
+    --ease:cubic-bezier(.2,.8,.2,1);
+
+    --err:#a4160b;  --err-bg:#fdf1ef;  --err-line:#efc8c3;
+    --warn:#8a5a00; --warn-bg:#fdf7ea; --warn-line:#ecdab3;
+    --ok:#1c6b3c;   --ok-bg:#eef6f0;   --ok-line:#c5e0cc;
+
+    --ctl-h:44px;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--p-surface); color:var(--p-ink);
+    font:400 var(--t-body)/var(--lh-body) var(--font);
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  h1,h2,h3,p,ul,dl,figure{margin:0}
+  button{font:inherit; color:inherit}
+
+  /* ── header ─────────────────────────────────────────────── */
+  header{
+    position:sticky; top:0; z-index:20; height:var(--nav);
+    background:var(--p-bg); border-bottom:1px solid var(--p-line);
+    box-shadow:0 1px 3px rgb(16 24 40 / 5%);
+    display:flex; align-items:center; gap:var(--s-3);
+    padding:0 var(--gut); flex-wrap:nowrap; overflow:hidden;
+  }
+  .brand{display:flex; align-items:baseline; gap:var(--s-3); min-width:0}
+  header h1{
+    font:600 var(--t-h1)/var(--lh-h1) var(--font); letter-spacing:-.012em;
+    white-space:nowrap;
+  }
+  .brand .mark{
+    width:20px; height:20px; flex:0 0 auto; align-self:center;
+    border-radius:var(--r-sm); background:var(--p-ink);
+    display:grid; place-items:center; color:var(--p-bg); font:600 11px/1 var(--mono);
+  }
+  .badge{
+    font:400 var(--t-label)/var(--lh-label) var(--font); color:var(--p-muted);
+    white-space:nowrap; flex:0 0 auto;
+  }
+  /* 数据徽标最长：窗口变窄时先让它省略，别把环境/版本徽标挤没 */
+  #dataBadge{flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis}
+  .badge + .badge::before{content:"·"; margin-right:var(--s-2); color:var(--p-line-strong)}
+  .badge.ok{color:var(--p-muted)}
+  .badge.warn{color:var(--warn); font-weight:500}
+  #envBadge{
+    background:color-mix(in oklab, var(--p-accent) 9%, transparent);
+    color:var(--p-accent); font-weight:600; letter-spacing:.02em;
+    padding:2px 8px; border-radius:var(--r-sm); align-self:center;
+  }
+  .spacer{flex:1 1 auto}
+  .stale{
+    position:absolute; left:0; right:0; top:100%;
+    background:var(--warn-bg); border-bottom:1px solid var(--warn-line); color:var(--warn);
+    font-size:var(--t-small); line-height:var(--lh-small);
+    padding:var(--s-2) var(--gut);
+  }
+
+  /* ── shell ──────────────────────────────────────────────── */
+  main{
+    max-width:1480px; margin:0 auto;
+    padding:var(--s-5) var(--gut) var(--s-8);
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(380px,520px);
+    gap:var(--s-5); align-items:start;
+  }
+  @media (max-width:1000px){ main{grid-template-columns:1fr; padding-bottom:var(--s-7)} }
+
+  /* ── panels ─────────────────────────────────────────────── */
+  .card{
+    background:var(--p-bg); border:1px solid var(--p-line);
+    border-radius:var(--r-lg); margin-bottom:var(--s-4); position:relative;
+    box-shadow:var(--p-shadow);
+  }
+  .card > h2{
+    display:flex; align-items:baseline; gap:var(--s-2); border-radius:var(--r-lg) var(--r-lg) 0 0;
+    margin:0; padding:var(--s-4) var(--s-5);
+    background:var(--p-card-head);
+    border-bottom:1px solid var(--p-line);
+    font:600 var(--t-h2)/var(--lh-h2) var(--font); letter-spacing:-.006em;
+  }
+  .card > h2 .step{
+    font:600 13px/18px var(--mono); color:var(--p-accent);
+    min-width:16px;
+  }
+  .card > h2 .tier{
+    font:500 12px/18px var(--font); color:var(--p-accent);
+    background:color-mix(in oklab, var(--p-accent) 8%, transparent);
+    border-radius:var(--r-sm); padding:1px 6px; align-self:center;
+  }
+  .card > h2 .sub{
+    font:400 var(--t-label)/var(--lh-label) var(--font); color:var(--p-muted);
+    margin-left:auto; text-align:right;
+  }
+  .card .body{padding:var(--s-4) var(--s-5)}
+  .card.collapsed .body{display:none}
+  .card > h2.clickable{cursor:pointer; user-select:none}
+  .card > h2.clickable::after{
+    content:"+"; margin-left:var(--s-2); color:var(--p-muted); font:400 16px/1 var(--mono);
+  }
+  .card:not(.collapsed) > h2.clickable::after{content:"–"}
+
+  /* ── rows and fields ────────────────────────────────────── */
+  .row{
+    display:grid; grid-template-columns:104px minmax(0,1fr);
+    gap:var(--s-4); align-items:start; margin-bottom:var(--s-3);
+  }
+  .row:last-child{margin-bottom:0}
+  .row > label{
+    padding-top:13px; color:var(--p-muted);
+    font:500 var(--t-label)/var(--lh-label) var(--font);
+  }
+  .ctrl{min-width:0}
+  .hint{
+    margin-top:var(--s-1); color:var(--p-muted);
+    font:400 var(--t-label)/18px var(--font);
+  }
+  .hint.err{color:var(--err)} .hint.warn{color:var(--warn)} .hint.ok{color:var(--ok)}
+
+  input[type=text],input[type=number],input[type=date],select,textarea{
+    width:100%; min-height:var(--ctl-h);
+    font:400 16px/22px var(--font); color:var(--p-ink);
+    background:var(--p-bg);
+    border:1px solid var(--p-line-strong); border-radius:var(--r-md);
+    padding:0 var(--s-3);
+    transition:border-color 140ms var(--ease), box-shadow 140ms var(--ease), background-color 140ms var(--ease);
+  }
+  textarea{min-height:88px; padding:var(--s-2) var(--s-3); resize:vertical; line-height:24px}
+  select{appearance:none; padding-right:var(--s-6);
+    background-image:linear-gradient(45deg,transparent 50%,var(--p-muted) 50%),linear-gradient(135deg,var(--p-muted) 50%,transparent 50%);
+    background-position:calc(100% - 18px) 52%, calc(100% - 13px) 52%;
+    background-size:5px 5px,5px 5px; background-repeat:no-repeat;
+  }
+  input:disabled,select:disabled,textarea:disabled{
+    background:var(--p-surface); color:var(--p-muted); cursor:not-allowed;
+  }
+  input:hover:not(:disabled),select:hover:not(:disabled),textarea:hover:not(:disabled){
+    border-color:#aab4c4;
+  }
+  input:focus,select:focus,textarea:focus{
+    outline:none; border-color:var(--p-accent);
+    box-shadow:0 0 0 3px color-mix(in oklab, var(--p-accent) 14%, transparent);
+  }
+  ::placeholder{color:var(--p-muted); opacity:.85}
+
+  .inline{display:flex; gap:var(--s-2); align-items:center; flex-wrap:wrap}
+  .inline > *{flex:0 0 auto}
+  .grow{flex:1 1 auto; min-width:0}
+
+  /* ── segmented control（带滑动拇指）────────────────────────── */
+  .seg{
+    position:relative; display:inline-flex; gap:2px; padding:3px;
+    background:var(--p-seg-track); border:1px solid var(--p-line); border-radius:var(--r-md);
+    box-shadow:inset 0 1px 2px rgb(16 24 40 / 6%);
+  }
+  .seg-thumb{
+    position:absolute; top:3px; bottom:3px; left:0; width:0;
+    border-radius:var(--r-sm); background:var(--p-bg);
+    box-shadow:0 1px 2px rgb(16 24 40 / 14%), 0 1px 4px rgb(16 24 40 / 8%);
+    pointer-events:none;
+    transition:transform 260ms var(--ease), width 260ms var(--ease);
+    will-change:transform, width;
+  }
+  .seg button{
+    position:relative; z-index:1;
+    border:0; background:transparent; color:var(--p-muted); cursor:pointer;
+    padding:0 18px; height:34px; border-radius:var(--r-sm);
+    font:500 15px/1 var(--font);
+    transition:color 160ms var(--ease);
+  }
+  .seg button:hover{color:var(--p-ink)}
+  .seg button.active{color:var(--p-ink)}
+  .seg button:focus-visible{outline:2px solid var(--p-accent); outline-offset:1px}
+
+  /* ── buttons ────────────────────────────────────────────── */
+  .btn,button.primary,button.ghost,button.mini{
+    display:inline-flex; align-items:center; justify-content:center; gap:var(--s-2);
+    height:40px; padding:0 20px; border-radius:var(--r-md);
+    font:500 15px/1 var(--font); cursor:pointer; white-space:nowrap;
+    transition:background-color var(--m-in) var(--ease), border-color var(--m-in) var(--ease),
+               color var(--m-in) var(--ease), transform var(--m-in) var(--ease);
+  }
+  button.primary{
+    background:var(--p-accent); color:var(--p-accent-ink);
+    border:1px solid var(--p-accent);
+  }
+  button.primary:hover{background:color-mix(in oklab, var(--p-accent) 86%, #111); border-color:color-mix(in oklab, var(--p-accent) 86%, #111); transform:translateY(-1px)}
+  button.primary:active{transform:translateY(1px) scale(.985); transition-duration:var(--m-press)}
+  button.ghost{
+    background:var(--p-bg); color:var(--p-ink);
+    border:1px solid var(--p-line-strong);
+  }
+  button.ghost:hover{background:var(--p-surface); border-color:var(--p-ink); transform:translateY(-1px)}
+  button.ghost:active{transform:translateY(1px) scale(.985); transition-duration:var(--m-press)}
+  button.mini{
+    height:32px; padding:0 12px; font-size:var(--t-label);
+    background:var(--p-bg); border:1px solid var(--p-line-strong); color:var(--p-muted);
+  }
+  button.mini:hover{color:var(--p-ink); border-color:var(--p-ink)}
+  /* 默认模板按钮：强调色浅底 + 圆点对勾，区别于普通描边按钮 */
+  .tpl-btn{
+    display:inline-flex; align-items:center; gap:var(--s-2);
+    height:40px; padding:0 16px; border-radius:var(--r-md);
+    font:600 14px/1 var(--font); cursor:pointer; white-space:nowrap;
+    color:var(--p-accent);
+    background:linear-gradient(180deg,#f2f5ff 0%,#e6ecfd 100%);
+    border:1px solid color-mix(in oklab, var(--p-accent) 32%, #fff);
+    box-shadow:0 1px 2px rgba(26,75,224,.10), inset 0 1px 0 rgba(255,255,255,.75);
+    transition:transform var(--m-in) var(--ease), box-shadow 160ms var(--ease),
+               border-color var(--m-in) var(--ease), background-color var(--m-in) var(--ease);
+  }
+  .tpl-btn:hover:not(:disabled){
+    transform:translateY(-1px);
+    border-color:var(--p-accent);
+    box-shadow:0 4px 12px rgba(26,75,224,.18), inset 0 1px 0 rgba(255,255,255,.85);
+  }
+  .tpl-btn:active:not(:disabled){transform:translateY(1px) scale(.985); transition-duration:var(--m-press)}
+  .tpl-btn:disabled{
+    opacity:.6; cursor:not-allowed; transform:none; box-shadow:none;
+    background:var(--p-surface); border-color:var(--p-line); color:var(--p-muted);
+  }
+  .tpl-btn .tpl-ico{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:18px; height:18px; border-radius:50%; flex:0 0 auto;
+    background:var(--p-accent); color:#fff; font-size:11px; font-weight:700; line-height:1;
+  }
+  .tpl-btn:disabled .tpl-ico{background:var(--p-muted)}
+  .tpl-btn .tpl-label{display:inline-flex; align-items:center; gap:6px}
+  .tpl-btn .tpl-tag{
+    font:500 11px/1 var(--font); padding:3px 6px; border-radius:999px;
+    background:rgba(26,75,224,.10); color:var(--p-accent);
+  }
+  .tpl-btn:disabled .tpl-tag{background:rgba(0,0,0,.06); color:var(--p-muted)}
+  button:disabled{opacity:.45; cursor:not-allowed; transform:none}
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+    outline:2px solid var(--p-accent); outline-offset:2px;
+  }
+
+  /* ── chips ──────────────────────────────────────────────── */
+  .chips{display:flex; gap:var(--s-2); flex-wrap:wrap; margin-top:var(--s-2)}
+  .chip{
+    font:500 var(--t-label)/1 var(--font); color:var(--p-muted);
+    height:30px; display:inline-flex; align-items:center;
+    padding:0 10px; border-radius:var(--r-sm);
+    border:1px solid var(--p-line); background:var(--p-bg); cursor:pointer;
+    transition:border-color var(--m-in) var(--ease), color var(--m-in) var(--ease), background-color var(--m-in) var(--ease);
+  }
+  .chip:hover{color:var(--p-ink); border-color:var(--p-ink)}
+  .chip.active{color:var(--p-accent); border-color:var(--p-accent)}
+
+  .check{display:flex; align-items:center; gap:var(--s-2); font-size:var(--t-small); color:var(--p-ink); cursor:pointer; min-height:28px}
+  .check input{width:auto; min-height:0; margin:0; accent-color:var(--p-accent)}
+
+  /* ── right column ───────────────────────────────────────── */
+  .side{position:sticky; top:calc(var(--nav) + var(--s-4)); display:flex; flex-direction:column; gap:var(--s-4)}
+  @media (max-width:1000px){ .side{position:static} }
+
+  .issues{display:flex; flex-direction:column; gap:var(--s-2); max-height:220px; overflow:auto}
+  .issue{
+    display:flex; gap:var(--s-2); align-items:baseline;
+    padding:var(--s-2) var(--s-3); border-radius:var(--r-sm);
+    border:1px solid var(--p-line); background:var(--p-surface);
+    font:400 var(--t-label)/18px var(--font); color:var(--p-muted);
+  }
+  .issue b{flex:0 0 auto; font:500 12px/18px var(--mono); color:var(--p-muted)}
+  .issue .field{flex:0 0 auto; margin-left:auto; font:400 12px/18px var(--mono); color:var(--p-muted); opacity:.75}
+  .issue.error{background:var(--err-bg); border-color:var(--err-line); color:var(--err)}
+  .issue.error b{color:var(--err)}
+  .issue.warn{background:var(--warn-bg); border-color:var(--warn-line); color:var(--warn)}
+  .issue.warn b{color:var(--warn)}
+
+  .prompt-box{
+    margin:0; padding:var(--s-4);
+    background:#fbfbfb; border:1px solid var(--p-line); border-radius:var(--r-md);
+    font:400 13px/22px var(--mono); color:#1c1c1c;
+    white-space:pre-wrap; word-break:break-word;
+    max-height:44vh; overflow:auto;
+  }
+  .prompt-actions{display:flex; gap:var(--s-2); align-items:center; flex-wrap:wrap; margin-top:var(--s-3)}
+  .prompt-actions .spacer{flex:1 1 auto}
+
+  .kv{display:grid; grid-template-columns:auto 1fr; gap:6px var(--s-4); font:400 var(--t-label)/20px var(--font)}
+  .kv b{color:var(--p-muted); font-weight:500; white-space:nowrap}
+  .kv span{font-family:var(--mono); font-size:12px; color:var(--p-ink); word-break:break-all}
+
+  /* ── batch table ────────────────────────────────────────── */
+  .batch-wrap{max-height:320px; overflow:auto; border:1px solid var(--p-line); border-radius:var(--r-md)}
+  table.batch{width:100%; border-collapse:collapse; font-size:var(--t-small)}
+  table.batch th,table.batch td{
+    border-bottom:1px solid var(--p-line); padding:10px 12px;
+    text-align:left; vertical-align:top;
+  }
+  table.batch th{
+    position:sticky; top:0; background:var(--p-bg); z-index:1;
+    color:var(--p-muted); font:500 12px/18px var(--font);
+  }
+  table.batch tr:last-child td{border-bottom:0}
+  table.batch td.mono,table.batch .mono{font-family:var(--mono); font-size:12px}
+
+  .footnote{font:400 var(--t-label)/20px var(--font); color:var(--p-muted); padding:0 2px; max-width:62ch}
+  .sep{height:1px; background:var(--p-line); margin:var(--s-3) 0}
+  .tag{font:400 12px/18px var(--font); padding:0 6px; border-radius:var(--r-sm); background:var(--p-surface); color:var(--p-muted)}
+
+  /* ── combobox ───────────────────────────────────────────── */
+  .combo{position:relative}
+  .combo input{padding-right:44px}
+  .combo-clear{
+    position:absolute; right:2px; top:50%; transform:translateY(-50%);
+    width:34px; height:34px; display:grid; place-items:center;
+    border:0; background:transparent; color:var(--p-muted); cursor:pointer;
+    border-radius:var(--r-sm); font-size:18px; line-height:1;
+  }
+  .combo-clear:hover{color:var(--p-ink); background:var(--p-surface)}
+  .combo-list{
+    position:absolute; z-index:40; left:0; right:0; top:calc(100% + 6px);
+    background:var(--p-bg); border:1px solid var(--p-line-strong); border-radius:var(--r-md);
+    box-shadow:0 12px 32px rgb(17 17 17 / 12%);
+    max-height:320px; overflow:auto; display:none;
+  }
+  .combo-list.open{display:block; animation:drop var(--m-in) var(--ease)}
+  @keyframes drop{from{opacity:0; transform:translateY(-6px)} to{opacity:1; transform:none}}
+  .combo-item{
+    display:flex; gap:var(--s-3); align-items:baseline;
+    padding:10px 14px; cursor:pointer; border-bottom:1px solid var(--p-line);
+  }
+  .combo-item:last-child{border-bottom:0}
+  .combo-item .code{font:500 12px/18px var(--mono); color:var(--p-accent); flex:0 0 auto}
+  .combo-item .name{flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:var(--t-small)}
+  .combo-item .tag{flex:0 0 auto}
+  .combo-item:hover,.combo-item.active{background:var(--p-surface)}
+  .combo-empty{padding:14px; color:var(--p-muted); font-size:var(--t-label)}
+  .combo-count{
+    position:sticky; bottom:0; padding:8px 14px; background:var(--p-surface);
+    border-top:1px solid var(--p-line); color:var(--p-muted); font-size:12px;
+  }
+
+  /* ── toast ──────────────────────────────────────────────── */
+  .toast{
+    position:fixed; left:50%; bottom:var(--s-5); transform:translateX(-50%) translateY(8px);
+    background:var(--p-ink); color:var(--p-bg); border-radius:var(--r-md);
+    padding:10px 18px; font-size:var(--t-small);
+    opacity:0; pointer-events:none; transition:opacity 180ms var(--ease), transform 180ms var(--ease); z-index:100;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+  /* ── responsive ─────────────────────────────────────────── */
+  @media (max-width:1100px){
+    :root{--gut:24px}
+    .row{grid-template-columns:1fr; gap:var(--s-1)}
+    .row > label{padding-top:0; margin-bottom:2px}
+  }
+  @media (max-width:640px){
+    :root{--gut:16px; --ctl-h:48px}
+    header{
+      display:grid; grid-template-columns:1fr auto; height:auto;
+      padding:var(--s-3) var(--gut); gap:var(--s-2) var(--s-3); align-items:center;
+    }
+    header h1{font-size:18px}
+    .brand{grid-column:1; grid-row:1}
+    #envBadge{grid-column:2; grid-row:1; justify-self:end}
+    #dataBadge{grid-column:1; grid-row:2; font-size:12px}
+    #verBadge{display:none}
+    header > .badge:not(#envBadge):not(#dataBadge){display:none}
+    #btnReset{grid-column:2; grid-row:2; width:auto; height:36px; padding:0 14px; justify-self:end}
+    .badge + .badge::before{display:none}
+    .spacer{display:none}
+    main{padding-top:var(--s-4)}
+    .statusbar__hint{display:none}
+    #lockCount{display:inline!important}
+    .card > h2{padding:var(--s-3) var(--s-4)}
+    .card .body{padding:var(--s-3) var(--s-4)}
+    .btn,button.primary,button.ghost{width:100%}
+    .prompt-actions > button{flex:1 1 46%}
+    .prompt-box{max-height:none}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important; transition-duration:.001ms !important}
+  }
+
+  .skip-link{
+    position:absolute; left:var(--s-4); top:-120px; z-index:50;
+    background:var(--p-bg); color:var(--p-ink); border:1px solid var(--p-line-strong);
+    border-radius:var(--r-md); padding:12px 18px; text-decoration:none;
+    font:500 var(--t-small)/1 var(--font); transition:top 120ms var(--ease);
+  }
+  .skip-link:focus{top:var(--s-2)}
+  .badge:empty{display:none}
+  .card > h2{flex-wrap:wrap}
+  .card > h2 .sub{white-space:normal}
+  @media (max-width:640px){ .card > h2 .sub{display:none} }
+
+  .inline input.grow, .inline input[type=number].grow{width:auto; flex:1 1 160px}
+  .inline .badge{flex:0 0 auto}
+
+  /* ── 桌面软件式工作区：双栏各自滚动 + 底部状态栏 ── */
+  body{padding-bottom:52px}
+  body.drawer-open .workspace{height:calc(100vh - var(--nav) - 52px - var(--drawer-h, 0px))}
+  .workspace{
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(420px,560px);
+    align-items:stretch; gap:var(--s-5);
+    max-width:1480px; margin:0 auto;
+    padding:var(--s-5) var(--gut) 0;
+    height:calc(100vh - var(--nav) - 52px);
+  }
+  .pane{overflow:auto; min-height:0; padding-bottom:var(--s-6)}
+  .pane--preview{overflow:hidden; display:flex}
+  .card--strip .body{padding:var(--s-3) var(--s-5)}
+  .preview{display:flex; flex-direction:column; flex:1 1 auto; min-width:0; height:100%; margin-bottom:0}
+  .preview > h2 .spacer{flex:1 1 auto}
+  .preview__body{flex:1 1 auto; display:flex; flex-direction:column; min-height:0; gap:var(--s-3)}
+  .prompt-editor{
+    flex:1 1 auto; min-height:200px; width:100%; resize:none;
+    font:400 13px/22px var(--mono); color:#1c1c1c; background:#fbfbfb;
+    border:1px solid var(--p-line); border-radius:var(--r-md); padding:var(--s-4);
+  }
+  .prompt-editor:focus{
+    outline:none; border-color:var(--p-accent);
+    box-shadow:0 0 0 3px color-mix(in oklab, var(--p-accent) 14%, transparent);
+  }
+  .preview__actions{display:flex; gap:var(--s-2); align-items:center; flex-wrap:wrap}
+  .preview__actions .check{margin-left:auto}
+  .preview__actions #btnCopy{flex:1 1 160px}
+  .issues__head{display:flex; justify-content:space-between; align-items:baseline; margin-top:var(--s-1)}
+  .issues{max-height:150px}
+
+  .statusbar{
+    position:fixed; left:0; right:0; bottom:0; height:52px; z-index:30;
+    display:flex; align-items:center; gap:var(--s-3);
+    padding:0 var(--gut); background:var(--p-bg); border-top:1px solid var(--p-line);
+    box-shadow:0 -1px 3px rgb(16 24 40 / 4%);
+    font:400 var(--t-label)/1 var(--font); color:var(--p-muted);
+  }
+  .statusbar .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);flex:0 0 auto}
+  .statusbar .spacer{flex:1 1 auto}
+  .statusbar__hint{color:var(--p-muted); font-size:12px}
+  .linkbtn{
+    border:0; background:none; color:var(--p-accent); cursor:pointer;
+    font:500 13px/1 var(--font); padding:6px 2px; border-radius:var(--r-sm);
+  }
+  .linkbtn:hover{text-decoration:underline}
+  .linkbtn:focus-visible{outline:2px solid var(--p-accent); outline-offset:2px}
+
+  .drawer{
+    position:fixed; left:0; right:0; bottom:52px; z-index:29;
+    background:var(--p-bg); border-top:1px solid var(--p-line);
+    box-shadow:0 -12px 32px rgb(17 17 17 / 8%);
+    max-height:56vh; overflow:auto; padding:var(--s-4) var(--gut) var(--s-5);
+  }
+  .drawer[hidden]{display:none}
+  .drawer__head{display:flex; align-items:baseline; gap:var(--s-3); margin-bottom:var(--s-3)}
+  .drawer__head h2{font:600 var(--t-h2)/var(--lh-h2) var(--font); margin:0}
+  .drawer__head .sub{font:400 var(--t-label)/var(--lh-label) var(--font); color:var(--p-muted); margin-left:var(--s-3)}
+  .drawer__head .mini{margin-left:auto}
+
+  @media (max-width:1000px){
+    .workspace{grid-template-columns:1fr; height:auto; padding-bottom:var(--s-5)}
+    .pane{overflow:visible}
+    .preview{height:auto}
+    .prompt-editor{min-height:320px}
+  }
+
+  /* ── 紧凑 + 铺满：内部工具优先密度，不按营销站的留白 ── */
+  :root{--ctl-h:28px; --gut:24px; --nav:52px}
+
+  .workspace{
+    max-width:none;
+    padding:var(--s-2) var(--s-5) 0;
+    gap:var(--s-3);
+    grid-template-columns:minmax(0,1fr) minmax(400px,min(46%,760px));
+    height:calc(100vh - var(--nav) - 44px);
+  }
+  header{padding:0 var(--s-5)}
+  .card{margin-bottom:8px; border-radius:var(--r-md)}
+  .card > h2{
+    padding:5px var(--s-3); min-height:28px;
+    font-size:13.5px; line-height:18px; border-radius:var(--r-md) var(--r-md) 0 0;
+  }
+  .card > h2 .step{font-size:11px}
+  .card > h2 .sub{font-size:11.5px; line-height:15px}
+  .card .body{padding:8px var(--s-3) 10px}
+  .card--strip .body{padding:var(--s-2) var(--s-3)}
+
+  .seg button{height:26px; padding:0 12px; font-size:12.5px}
+  .row{grid-template-columns:74px minmax(0,1fr); gap:8px; margin-bottom:6px}
+  .row > label{padding-top:5px; font-size:12px; line-height:15px}
+  .ctrl input, .ctrl select, .ctrl textarea{font-size:12.5px}
+  input[type=text],input[type=number],input[type=date],select,textarea{
+    min-height:var(--ctl-h); font-size:12.5px; padding:0 8px; border-radius:var(--r-sm);
+  }
+  select{background-position:calc(100% - 14px) 52%, calc(100% - 9px) 52%}
+  textarea{min-height:52px; padding:5px 8px; line-height:18px}
+  .hint{font-size:11.5px; line-height:15px; margin-top:2px}
+  .inline{gap:6px}
+  .chips{margin-top:var(--s-1); gap:4px}
+  .chip{height:22px; font-size:11.5px; padding:0 7px}
+  button.primary,button.ghost,button.mini{height:28px; font-size:12.5px; padding:0 12px}
+  button.mini{height:22px; padding:0 8px; font-size:11.5px}
+
+  /* 投被保人：五要素收进一个小方框，两列排，标签在左 */
+  .person{border:1px solid var(--p-line); border-radius:var(--r-sm); padding:6px 8px 2px; margin-bottom:6px}
+  .person[hidden]{display:none}
+  .person__head{display:flex; align-items:baseline; gap:8px; margin-bottom:4px}
+  .person__head b{font:600 12px/16px var(--font)}
+  .person__head .hint{margin:0}
+  .prow{
+    display:grid; grid-template-columns:38px minmax(0,1fr) 38px minmax(0,1fr);
+    gap:4px 6px; align-items:center; margin-bottom:4px;
+  }
+  .prow > label{font:500 11.5px/15px var(--font); color:var(--p-muted)}
+  .prow.full{grid-template-columns:38px minmax(0,1fr)}
+  .prow input,.prow select{min-height:26px; font-size:12.5px; padding:0 6px}
+
+  /* 三列一排：标签压在下拉上方，一行放三个期限/领取 */
+  .tri{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px}
+  .tri > label{display:block; min-width:0}
+  .tri .lbl{display:block; font:500 11px/14px var(--font); color:var(--p-muted); margin-bottom:1px}
+  .tri select{min-height:26px; font-size:12px}
+  .hints{display:flex; flex-wrap:wrap; gap:0 10px}
+  .hints .hint{margin-top:2px}
+
+  .preview > h2{min-height:38px}
+  .prompt-editor{font-size:12.5px; line-height:20px; padding:var(--s-3)}
+  .preview__actions{gap:var(--s-2)}
+  .issues{max-height:132px; gap:4px}
+  .issue{padding:5px 8px; font-size:12px; line-height:16px}
+  .footnote{font-size:12px; line-height:16px; margin-top:var(--s-2)}
+
+  .statusbar{height:48px; padding:0 var(--s-5); font-size:12px}
+  body{padding-bottom:48px}
+  .drawer{bottom:48px; padding:var(--s-3) var(--s-5) var(--s-4)}
+  .drawer__head h2{font-size:15px}
+
+  @media (max-width:1000px){
+    .workspace{grid-template-columns:1fr; height:auto; padding:var(--s-3) var(--s-4) 0}
+  }
+  @media (max-width:640px){
+    :root{--ctl-h:44px; --gut:16px; --nav:auto}
+    .workspace{padding:var(--s-3) 16px 0}
+  }
+
+  /* 短内容字段不要拉满，桌面表单是按内容给宽度 */
+  #payIntv, #insuYear, #payEndYear{max-width:220px}
+  #money{max-width:260px}
+  #date{max-width:190px}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到内容</a>
+<header>
+  <div class="brand">
+    <span class="mark" aria-hidden="true">IC</span>
+    <h1>造单提示词工作台</h1>
+  </div>
+  <span class="badge" id="envBadge">UAT</span>
+  <span class="badge" id="dataBadge">数据加载中…</span>
+  <span class="badge" id="verBadge"></span>
+  <span class="spacer"></span>
+  <span class="badge" id="lockCount" title="页面上填了几项，提示词里就锁定几项">已锁定 0 项</span>
+  <button class="ghost" id="btnReset" title="清空本地保存的选择">重置</button>
+</header>
+
+<main id="main" class="workspace">
+  <!-- ═══════════════ 左：参数 ═══════════════ -->
+  <section class="pane pane--form" aria-label="造单参数">
+
+    <div class="card card--strip">
+      <div class="body">
+        <div class="seg" id="envSeg" role="tablist" aria-label="目标环境">
+          <span class="seg-thumb" aria-hidden="true"></span>
+          <button data-env="UAT" class="active" role="tab">UAT</button>
+          <button data-env="SIT" role="tab">SIT</button>
+        </div>
+        <button class="mini" id="btnEnvCfg">编辑地址</button>
+        <span class="hint" id="envHint"></span>
+      </div>
+    </div>
+
+    <div class="card" id="envCfgCard" hidden>
+      <h2>环境地址<span class="sub" id="envCfgTitle">保存到本页；「复制 env.json」后贴进 config/env.json 对技能生效</span></h2>
+      <div class="body">
+        <div class="row">
+          <label for="envWebUrl">Web 入口</label>
+          <div class="ctrl">
+            <input type="text" id="envWebUrl" spellcheck="false" placeholder="https://…/indexlis.jsp（浏览器打开系统用的入口）">
+            <div class="hint">LIS 页面入口，排查时在浏览器打开核对用</div>
+          </div>
+        </div>
+        <div class="row">
+          <label for="envSoapUrl">SOAP 造单</label>
+          <div class="ctrl">
+            <input type="text" id="envSoapUrl" spellcheck="false" placeholder="http://…:9080/iCIS/services/WebServiceServer">
+            <div class="hint">010001 报文实际发送地址；空 = 技能无法往该环境造单</div>
+          </div>
+        </div>
+        <div class="row">
+          <label for="envDatasource">DBX 连接 ID</label>
+          <div class="ctrl">
+            <input type="text" id="envDatasource" spellcheck="false" placeholder="项目 .mcp.json 中 dbx 的连接 ID（出单-UAT / 出单-SIT）">
+            <div class="hint">产品配置/规则排查走项目 DBX MCP 只读连接；空 = 无法实时查该环境</div>
+          </div>
+        </div>
+        <div class="row">
+          <label for="envBrmsUrl">BRMS</label>
+          <div class="ctrl">
+            <input type="text" id="envBrmsUrl" spellcheck="false" placeholder="http://…/brms/fireRule（只读结果，不直接调）">
+          </div>
+        </div>
+        <div class="prompt-actions">
+          <button class="ghost" id="btnEnvExport">复制 env.json</button>
+          <span class="hint">导出后合并进技能的 config/env.json（保留 dbx 等顶层键），或贴给维护人员</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card--strip">
+      <div class="body">
+        <div class="seg" id="taskSeg" role="tablist" aria-label="任务类型">
+          <span class="seg-thumb" aria-hidden="true"></span>
+          <button data-task="create" class="active" role="tab">造单</button>
+          <button data-task="quote" role="tab">只试算</button>
+        </div>
+        <span class="hint" id="taskHint"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="step">01</span>产品<span class="sub">留空 = 全部在售产品里随机挑</span></h2>
+      <div class="body">
+        <div class="row">
+          <label for="productSearch">产品</label>
+          <div class="ctrl">
+            <div class="combo" id="productCombo">
+              <input type="text" id="productSearch" autocomplete="off" spellcheck="false"
+                     placeholder="输入产品编码，如 PNSR049"
+                     role="combobox" aria-expanded="false" aria-controls="productList">
+              <button type="button" class="combo-clear" id="productClear" title="清空（不指定产品）">×</button>
+              <div class="combo-list" id="productList" role="listbox"></div>
+            </div>
+            <div class="hint" id="productHint">编码或名称都能搜；留空 = 从全部在售产品里随机挑一个（不锁产品）。</div>
+          </div>
+        </div>
+        <div class="row" id="planRow">
+          <label for="plan">计划</label>
+          <div class="ctrl">
+            <select id="plan"></select>
+            <div class="hint" id="planHint">先选产品</div>
+          </div>
+        </div>
+        <div class="row" id="templateRow">
+          <label>默认模板</label>
+          <div class="ctrl">
+            <div class="inline">
+              <button type="button" class="tpl-btn" id="btnTemplate" disabled>
+                <span class="tpl-ico" aria-hidden="true">✓</span>
+                <span class="tpl-label"><span id="tplLabelText">加载默认模板</span><span class="tpl-tag" id="tplTag" hidden>已验证</span></span>
+              </button>
+              <span class="hint" id="templateHint">先选产品</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="step">02</span>投被保人<span class="sub">五要素填了 = 锁定，留空 = 程序生成</span></h2>
+      <div class="body">
+        <div class="row">
+          <label for="appntSame">同一人</label>
+          <div class="ctrl">
+            <div class="inline">
+              <select id="appntSame" style="width:172px">
+                <option value="">不指定（随机）</option>
+                <option value="1">是：投保人 = 被保人</option>
+                <option value="0">否：投保人另一个人</option>
+              </select>
+              <select id="relation" style="width:104px; display:none" aria-label="与被保人关系">
+                <option value="01">01 配偶</option>
+                <option value="02">02 子女</option>
+                <option value="03">03 父母</option>
+                <option value="04">04 本人</option>
+              </select>
+              <span class="hint" id="appntSameHint">留空 = 由程序随机决定</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="person">
+          <div class="person__head"><b>被保人</b><span class="hint" id="insuredHint">留空 = 程序生成</span></div>
+          <div class="prow">
+            <label for="insuredName">姓名</label>
+            <input type="text" id="insuredName" placeholder="留空生成" autocomplete="off">
+            <label for="insuredSex">性别</label>
+            <select id="insuredSex">
+              <option value="">不限</option>
+              <option value="0">男</option>
+              <option value="1">女</option>
+            </select>
+          </div>
+          <div class="prow">
+            <label for="insuredBirthday">生日</label>
+            <input type="date" id="insuredBirthday">
+            <label for="insuredIdType">证件</label>
+            <select id="insuredIdType"></select>
+          </div>
+          <div class="prow full">
+            <label for="insuredIdNo">证件号</label>
+            <input type="text" id="insuredIdNo" placeholder="留空生成 18 位身份证号" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="person" id="appntBox" hidden>
+          <div class="person__head"><b>投保人</b><span class="hint" id="appntHint">留空 = 程序生成</span></div>
+          <div class="prow">
+            <label for="appntName">姓名</label>
+            <input type="text" id="appntName" placeholder="留空生成" autocomplete="off">
+            <label for="appntSex">性别</label>
+            <select id="appntSex">
+              <option value="">不限</option>
+              <option value="0">男</option>
+              <option value="1">女</option>
+            </select>
+          </div>
+          <div class="prow">
+            <label for="appntBirthday">生日</label>
+            <input type="date" id="appntBirthday">
+            <label for="appntIdType">证件</label>
+            <select id="appntIdType"></select>
+          </div>
+          <div class="prow full">
+            <label for="appntIdNo">证件号</label>
+            <input type="text" id="appntIdNo" placeholder="留空生成 18 位身份证号" autocomplete="off">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="step">03</span>金额与期限<span class="sub">填了 = 锁定；留空 = 按产品配置</span></h2>
+      <div class="body">
+        <div class="row">
+          <label for="money">金额</label>
+          <div class="ctrl">
+            <div class="inline">
+              <span class="badge" id="moneyLabel">保额</span>
+              <input type="number" id="money" placeholder="留空 = 按限额取中位" class="grow" min="0" step="1000">
+            </div>
+            <div class="chips" id="moneyChips"></div>
+            <div class="hints">
+              <span class="hint" id="moneyHint"></span>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <label>缴费/期限</label>
+          <div class="ctrl">
+            <div class="tri">
+              <label><span class="lbl">缴费方式</span><select id="payIntv"></select></label>
+              <label><span class="lbl">保险期间</span><select id="insuYear"></select></label>
+              <label><span class="lbl">缴费年期</span><select id="payEndYear"></select></label>
+            </div>
+            <div class="hints">
+              <span class="hint" id="payIntvHint"></span>
+              <span class="hint" id="insuYearHint"></span>
+              <span class="hint" id="payEndYearHint"></span>
+            </div>
+          </div>
+        </div>
+        <div class="row" id="getBox">
+          <label>领取</label>
+          <div class="ctrl">
+            <div class="tri">
+              <label><span class="lbl">起领时间</span><select id="getYear"></select></label>
+              <label><span class="lbl">领取期间</span><select id="getPeriod"></select></label>
+              <label><span class="lbl">领取间隔</span><select id="getIntv"></select></label>
+            </div>
+            <div class="hints">
+              <span class="hint" id="getYearHint"></span>
+              <span class="hint" id="getPeriodHint"></span>
+              <span class="hint" id="getIntvHint"></span>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <label for="date">生效日期</label>
+          <div class="ctrl">
+            <div class="inline">
+              <input type="date" id="date" style="max-width:164px">
+              <button class="mini" id="btnClearDate">留空=自动</button>
+              <span class="hint" id="dateHint"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="footnote">
+      只生成提示词：不连核心、不造单、不写库。造单由 icis-policy-copilot 技能执行。
+      数据来自当前环境（UAT/SIT）实时导出。
+    </p>
+  </section>
+
+  <!-- ═══════════════ 右：提示词 ═══════════════ -->
+  <aside class="pane pane--preview" aria-label="提示词">
+    <div class="card preview">
+      <h2>
+        提示词
+        <span class="sub" id="promptMeta"></span>
+        <span class="spacer"></span>
+        <button class="mini" id="btnRegen" title="丢弃手动修改，按当前参数重新生成">重新生成</button>
+      </h2>
+      <div class="body preview__body">
+        <textarea id="promptBox" class="prompt-editor" spellcheck="false" aria-label="生成的提示词，可手动修改"></textarea>
+        <div class="preview__actions">
+          <button class="primary" id="btnCopy" title="Ctrl + Enter">复制提示词</button>
+          <button class="ghost" id="btnMd">下载 .md</button>
+          <label class="check"><input type="checkbox" id="optCaseId" checked> 造单编号</label>
+        </div>
+        <div class="issues__head"><span class="hint">校验（只是提示，不阻止复制）</span><span class="hint" id="issueSummary">—</span></div>
+        <div class="issues" id="issues" aria-live="polite"></div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<!-- ═══════════════ 底部：批量抽屉 ═══════════════ -->
+<div class="drawer" id="batchDrawer" hidden>
+  <div class="drawer__head">
+    <h2 id="batchTitle">批量造单<span class="sub">全部在售产品轮换着造</span></h2>
+    <button class="mini" id="btnBatchClose">收起</button>
+  </div>
+  <div class="drawer__body">
+    <div class="inline">
+      <input type="number" id="batchCount" value="10" min="1" max="60" style="width:86px" title="条数">
+      <button class="ghost" id="btnBatch">开始批量造单</button>
+      <span class="hint" id="batchHint">按产品轮换 + 年龄/金额分档，避免十条都一样。</span>
+    </div>
+    <div id="batchResult" style="margin-top:12px; display:none">
+      <div class="inline" style="margin-bottom:8px">
+        <span class="badge" id="batchCountBadge"></span>
+        <button class="mini" id="btnBatchCopy">全部复制</button>
+        <button class="mini" id="btnBatchMd">下载 .md</button>
+        <button class="mini" id="btnBatchCsv">下载 .csv</button>
+      </div>
+      <div class="batch-wrap">
+        <table class="batch">
+          <thead><tr><th>编号</th><th>产品/计划</th><th>被保人</th><th>金额</th><th></th></tr></thead>
+          <tbody id="batchBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="statusbar">
+  <span class="dot" aria-hidden="true"></span>
+  <span id="saveState">已自动保存</span>
+  <span class="spacer"></span>
+  <button class="linkbtn" id="btnBatchToggle">批量造单</button>
+  <span class="statusbar__hint">Ctrl+K 搜产品 · Ctrl+Enter 复制</span>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="data/catalog.js"></script>
+<script src="data/templates.js"></script>
+<script>
+"use strict";
+/* ═══════════════════════════════════════════════════════════════
+   造单提示词工作台 — 纯前端，不连库、不发请求
+   数据：window.CATALOG（由 tools/export_catalog.py 从当前环境实时导出）
+   契约：填了 = 锁定，留空 = 由 skill 生成并可自动调整
+   ═══════════════════════════════════════════════════════════════ */
+
+const C = window.CATALOG || { products: [], categories: [], counts: {} };
+const PRODUCTS = C.products || [];
+const byCode = new Map(PRODUCTS.map(p => [p.code, p]));
+const $ = id => document.getElementById(id);
+const STATE_KEY = "icis-studio-v1";
+
+const PAY_LABEL = { "-1": "不定期交", "0": "趸交", "1": "月交", "3": "季交", "6": "半年交", "12": "年交" };
+const INTV_LABEL = { "0": "一次性", "1": "每月一次", "3": "每季一次", "6": "每半年一次", "12": "每年一次" };
+function intvLabel(v) { return INTV_LABEL[String(v)] || `每 ${v} 期`; }
+const SEX_LABEL = { "0": "男", "1": "女" };
+const TASK_LABEL = { create: "造单", quote: "只试算" };
+/* 客户五要素里的证件类型：值取当前环境 LDCODE(idtype)，界面只放最常用的几种 */
+const ID_TYPE_LABEL = { I: "身份证", P: "护照", H: "户口簿", A: "军官证", O: "其他" };
+const ID_TYPES = Object.keys(ID_TYPE_LABEL);
+
+/* ───────────────────────────── 状态 ───────────────────────────── */
+const state = {
+  task: "create",
+  env: "",                       // 目标环境："UAT" | "SIT"；boot 时回落到 catalog.js 的 env
+  envUrls: null,                 // 每环境配置表 {UAT:{web_url,soap_url,connection_id,connection_name,database,brms_url},SIT:{…}}
+  product: "",
+  /* 投被保人：五要素留空 = 程序生成；appntSame 留空 = 随机 */
+  appntSame: "",        // "" 随机 | "1" 同一人 | "0" 不同人
+  relation: "01",
+  insuredName: "", insuredSex: "", insuredBirthday: "", insuredIdType: "", insuredIdNo: "",
+  appntName: "", appntSex: "", appntBirthday: "", appntIdType: "", appntIdNo: "",
+  money: "",
+  plan: "",                     // "" = 自动（技能按产品配置挑）；非空 = 锁定该计划编码
+  payIntv: "",
+  insuYear: "",
+  payEndYear: "",
+  getYear: "",
+  getPeriod: "",
+  getIntv: "",
+  date: "",
+  note: "",
+  optCaseId: true,
+};
+
+const ENV_KEYS = ["web_url", "soap_url", "connection_id", "connection_name", "database", "brms_url"];
+
+/* 各环境的默认地址：数据库走项目 DBX 连接（只读），schema 均为 ICIS_PRD。
+   地址/连接在本页可改（localStorage 持久化），改完「复制 env.json」贴进 config/env.json。 */
+function defaultEnvUrls() {
+  const uat = {
+    web_url: "https://icis-uat.test-cignacmb.com/indexlis.jsp",
+    soap_url: C.soap_url || "http://10.142.124.246:9080/iCIS/services/WebServiceServer",
+    connection_id: "41d05f14-ce7f-47ca-b47f-8819da7c74d5",
+    connection_name: "招商信诺-个险-出单-UAT",
+    database: "ICIS_PRD",
+    brms_url: "http://brms-runner-uat.test-cignacmb.com/brms/fireRule",
+  };
+  const sit = {
+    web_url: "https://icis-sit.test-cignacmb.com/indexlis.jsp",
+    soap_url: "http://10.142.124.240:9080/iCIS/services/WebServiceServer",
+    connection_id: "f0de7bfd-7d9f-450a-bf90-5fed6bd9b564",
+    connection_name: "招商信诺-个险-出单-SIT",
+    database: "ICIS_PRD",
+    brms_url: "",
+  };
+  return { UAT: uat, SIT: sit };
+}
+
+function envCfg() {
+  return ((state.envUrls || {})[state.env]) || {};
+}
+
+let batch = [];
+let promptDirty = false;   // 用户手改过提示词就不再自动覆盖
+let appliedTemplate = "";  // 当前已套用默认模板的产品编码（用于按钮文案）
+
+/* ───────────────────────────── 工具 ───────────────────────────── */
+const esc = s => String(s ?? "").replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const num = v => {
+  if (v === "" || v === null || v === undefined) return null;
+  const n = Number(String(v).replace(/,/g, ""));
+  return Number.isFinite(n) ? n : null;
+};
+const fmt = v => (v === null || v === undefined || v === "") ? "—"
+  : Number(v).toLocaleString("zh-CN", { maximumFractionDigits: 2 });
+const todayStr = () => new Date().toISOString().slice(0, 10);
+
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.cssText = "position:fixed;top:-1000px;opacity:0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+}
+
+function download(name, text, mime) {
+  const blob = new Blob([text], { type: (mime || "text/plain") + ";charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/* ───────────────────────────── 产品派生 ───────────────────────────── */
+const product = () => byCode.get(state.product) || null;
+
+
+/** 按计划承保时，期限由计划要素决定（前端只展示，不参与锁定） */
+
+function moneyKey() {
+  const p = product();
+  return (p && p.driver === "premium") ? "prem" : "amount";
+}
+
+function moneyBounds() {
+  const p = product();
+  if (!p) return { min: null, max: null };
+  const l = p.limits || {};
+  return p.driver === "premium"
+    ? { min: l.min_prem, max: l.max_prem }
+    : { min: l.min_amnt, max: l.max_amnt };
+}
+
+function needsSeparate(age) {
+  const p = product();
+  if (!p || age === null) return false;
+  const lo = Math.max(p.min_appnt_age ?? 0, 0);
+  const hi = (p.max_appnt_age && p.max_appnt_age > 0 && p.max_appnt_age < 1000) ? p.max_appnt_age : null;
+  return age < lo || (hi !== null && age > hi);
+}
+
+/* 生日 → 今天算的周岁；空/非法返回 null */
+function birthdayToAge(birthday) {
+  if (!birthday) return null;
+  const d = new Date(birthday + "T00:00:00");
+  if (Number.isNaN(d.getTime())) return null;
+  const today = new Date();
+  let age = today.getFullYear() - d.getFullYear();
+  const before = today.getMonth() < d.getMonth()
+    || (today.getMonth() === d.getMonth() && today.getDate() < d.getDate());
+  if (before) age -= 1;
+  return age >= 0 ? age : null;
+}
+
+/* 五要素里任一项填了，就算"这个角色被指定了" */
+function personFilled(prefix) {
+  return ["Name", "Sex", "Birthday", "IdType", "IdNo"].some(k => state[prefix + k] !== "");
+}
+
+function insuredAge() { return birthdayToAge(state.insuredBirthday); }
+function appntAge() { return birthdayToAge(state.appntBirthday); }
+
+/* 身份证号与生日/性别是否自洽（只做提醒，不拦） */
+function idNoWarning(idNo, birthday, sex) {
+  const m = /^(\d{6})(\d{8})(\d{3})([\dXx])$/.exec(String(idNo || ""));
+  if (!m) return "身份证号应是 18 位（前 17 位数字 + 校验位）";
+  const b = `${m[2].slice(0, 4)}-${m[2].slice(4, 6)}-${m[2].slice(6, 8)}`;
+  if (birthday && b !== birthday) return `身份证里的生日是 ${b}，和填的生日 ${birthday} 不一致`;
+  const idSex = Number(m[3].slice(-1)) % 2 === 1 ? "0" : "1";
+  if (sex !== "" && sex !== undefined && idSex !== String(sex))
+    return `身份证里的性别是 ${SEX_LABEL[idSex]}，和填的性别 ${SEX_LABEL[sex]} 不一致`;
+  return "";
+}
+
+/* ───────────────────────────── 锁定字段 ───────────────────────────── */
+function lockedFields() {
+  const locks = [];
+  if (state.env) locks.push(["目标环境", "env"]);
+  if (state.product) locks.push(["产品", "product"]);
+
+  /* 同一人：只算被保人那一套（提示词里写"姓名/性别/…"不带角色前缀）；
+     不同人：两个角色分开算；随机：被保人填了就锁，投保人由程序决定 */
+  if (state.appntSame === "1") {
+    if (state.insuredName) locks.push(["姓名", "name"]);
+    if (state.insuredSex !== "") locks.push(["性别", "sex"]);
+    if (state.insuredBirthday) locks.push(["出生日期", "birthday"]);
+    if (state.insuredIdType) locks.push(["证件类型", "id_type"]);
+    if (state.insuredIdNo) locks.push(["证件号", "id_no"]);
+  } else {
+    [["insured", "被保人"], ["appnt", "投保人"]].forEach(([role, label]) => {
+      if (state[role + "Name"]) locks.push([label + "姓名", role + "_name"]);
+      if (state[role + "Sex"] !== "") locks.push([label + "性别", role + "_sex"]);
+      if (state[role + "Birthday"]) locks.push([label + "出生日期", role + "_birthday"]);
+      if (state[role + "IdType"]) locks.push([label + "证件类型", role + "_id_type"]);
+      if (state[role + "IdNo"]) locks.push([label + "证件号", role + "_id_no"]);
+    });
+  }
+
+  if (state.money !== "") locks.push([moneyKey() === "prem" ? "保费" : "保额", moneyKey()]);
+  if (state.date) locks.push(["生效日期", "date"]);
+  if (state.plan) locks.push(["计划", "plan"]);
+  if (state.payIntv !== "") locks.push(["缴费方式", "pay_intv"]);
+  if (state.insuYear !== "") locks.push(["保险期间", "insu_year"]);
+  if (state.payEndYear !== "") locks.push(["缴费年期", "pay_end_year"]);
+  if (state.getYear !== "") locks.push(["起领时间", "get_year"]);
+  if (state.getPeriod !== "") locks.push(["领取期间", "get_period"]);
+  if (state.getIntv !== "") locks.push(["领取间隔", "get_intv"]);
+  return locks;
+}
+
+/* ───────────────────────────── 校验 ───────────────────────────── */
+function validate() {
+  const out = [];
+  const add = (level, field, msg) => out.push({ level, field, msg });
+  const p = product();
+
+  const c = envCfg();
+  if (!c.soap_url || !c.connection_id) {
+    add("warn", "env", `${state.env} 还没配 SOAP 造单地址/DBX 连接 ID：提示词可以先复制，但技能要等 config/env.json 里补全该环境后才能真正往 ${state.env} 造单（点「编辑地址」补全并导出）。`);
+  }
+
+  if (!p) add("info", "product", "没选产品：会从全部在售主险里随机挑一个。");
+  const pl = selectedPlan();
+  if (state.plan && !pl) {
+    add("warn", "plan", `计划 ${state.plan} 不在该产品当前可用计划里；提示词里仍会锁定它，技能多半会拒，建议重选或清空回「自动」。`);
+  } else if (pl) {
+    const today = todayStr();
+    if (pl.end && pl.end < today) add("error", "plan", `计划 ${pl.code} 已过销售截止日 ${pl.end}，必被拦截。`);
+    else if (pl.start && pl.start > today) add("info", "plan", `计划 ${pl.code} 于 ${pl.start} 起售；生效日期要落在之后。`);
+  }
+  if (state.insuredSex === "") add("info", "insured_sex", "被保人性别没指定：默认男，要女性请显式选。");
+  if (!state.insuredBirthday) add("info", "insured_birthday", "被保人生日没指定：按产品年龄区间取安全值。");
+  if (state.appntSame === "") add("info", "appnt_same", "没指定「同一人」：由程序随机决定投保人和被保人是不是同一个人。");
+
+  const age = insuredAge();
+  const aAge = appntAge();
+  if (state.insuredBirthday && age === null) add("error", "insured_birthday", "被保人生日不合法或晚于今天。");
+  if (state.appntBirthday && aAge === null) add("error", "appnt_birthday", "投保人生日不合法或晚于今天。");
+
+  // 身份证号里的生日/性别要和填的对得上，否则核心会拒
+  [["insured", "被保人"], ["appnt", "投保人"]].forEach(([role, label]) => {
+    const idNo = state[role + "IdNo"];
+    const idType = state[role + "IdType"] || "I";
+    if (idNo && idType === "I") {
+      const w = idNoWarning(idNo, state[role + "Birthday"], state[role + "Sex"]);
+      if (w) add("warn", role + "_id_no", `${label}证件号：${w}。`);
+    }
+  });
+
+  if (!p) return out;
+
+  const lo = p.min_age ?? 0;
+  const hi = (p.max_age && p.max_age > 0 && p.max_age < 1000) ? p.max_age : null;
+  if (age !== null) {
+    if (age < lo) add("error", "insured_age", `被保人 ${age} 岁低于产品下限 ${lo} 岁，必被拦截。`);
+    if (hi !== null && age > hi) add("error", "insured_age", `被保人 ${age} 岁高于产品上限 ${hi} 岁，必被拦截。`);
+    if (state.appntSame === "1" && needsSeparate(age))
+      add("warn", "appnt_same", `被保人 ${age} 岁超出投保人年龄区间（${p.min_appnt_age ?? 0}~${p.max_appnt_age ?? "不限"}），必须改成「投保人另一个人」。`);
+  }
+  if (state.appntSame === "0" && aAge === null)
+    add("warn", "appnt_birthday", "投保人生日没填：会按被保人年龄兜底，可能越过投保人年龄区间。");
+
+  const b = moneyBounds();
+  const mv = num(state.money);
+  const label = moneyKey() === "prem" ? "保费" : "保额";
+  if (mv === null) {
+    const span = (b.min && b.max) ? `${fmt(b.min)} ~ ${fmt(b.max)}`
+      : b.max ? `≤ ${fmt(b.max)}` : b.min ? `≥ ${fmt(b.min)}` : "";
+    add("info", moneyKey(), span ? `${label}没指定：按限额 ${span} 取一个合法值。`
+      : `${label}没指定：该产品没有配限额，按程序默认值。`);
+  } else {
+    if (b.min && mv < b.min) add("error", moneyKey(), `${label} ${fmt(mv)} 低于产品下限 ${fmt(b.min)}，必被拦截。`);
+    if (b.max && mv > b.max) add("error", moneyKey(), `${label} ${fmt(mv)} 高于产品上限 ${fmt(b.max)}，必被拦截。`);
+  }
+
+
+  if (state.date) {
+    if (p.start && state.date < p.start) add("error", "date", `生效日期 ${state.date} 早于起售日 ${p.start}，必被拦截。`);
+    if (p.end && state.date > p.end) add("error", "date", `生效日期 ${state.date} 晚于停售日 ${p.end}，必被拦截。`);
+  } else {
+    add("info", "date", `生效日期自动：销售区间 ${p.start || "不限"} ~ ${p.end || "无截止日"}。`);
+  }
+  return out;
+}
+
+/* ───────────────────────────── 提示词 ───────────────────────────── */
+
+/* 领取三项（起领时间/领取期间/领取间隔）只在该产品配了白名单时才有意义：
+   界面 renderGetTerms 用它决定显不显示，提示词 buildPrompt 用它决定写不写。
+   两处共用这一份判据，避免提示词里冒出页面上根本没有的项。 */
+function hasGetTerms(p) {
+  const w = (p && p.whitelist) || {};
+  return ["GetYear", "GetPeriod", "GetIntv"].some(k => (w[k] || []).length);
+}
+
+function effectiveTerms() {
+  const p = product();
+  const d = (p && p.defaults) || {};
+  const w = (p && p.whitelist) || {};
+  const pw = planAllowed() || {};
+  const wl = k => ((pw[k] && pw[k].length) ? pw[k] : (w[k] || []));
+  const pt = (selectedPlan() && selectedPlan().terms) || {};
+  const pickPlan = (k, fallback) =>
+    (pt[k] !== undefined && pt[k] !== null) ? pt[k] : fallback;
+  // 选了计划：默认期限以计划要素为准，其次才是产品默认
+  const base = {
+    pay_intv: pickPlan("pay_intv", d.pay_intv),
+    insu_year: pickPlan("insu_year", d.insu_year),
+    pay_end_year: pickPlan("pay_end_year", d.pay_end_year),
+  };
+  const recipe = (p && p.experience && p.experience.elements) || {};
+  // 兜底顺序：界面选了 > 历史成功单配方 > 计划/产品默认 > 白名单里最常用的那个
+  const fallback = (whitelistKey, recipeKey, def, preferred) => {
+    const list = wl(whitelistKey);
+    if (preferred && list.includes(preferred)) return num(preferred);
+    if (list.length) return num(list[0]);
+    return def === undefined ? null : def;
+  };
+  const pick = (stateKey, whitelistKey, recipeKey, def, preferred) => {
+    if (state[stateKey] !== "" && state[stateKey] !== null && state[stateKey] !== undefined) return num(state[stateKey]);
+    if (recipe[recipeKey] !== undefined && recipe[recipeKey] !== null && recipe[recipeKey] !== "") return num(recipe[recipeKey]);
+    if (def !== undefined && def !== null) return def;
+    return fallback(whitelistKey, recipeKey, def, preferred);
+  };
+  const pickD = (k, fallback) => (state[k] !== "" && state[k] !== null && state[k] !== undefined) ? num(state[k]) : fallback;
+  return {
+    pay_intv: pick("payIntv", "PayIntv", "PayIntv", base.pay_intv, "12"),
+    insu_year: pick("insuYear", "InsuYear", "InsuYear", base.insu_year),
+    pay_end_year: pick("payEndYear", "PayEndYear", "PayEndYear", base.pay_end_year),
+    get_year: pickD("getYear", d.get_year !== undefined && d.get_year !== null ? d.get_year : num((w.GetYear || [])[0])),
+    get_period: pickD("getPeriod", d.get_period !== undefined && d.get_period !== null ? d.get_period : num((w.GetPeriod || [])[0])),
+    get_intv: pickD("getIntv", d.get_intv !== undefined && d.get_intv !== null ? d.get_intv : num((w.GetIntv || [])[0])),
+    fromPlan: false,
+    source: "产品配置",
+  };
+}
+
+function buildIntent() {
+  const intent = { mode: state.task === "quote" ? "quote" : "create" };
+  if (state.product) intent.product = state.product;
+
+  /* 同一人：一套（不区分角色）；不同人：两套；随机：只把填了的角色丢进去，由技能决定谁是谁 */
+  const roles = state.appntSame === "1" ? [["insured", ""]] : [["insured", "insured_"], ["appnt", "appnt_"]];
+  roles.forEach(([role, prefix]) => {
+    if (state[role + "Name"]) intent[prefix + "name"] = state[role + "Name"];
+    if (state[role + "Sex"] !== "") intent[prefix + "sex"] = num(state[role + "Sex"]);
+    if (state[role + "Birthday"]) intent[prefix + "birthday"] = state[role + "Birthday"];
+    if (state[role + "IdType"]) intent[prefix + "id_type"] = state[role + "IdType"];
+    if (state[role + "IdNo"]) intent[prefix + "id_no"] = state[role + "IdNo"];
+    // 生日能算出年龄，年龄也一起给，技能侧不用自己再算
+    const age = birthdayToAge(state[role + "Birthday"]);
+    if (age !== null) intent[prefix + "age"] = age;
+  });
+  if (state.appntSame === "0") intent.relation = state.relation || "01";
+  // 明确"同一人"时给个标记，技能侧不用靠字段推断
+  if (state.appntSame === "1") intent.same_person = true;
+
+  if (state.money !== "") intent[moneyKey()] = num(state.money);
+  if (state.plan) intent.plan = state.plan;
+  [["payIntv", "pay_intv"], ["insuYear", "insu_year"], ["payEndYear", "pay_end_year"],
+   ["getYear", "get_year"], ["getPeriod", "get_period"], ["getIntv", "get_intv"]]
+    .forEach(([from, to]) => { if (state[from] !== "") intent[to] = num(state[from]); });
+  if (state.date) intent.date = state.date;
+
+  const locks = {};
+  lockedFields().forEach(([, key]) => { locks[key] = true; });
+  intent.locked = locks;
+  return intent;
+}
+
+function payLabel(v) {
+  if (v === "" || v === null || v === undefined) return "不指定";
+  const t = PAY_LABEL[String(v)];
+  return t ? `${t}（PayIntv=${v}）` : `PayIntv=${v}`;
+}
+
+/* 投保人和被保人是不是同一个人：留空 = 随机 */
+const RELATION_LABEL = { "01": "01 配偶", "02": "02 子女", "03": "03 父母", "04": "04 本人" };
+function relationLabel(v) { return RELATION_LABEL[String(v || "01")] || String(v || "01"); }
+
+function samePersonText() {
+  if (state.appntSame === "1") return "同被保人";
+  if (state.appntSame === "0") return "另一个人";
+  return "随机（由程序决定是否同一人）";
+}
+
+/* 一个角色的五要素；全空就一句话，不逐项写"自动" */
+function personPromptLines(role, label) {
+  const age = birthdayToAge(state[role + "Birthday"]);
+  const rows = [
+    ["姓名", state[role + "Name"]],
+    ["性别", state[role + "Sex"] === "" ? "" : SEX_LABEL[state[role + "Sex"]]],
+    ["出生日期", state[role + "Birthday"] ? `${state[role + "Birthday"]}${age !== null ? `（${age} 岁）` : ""}` : ""],
+    ["证件类型", state[role + "IdType"] ? (ID_TYPE_LABEL[state[role + "IdType"]] + `（${state[role + "IdType"]}）`) : ""],
+    ["证件号", state[role + "IdNo"]],
+  ].filter(([, v]) => v);
+  if (!rows.length) return [`- ${label}：未指定（姓名/性别/生日/证件类型/证件号由程序生成）`];
+  return rows.map(([k, v]) => `- ${label}${k}：${v}`);
+}
+
+/* 提示词 = 页面上选的东西，逐项落成"指定参数"。
+   页面所见即所得：界面上有值，提示词里就有这一项，并且全部标成不要修改。
+   页面没有的（姓名/证件/手机/地址…）由技能自己生成，提示词不掺和。 */
+function buildPrompt(opts) {
+  opts = opts || {};
+  const p = product();
+  const isQuote = state.task === "quote";
+  const caseId = opts.caseId || caseIdFor(variantSignature());
+  const terms = effectiveTerms();
+  const L = [];
+
+  L.push(isQuote ? `# 试算 · ICIS 承保（${state.env}）` : `# 造单 · ICIS 承保（${state.env}）`);
+  if (state.optCaseId && caseId) L.push(`造单编号：${caseId}`);
+
+  L.push("", "## 指定参数（页面已选定，不要修改）");
+  L.push(`- 任务：${isQuote ? "试算（只算保费，不承保）" : "造单（直接承保）"}`);
+  const envWeb = envCfg().web_url;
+  L.push(`- 目标环境：${state.env}${envWeb ? `（Web 入口 ${envWeb}）` : ""}`);
+
+  /* 产品 */
+  if (state.product) {
+    L.push(`- 产品：${state.product}${p && p.name ? " " + p.name : ""}`);
+  } else {
+    L.push("- 产品：在售主险中任选一个");
+  }
+  const planSel = selectedPlan();
+  L.push(planSel
+    ? `- 计划：${planSel.code}${planSel.name ? " " + planSel.name : ""}`
+    : "- 计划：自动（由技能按产品配置挑；该产品无计划时按险种投保）");
+
+  /* 投被保人：五要素，填了才写，没填就一句"由程序生成" */
+  L.push(`- 投保人：${samePersonText()}`);
+  L.push(...personPromptLines("insured", "被保人"));
+  if (state.appntSame === "0") {
+    L.push(...personPromptLines("appnt", "投保人"));
+    L.push(`- 投保人与被保人关系：${relationLabel(state.relation)}`);
+  }
+
+  /* 金额 */
+  const moneyVal = num(state.money);
+  const isPrem = moneyKey() === "prem";
+  const label = isPrem ? "保费" : "保额";
+  const driverNote = !p ? "" : (isPrem ? "（按保费算保额）" : "（按保额算保费）");
+  L.push(moneyVal === null
+    ? `- ${label}：自动（按产品限额定）`
+    : `- ${label}：${moneyVal.toLocaleString("zh-CN")}${driverNote}`);
+
+  /* 期限 / 领取 / 份数：页面上有什么就写什么 */
+  const lump = String(terms.pay_intv) === "0";
+  L.push(`- 缴费方式：${terms.pay_intv == null ? "未配置" : payLabel(terms.pay_intv)}`);
+  L.push(`- 保险期间：${terms.insu_year ? terms.insu_year + " 年" : "未配置"}`);
+  if (!lump) {
+    L.push(`- 缴费年期：${terms.pay_end_year ? terms.pay_end_year + " 年" : "未配置"}`);
+  }
+  if (getTermsVisible() &&
+      (terms.get_year != null || terms.get_period != null || terms.get_intv != null)) {
+    // 产品没配的那一项写"按产品默认"，交给技能按配方/计划要素补，不要写成"未配置"让人以为缺东西
+    const nil = "按产品默认";
+    L.push(`- 起领时间：${terms.get_year != null ? "第 " + terms.get_year + " 年" : nil}`);
+    L.push(`- 领取期间：${terms.get_period != null ? terms.get_period + " 期" : nil}`);
+    L.push(`- 领取间隔：${terms.get_intv != null ? intvLabel(terms.get_intv) : nil}`);
+  }
+  L.push(`- 生效日期：${state.date || "自动（销售区间内）"}`);
+
+  if (state.note.trim()) L.push(`- 备注：${state.note.trim()}`);
+
+  L.push("", "## 输出");
+  L.push(isQuote ? "- 保费、保额" : "- 保单号、保费、保额、保单状态");
+  return L.join("\n") + "\n";
+}
+
+function buildCLI() {
+  const i = buildIntent();
+  const parts = ["python scripts/policy.py", state.task === "quote" ? "quote" : "create"];
+  if (i.product) parts.push("--product", i.product);
+  if (i.plan) parts.push("--plan", i.plan);
+  if (i.name) parts.push("--name", i.name);
+  if (i.sex !== undefined) parts.push("--sex", String(i.sex));
+  if (i.birthday) parts.push("--birthday", i.birthday);
+  if (i.id_type) parts.push("--id-type", i.id_type);
+  if (i.id_no) parts.push("--id-no", i.id_no);
+  [["insured_name", "--insured-name"], ["insured_sex", "--insured-sex"], ["insured_age", "--insured-age"],
+   ["insured_birthday", "--insured-birthday"], ["insured_id_type", "--insured-id-type"],
+   ["insured_id_no", "--insured-id-no"],
+   ["appnt_name", "--appnt-name"], ["appnt_sex", "--appnt-sex"], ["appnt_age", "--appnt-age"],
+   ["appnt_birthday", "--appnt-birthday"], ["appnt_id_type", "--appnt-id-type"],
+   ["appnt_id_no", "--appnt-id-no"]].forEach(([k, f]) => {
+    if (i[k] !== undefined) parts.push(f, String(i[k]));
+  });
+  if (state.appntSame === "1") parts.push("--same-person");
+  if (state.appntSame === "0") parts.push("--relation", i.relation || "01");
+  if (i.amount !== undefined) parts.push("--amount", String(i.amount));
+  if (i.prem !== undefined) parts.push("--prem", String(i.prem));
+  if (i.date) parts.push("--date", i.date);
+  if (state.task !== "quote") parts.push("--commit");
+  return parts.join(" ");
+}
+
+/* 造单编号：同一组参数始终同一个号，参数一变才换号，方便回头对单 */
+function variantSignature() {
+  return [state.task, state.product, state.appntSame,
+    state.insuredName, state.insuredSex, state.insuredBirthday, state.insuredIdType, state.insuredIdNo,
+    state.appntName, state.appntSex, state.appntBirthday, state.appntIdType, state.appntIdNo, state.relation,
+    state.money, state.plan, state.payIntv, state.insuYear, state.payEndYear,
+    state.getYear, state.getPeriod, state.getIntv, state.date].join("|");
+}
+
+function caseIdFor(sig) {
+  if (state._sig !== sig) {
+    state._sig = sig;
+    state._seq = (Number(state._seq) || 0) + 1;
+    save();
+  }
+  const d = todayStr().replace(/-/g, "");
+  return `PS-${d}-${String(state._seq).padStart(3, "0")}`;
+}
+
+/* ───────────────────────────── 渲染：表单 ───────────────────────────── */
+
+/* 产品池 = 快照里的全部在售主险。界面不再按业务大类筛：产品就是一个编码输入框。 */
+
+/* ───────── 可搜索组合框（产品 77 项，不用长下拉） ───────── */
+const COMBO_LIMIT = 40;
+
+function makeCombo(cfg) {
+  const input = $(cfg.input);
+  const list = $(cfg.list);
+  let items = [];
+  let index = -1;
+  // 点进输入框时"重新挑"：此时框里显示的是已选项的整串文字（编码+名称），
+  // 拿它当搜索词什么也匹配不到，所以浏览模式下忽略输入框文字，铺全部候选。
+  let browseAll = false;
+
+  const keyOf = it => (it ? String(it.code) : "");
+  const nameOf = it => {
+    const name = String((it && it.name) || "");
+    const code = String((it && it.code) || "");
+    // 计划的 PlanName 本身带代码（"02X 【百万康爱】…"），不要显示两遍
+    return code && name.startsWith(code) ? name.slice(code.length).trim() : name;
+  };
+  const textOf = it => (it ? `${it.code}  ${nameOf(it)}`.trim() : "");
+
+  function open(browse) {
+    browseAll = !!browse;
+    input.setAttribute("aria-expanded", "true");
+    list.classList.add("open");
+    render();
+    if (browseAll) {
+      // 浏览模式：把高亮落在当前已选项上，↑↓ 就从它旁边选
+      const cur = cfg.current();
+      const k = cur ? keyOf(cur) : "";
+      const i = k ? items.findIndex(it => keyOf(it) === k) : -1;
+      if (i >= 0) setIndex(i);
+    }
+    keepListVisible();
+  }
+
+  // 输入框贴着滚动区底部时，先把输入框挪到中间，否则下拉会被裁掉
+  function keepListVisible() {
+    const pane = input.closest(".pane");
+    if (!pane || getComputedStyle(pane).overflow === "visible") return;
+    const ir = input.getBoundingClientRect();
+    const pr = pane.getBoundingClientRect();
+    if (pr.bottom - ir.bottom < 320) input.scrollIntoView({ block: "center" });
+  }
+  function close() { input.setAttribute("aria-expanded", "false"); list.classList.remove("open"); items = []; index = -1; }
+
+  function setIndex(i) {
+    if (!items.length) return;
+    index = Math.max(0, Math.min(i, items.length - 1));
+    const nodes = list.querySelectorAll(".combo-item");
+    nodes.forEach((el, idx) => el.classList.toggle("active", idx === index));
+    if (nodes[index]) nodes[index].scrollIntoView({ block: "nearest" });
+  }
+
+  function render() {
+    items = cfg.search(browseAll ? "" : input.value);
+    index = items.length ? 0 : -1;
+    if (!items.length) { list.innerHTML = `<div class="combo-empty">${esc(cfg.empty)}</div>`; return; }
+    list.innerHTML = items.map((it, i) => `
+      <div class="combo-item${i === 0 ? " active" : ""}" data-key="${esc(keyOf(it))}" role="option">
+        <span class="code">${esc(it.code)}</span>
+        <span class="name">${esc(nameOf(it))}</span>
+        <span class="tag">${esc(cfg.tag(it))}</span>
+      </div>`).join("") +
+      `<div class="combo-count">${items.length}${!browseAll && items.length >= COMBO_LIMIT ? "+" : ""} 个结果 · ↑↓ 选择 · Enter 确认 · Esc 关闭</div>`;
+    list.querySelectorAll(".combo-item").forEach(el => {
+      el.addEventListener("mousedown", ev => { ev.preventDefault(); pick(el.dataset.key); });
+      el.addEventListener("mouseenter", () => setIndex(items.findIndex(x => keyOf(x) === el.dataset.key)));
+    });
+  }
+
+  function pick(key) {
+    const item = items.find(x => keyOf(x) === key) || cfg.find(key);
+    if (!item) return;
+    cfg.onPick(item);
+    input.dataset.key = keyOf(item);
+    input.value = textOf(item);
+    close();
+    input.blur();
+  }
+
+  // 以「输入框里的文字」判断要不要写回：只看 dataset.key 会把用户键入的脏文本
+  // 判成"没变化"，结果是框里显示 PNSR999、实际锁定的还是 PNSR049。
+  function sync() {
+    const cur = cfg.current();
+    const key = keyOf(cur);
+    const text = textOf(cur);
+    if (input.value === text) { input.dataset.key = key; return; }
+    input.value = text;
+    input.dataset.key = key;
+  }
+
+  /* 点进来就重新挑：框里显示的是已选项的整串文字时，铺全部候选（高亮当前项），
+     而不是拿这串文字去搜索（那样一条都匹配不到）。 */
+  const isBrowsing = () => {
+    const cur = cfg.current();
+    return !!cur && input.value === textOf(cur);
+  };
+
+  input.addEventListener("focus", () => {
+    if (input.disabled) return;
+    input.select();
+    open(isBrowsing());
+  });
+  input.addEventListener("input", () => { if (!input.disabled) open(false); });
+  input.addEventListener("keydown", e => {
+    if (input.disabled) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); if (!list.classList.contains("open")) open(isBrowsing()); setIndex(index + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); if (!list.classList.contains("open")) open(isBrowsing()); setIndex(index - 1); }
+    else if (e.key === "Enter") {
+      e.preventDefault();
+      if (items[index]) pick(keyOf(items[index]));
+      // 手输编码直接 Enter：没命中就还原，别让框里留着一个没生效的编码
+      else if (cfg.onEnter) { cfg.onEnter(input.value.trim()); sync(); }
+    } else if (e.key === "Escape") { e.preventDefault(); close(); sync(); input.blur(); }
+  });
+  input.addEventListener("blur", () => setTimeout(() => {
+    const active = document.activeElement;
+    if (active && active.closest && active.closest("#" + cfg.wrap)) return;
+    close();
+    sync();
+  }, 120));
+  const clear = $(cfg.clear);
+  if (clear) clear.addEventListener("click", () => {
+    cfg.onClear();
+    input.dataset.key = "";
+    input.value = "";
+    close();
+    input.focus();
+  });
+  return { sync, close, refresh: render };
+}
+
+/* 搜索打分：编码精确 > 编码前缀 > 名称前缀 > 名称包含 > 类别 > 险种 */
+function scoreProduct(p, q) {
+  const code = (p.code || "").toLowerCase();
+  const name = (p.name || "").toLowerCase();
+  if (code === q) return 100;
+  if (code.startsWith(q)) return 90;
+  if (name.startsWith(q)) return 80;
+  if (name.includes(q)) return 70;
+  if ((p.category || "").includes(q)) return 60;
+  if ((p.groups || []).some(g => g.includes(q))) return 55;
+  if ((p.risk_type1 || "").toLowerCase().includes(q)) return 50;
+  return -1;
+}
+
+const productCombo = makeCombo({
+  wrap: "productCombo", input: "productSearch", list: "productList", clear: "productClear",
+  empty: "没有匹配的产品：换个关键词，或清空让程序随机挑。",
+  search(q) {
+    const query = (q || "").trim().toLowerCase();
+    const pool = PRODUCTS;
+    // 空查询 = 浏览全部：不截断，否则点开时当前选中的产品可能不在列表里，高亮不到
+    if (!query) return pool;
+    return pool.map(p => [scoreProduct(p, query), p])
+      .filter(([s]) => s >= 0)
+      .sort((a, b) => b[0] - a[0] || a[1].code.localeCompare(b[1].code))
+      .slice(0, COMBO_LIMIT).map(([, p]) => p);
+  },
+  find: key => byCode.get(key),
+  current: () => product(),
+  tag: p => p.category || "—",
+  onEnter(text) {
+    const code = text.toUpperCase();
+    if (byCode.has(code)) pickProduct(code);
+    else if (text) toast(`没有这个产品：${text}`);
+  },
+  onPick: p => pickProduct(p.code),
+  onClear() { state.product = ""; resetTemplateFields(); renderAll(); },
+});
+
+function pickProduct(code) {
+  const p = byCode.get(code);
+  if (!p) return;
+  state.product = code;
+  if (state.money !== "" && !moneyBoundsOk()) state.money = "";
+  // 有已验证模板 → 选中即自动套用（人员信息仍随机，由技能生成）
+  const t = templateFor(code);
+  if (t && t.status === "verified") {
+    applyTemplate(t, { auto: true });
+    return;
+  }
+  // 没模板：清掉上一个模板留下的计划/领取/投保人，避免串到新产品
+  resetTemplateFields();
+  renderAll();
+}
+
+/* 切产品时清掉模板专属字段（计划、领取要素、另一个人那套），金额/期限保留由产品白名单兜底 */
+function resetTemplateFields() {
+  appliedTemplate = "";
+  state.plan = "";
+  state.getYear = "";
+  state.getPeriod = "";
+  state.getIntv = "";
+  state.appntSame = "";
+  ["Name", "Sex", "Birthday", "IdType", "IdNo"].forEach(k => { state["appnt" + k] = ""; });
+}
+
+/* ───────────────────────────── 默认模板 ───────────────────────────── */
+/* data/templates.js 由 data/templates/*.json 合并生成：每产品一个已实测能一次承保的
+   参数组合。加载模板 = 锁定产品/计划/性别/年龄/金额/期限；姓名/证件等身份字段留空，
+   每次由技能随机生成。 */
+const TEMPLATES = (window.TEMPLATES && window.TEMPLATES.templates) || {};
+const REASON_LABEL = {
+  off_sale: "已停售/销售期已过",
+  config_missing: "产品配置缺失",
+  rate_gap: "费率表缺组合",
+  rule_blocked: "规则拦截",
+  document: "流程/资料限制",
+  system_error: "系统异常",
+  unknown: "原因未归类",
+};
+
+function templateFor(code) {
+  return code ? (TEMPLATES[code] || null) : null;
+}
+
+/* 用"年龄"折算今天的生日：保证以后加载同一模板，年龄仍是验证时的年龄 */
+function birthdayForAge(age) {
+  const n = Number(age);
+  if (!Number.isFinite(n) || n < 0 || n >= 120) return "";
+  const t = new Date();
+  // 用本地年月日拼，别走 toISOString（UTC+8 会把本地零点挪到前一天）
+  const d = new Date(t.getFullYear() - n, t.getMonth(), t.getDate());
+  const pad = x => String(x).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+function renderTemplate() {
+  const btn = $("btnTemplate");
+  const hint = $("templateHint");
+  const label = $("tplLabelText");
+  const tag = $("tplTag");
+  if (!btn || !hint) return;
+  const setBtn = (text, tagText) => {
+    if (label) label.textContent = text;
+    if (tag) {
+      tag.hidden = !tagText;
+      if (tagText) tag.textContent = tagText;
+    }
+  };
+  const p = product();
+  const t = templateFor(state.product);
+  hint.classList.remove("warn");
+  if (!p) {
+    btn.disabled = true;
+    setBtn("加载默认模板", "");
+    hint.textContent = "先选产品";
+    return;
+  }
+  if (!t) {
+    btn.disabled = true;
+    setBtn("暂无默认模板", "采集中");
+    hint.textContent = "该产品还没有默认模板（采集中）";
+    return;
+  }
+  if (t.status === "verified") {
+    btn.disabled = false;
+    setBtn(appliedTemplate === state.product ? "重新套用模板" : "加载默认模板", "已验证");
+    const ins = (t.persons && t.persons.insured) || {};
+    const terms = t.terms || {};
+    const bits = [
+      t.plan ? `计划 ${t.plan}` : "按险种",
+      ins.age !== undefined && ins.age !== null ? `${SEX_LABEL[ins.sex] || "—"} / ${ins.age} 岁` : "",
+      t.driver === "premium" ? `保费 ${fmt(t.prem)}` : `保额 ${fmt(t.amount)}`,
+      [PAY_LABEL[String(terms.pay_intv)] || payLabel(terms.pay_intv),
+       terms.insu_year != null ? `${terms.insu_year} 年` : "",
+       terms.pay_end_year != null ? `${terms.pay_end_year} 年交` : ""].filter(Boolean).join(" / "),
+    ].filter(Boolean);
+    hint.textContent = `${appliedTemplate === state.product ? "已自动套用" : "已验证"}（${(t.evidence && t.evidence.contno) || "—"}）：${bits.join(" · ")}`;
+    return;
+  }
+  btn.disabled = true;
+  setBtn("不可造", "已核实");
+  hint.textContent = `不可造：${REASON_LABEL[t.reason] || t.reason || "未知"}${t.detail ? `（${String(t.detail).slice(0, 60)}）` : ""}`;
+  hint.classList.add("warn");
+}
+
+function applyTemplate(t, opts) {
+  if (!t || t.status !== "verified") return;
+  const auto = !!(opts && opts.auto);
+  const same = !(t.persons && t.persons.same === false);
+  const ins = (t.persons && t.persons.insured) || {};
+  const app = (t.persons && t.persons.appnt) || null;
+
+  state.product = t.product;
+  state.plan = t.plan || "";
+  state.appntSame = same ? "1" : "0";
+
+  // 被保人：锁定性别/年龄（生日按今天折算），身份字段清空 → 每次由程序生成
+  state.insuredSex = (ins.sex === 0 || ins.sex === 1) ? String(ins.sex) : "";
+  state.insuredBirthday = birthdayForAge(ins.age) || ins.birthday || "";
+  state.insuredName = "";
+  state.insuredIdType = "";
+  state.insuredIdNo = "";
+
+  // 投保人：不同人时锁定其性别/年龄；同一人时清空
+  if (!same && app) {
+    state.appntSex = (app.sex === 0 || app.sex === 1) ? String(app.sex) : "";
+    state.appntBirthday = birthdayForAge(app.age) || app.birthday || "";
+    state.relation = t.relation || "01";   // 模板实测的关系（少儿单通常是 03 父母）
+  } else {
+    state.appntSex = "";
+    state.appntBirthday = "";
+  }
+  state.appntName = "";
+  state.appntIdType = "";
+  state.appntIdNo = "";
+
+  // 金额：按产品算费口径装进唯一的金额框
+  const premium = t.driver === "premium";
+  state.money = premium
+    ? (t.prem === null || t.prem === undefined ? "" : String(t.prem))
+    : (t.amount === null || t.amount === undefined ? "" : String(t.amount));
+
+  // 期限/领取
+  const terms = t.terms || {};
+  ["pay_intv", "insu_year", "pay_end_year", "get_year", "get_period", "get_intv"].forEach(k => {
+    const v = terms[k];
+    const key = k.replace(/_([a-z])/g, (_, c) => c.toUpperCase()); // pay_intv → payIntv
+    state[key] = (v === null || v === undefined) ? "" : String(v);
+  });
+
+  state.date = "";   // 生效日期自动
+  state.note = "";
+  promptDirty = false;
+  appliedTemplate = t.product;
+  renderAll();
+  toast(`${auto ? "已自动套用默认模板" : "已加载默认模板"}：${t.product}${t.plan ? " / " + t.plan : ""}（已验证 ${(t.evidence && t.evidence.contno) || ""}）`);
+}
+
+function renderProducts() {
+  if (state.product && !byCode.has(state.product)) state.product = "";
+  productCombo.sync();
+  const p = product();
+  $("productHint").textContent = p
+    ? [
+        `${p.code} · ${p.category || "—"}`,
+        (p.experience && p.experience.status)
+          ? `历史成功 ${p.experience.successCount || 0} 次${p.experience.failureCount ? " / 失败 " + p.experience.failureCount + " 次" : ""}`
+          : "",
+      ].filter(Boolean).join(" · ")
+    : `输编码或名称搜索（共 ${PRODUCTS.length} 个在售主险）；留空 = 随机挑一个。`;
+}
+
+/* 当前选中的计划对象；留空 = 自动（技能自己挑） */
+function selectedPlan() {
+  const p = product();
+  if (!p || !state.plan) return null;
+  const found = (p.plans || []).find(pl => pl.code === state.plan);
+  if (found) return found;
+  // 默认模板锁定的计划可能不在页面快照里（快照导出早于产品配置变化）：仍按模板计划写提示词
+  const t = templateFor(state.product);
+  if (t && t.status === "verified" && t.plan === state.plan) {
+    return { code: state.plan, name: "默认模板", state: "9", terms: t.terms || {}, allowed: null };
+  }
+  return null;
+}
+
+/* 选了计划时，期限白名单以计划要素为准（LMRiskParamsDef 按计划覆盖） */
+function planAllowed() {
+  const pl = selectedPlan();
+  const a = pl && pl.allowed;
+  return a && Object.keys(a).length ? a : null;
+}
+
+const planApproved = pl => String((pl && pl.state) || "").trim() === "9";
+
+/* 计划下拉：产品配了计划就列出来；留空 = 自动 */
+function renderPlans() {
+  const p = product();
+  const sel = $("plan");
+  const plans = (p && p.plans) || [];
+  const approved = plans.filter(planApproved);
+  sel.innerHTML = "";
+
+  if (!p) {
+    sel.insertAdjacentHTML("beforeend", `<option value="">先选产品</option>`);
+    sel.disabled = true;
+    state.plan = "";
+    $("planHint").textContent = "先选产品";
+    return;
+  }
+  if (!plans.length) {
+    sel.insertAdjacentHTML("beforeend", `<option value="">该产品按险种投保（无计划）</option>`);
+    sel.disabled = true;
+    state.plan = "";
+    $("planHint").textContent = "产品配置里没有计划数据：技能会按险种（InputMode=1）造单";
+    return;
+  }
+
+  sel.disabled = false;
+  const tpl = templateFor(state.product);
+  const tplPlan = (tpl && tpl.status === "verified" && tpl.plan) || "";
+  const def = p.default_plan || (approved[0] && approved[0].code) || "";
+  const auto = document.createElement("option");
+  auto.value = "";
+  auto.textContent = def ? `自动（技能选 ${def}）` : "自动（技能按产品配置选）";
+  sel.appendChild(auto);
+  plans.forEach(pl => {
+    // 模板验证过的计划即使快照里没标"已审批"，也必须可选（它就是实测能过的那个）
+    const ok = planApproved(pl) || pl.code === tplPlan;
+    const o = document.createElement("option");
+    o.value = pl.code;
+    o.textContent = `${pl.code} ${pl.name || ""}`.trim() + (ok ? "" : "（未审批）");
+    o.disabled = !ok;
+    sel.appendChild(o);
+  });
+  // 模板计划不在快照里时补一个选项，保证提示词能锁到实测计划
+  if (tplPlan && !plans.some(pl => pl.code === tplPlan)) {
+    const o = document.createElement("option");
+    o.value = tplPlan;
+    o.textContent = `${tplPlan}（默认模板）`;
+    sel.appendChild(o);
+  }
+  // 产品换了、原计划不在新产品的可用计划里 → 回自动，别留着无效编码
+  if (state.plan && !approved.some(pl => pl.code === state.plan) && state.plan !== tplPlan) state.plan = "";
+  sel.value = state.plan;
+  const chosen = selectedPlan();
+  $("planHint").textContent = chosen
+    ? `锁定 ${chosen.code}：按计划的全部险种投保（期限跟计划要素走）`
+    : `${approved.length} 个可用计划；自动 = 技能按产品配置挑${def ? `（通常 ${def}）` : ""}`;
+}
+
+/* 期限三项：可编辑，选项来自白名单（选计划时以计划要素为准）；留空 = 按产品/配方/计划配置 */
+function renderTerms() {
+  const p = product();
+  const w = (p && p.whitelist) || {};
+  const pw = planAllowed() || {};
+  const wl = k => ((pw[k] && pw[k].length) ? pw[k] : (w[k] || []));
+  const t = effectiveTerms();
+  const source = !p ? "先选产品" : (selectedPlan() ? "计划要素" : "产品配置");
+
+  // 下拉里只放白名单的真实值，默认选中"实际会发出去的那个值"，不留含糊的"自动"
+  const fillEditable = (sel, values, current, labelFn) => {
+    sel.innerHTML = "";
+    const list = (values || []).map(String);
+    if (!list.length) {
+      const o = document.createElement("option");
+      o.value = "";
+      o.textContent = p ? "该产品没有可选项" : "先选产品";
+      sel.appendChild(o);
+      sel.disabled = true;
+      return;
+    }
+    // 默认模板验证过的值即使不在快照白名单里，也要能选（实测能过才是准的）
+    const cur = (current === null || current === undefined) ? "" : String(current);
+    if (cur !== "" && !list.includes(cur)) list.push(cur);
+    list.forEach(v => {
+      const o = document.createElement("option");
+      o.value = String(v);
+      const label = labelFn ? labelFn(v) : String(v);
+      o.textContent = (values || []).map(String).includes(String(v)) ? label : `${label}（默认模板实测值）`;
+      sel.appendChild(o);
+    });
+    sel.disabled = false;
+    sel.value = current === null || current === undefined ? String(list[0]) : String(current);
+  };
+
+  fillEditable($("payIntv"), wl("PayIntv"), t.pay_intv, v => payLabel(v));
+  fillEditable($("insuYear"), wl("InsuYear"), t.insu_year, v => v + " 年");
+  fillEditable($("payEndYear"), wl("PayEndYear"), t.pay_end_year, v => v + " 年");
+
+  const src = k => state[k] !== "" ? "你选的" : (selectedPlan() ? "计划要素" : "默认值");
+  $("payIntvHint").textContent = p
+    ? `可选 ${(wl("PayIntv") || []).length} 项；${src("payIntv")}：${payLabel(t.pay_intv)}`
+    : "先选产品，才拿得到可选值";
+  $("insuYearHint").textContent = p
+    ? `可选 ${(wl("InsuYear") || []).length} 项；${src("insuYear")}：${t.insu_year ? t.insu_year + " 年" : "未配置"}`
+    : "";
+  $("payEndYearHint").textContent = p
+    ? `可选 ${(wl("PayEndYear") || []).length} 项；${src("payEndYear")}：${t.pay_end_year ? t.pay_end_year + " 年" : "未配置"}`
+    : "";
+}
+
+/* 领取三项：产品有领取白名单才显示；默认模板验证过、且与"按期间推导"不同的领取要素也显示
+   （否则模板里的 起领60年/领取150期 这种实测值会丢，提示词只写"按产品默认"→ 技能推导出别的值就失败） */
+function templateGetMatters() {
+  const t = templateFor(state.product);
+  if (!t || t.status !== "verified") return false;
+  const tm = t.terms || {};
+  const gy = tm.get_year, gp = tm.get_period;
+  if (gy !== null && gy !== undefined && String(gy) !== "") return true;
+  if (gp !== null && gp !== undefined && String(gp) !== "" && Number(gp) !== Number(tm.insu_year)) return true;
+  return false;
+}
+
+function getTermsVisible() {
+  const p = product();
+  return hasGetTerms(p) || templateGetMatters();
+}
+
+function renderGetTerms() {
+  const p = product();
+  const w = (p && p.whitelist) || {};
+  const any = getTermsVisible();
+  $("getBox").style.display = any ? "" : "none";
+  if (!any) return;
+
+  const d = (p && p.defaults) || {};
+  const fill = (sel, values, stateKey, def, labelFn) => {
+    sel.innerHTML = "";
+    let list = (values || []).map(String);
+    // 模板验证过、但白名单里没有的值 → 只有模板才提供可选值（模板里是 snake_case：get_period）
+    if (!list.length) {
+      const t = templateFor(state.product);
+      const snake = stateKey.replace(/[A-Z]/g, c => "_" + c.toLowerCase());
+      const v = t && t.status === "verified" ? ((t.terms || {})[snake]) : null;
+      if (v !== null && v !== undefined && String(v) !== "") list = [String(v)];
+    }
+    if (!list.length) {
+      const o = document.createElement("option");
+      o.value = "";
+      o.textContent = "该产品没有可选项";
+      sel.appendChild(o);
+      sel.disabled = true;
+      return null;
+    }
+    // 默认模板验证过的领取要素即使不在白名单里也要能选中
+    const want = state[stateKey] !== "" ? String(state[stateKey]) : "";
+    if (want !== "" && !list.includes(want)) list.push(want);
+    list.forEach(v => {
+      const o = document.createElement("option");
+      o.value = String(v);
+      const label = labelFn ? labelFn(v) : String(v);
+      o.textContent = (values || []).map(String).includes(String(v)) ? label : `${label}（默认模板实测值）`;
+      sel.appendChild(o);
+    });
+    sel.disabled = false;
+    const chosen = state[stateKey] !== "" ? state[stateKey]
+      : (def !== undefined && def !== null && list.includes(String(def)) ? String(def) : String(list[0]));
+    sel.value = chosen;
+    return chosen;
+  };
+  const gy = fill($("getYear"), w.GetYear, "getYear", d.get_year, v => `第 ${v} 年`);
+  const gp = fill($("getPeriod"), w.GetPeriod, "getPeriod", d.get_period, v => `${v} 期`);
+  const gi = fill($("getIntv"), w.GetIntv, "getIntv", d.get_intv, v => intvLabel(v));
+  // 只有白名单里真有这一项才拼"第 X 年"这类文案，否则会拼出 "undefined 期"
+  const src = k => state[k] !== "" ? "你选的" : "默认值";
+  $("getYearHint").textContent = (w.GetYear || []).length
+    ? `可选 ${w.GetYear.length} 项；${src("getYear")}：第 ${gy} 年`
+    : "该产品没配起领时间，按产品默认";
+  $("getPeriodHint").textContent = (w.GetPeriod || []).length
+    ? `可选 ${w.GetPeriod.length} 项；${src("getPeriod")}：${gp} 期`
+    : "该产品没配领取期间，按产品默认";
+  $("getIntvHint").textContent = (w.GetIntv || []).length
+    ? `可选 ${w.GetIntv.length} 项；${src("getIntv")}：${intvLabel(gi)}`
+    : "该产品没配领取间隔，按产品默认";
+}
+
+function renderMoney() {
+  const p = product();
+  const key = moneyKey();
+  $("moneyLabel").textContent = key === "prem" ? "保费" : "保额";
+  const b = moneyBounds();
+  const chips = $("moneyChips");
+  chips.innerHTML = "";
+  if (p) {
+    const opts = [["下限", b.min], ["中位", b.min && b.max ? Math.round(((b.min + b.max) / 2) / 100) * 100 : null], ["上限", b.max]];
+    opts.forEach(([label, v]) => {
+      if (v === null || v === undefined) return;
+      const c = document.createElement("span");
+      c.className = "chip";
+      c.textContent = `${label} ${fmt(v)}`;
+      c.onclick = () => { state.money = String(v); $("money").value = String(v); renderAll(); };
+      chips.appendChild(c);
+    });
+    const clear = document.createElement("span");
+    clear.className = "chip";
+    clear.textContent = "清空（自动）";
+    clear.onclick = () => { state.money = ""; $("money").value = ""; renderAll(); };
+    chips.appendChild(clear);
+  }
+  $("money").value = state.money;
+  $("moneyHint").textContent = p
+    ? `${p.driver_label || "—"}；限额 ${rangeText(b.min, b.max)}`
+    : "选产品后显示限额与算费口径。";
+}
+
+/* 限额文案：有上下限就区间，只有一边就 ≥ / ≤，都没有就是未配限额 */
+function rangeText(min, max) {
+  if (min && max) return `${fmt(min)} ~ ${fmt(max)}`;
+  if (max) return `≤ ${fmt(max)}`;
+  if (min) return `≥ ${fmt(min)}`;
+  return "未配限额";
+}
+
+function renderPeople() {
+  const p = product();
+
+  $("appntSame").value = state.appntSame;
+  const separate = state.appntSame === "0";
+  $("appntBox").hidden = !separate;
+  $("relation").style.display = separate ? "" : "none";
+  $("relation").value = state.relation;
+  $("appntSameHint").textContent = separate
+    ? "投保人另一个人：下面单独填他的五要素"
+    : state.appntSame === "1"
+      ? "投保人和被保人同一个人，只填一套"
+      : "留空 = 由程序随机决定";
+
+  ["insured", "appnt"].forEach(role => {
+    $(role + "Name").value = state[role + "Name"];
+    $(role + "Sex").value = state[role + "Sex"];
+    $(role + "Birthday").value = state[role + "Birthday"];
+    $(role + "IdType").value = state[role + "IdType"];
+    $(role + "IdNo").value = state[role + "IdNo"];
+  });
+
+  // 证件类型下拉：第一项是"程序生成"，其余按 LDCODE(idtype)
+  [["insuredIdType", "insuredIdType"], ["appntIdType", "appntIdType"]].forEach(([el, key]) => {
+    const sel = $(el);
+    if (sel.dataset.built !== "1") {
+      sel.innerHTML = `<option value="">程序生成</option>` +
+        ID_TYPES.map(t => `<option value="${t}">${ID_TYPE_LABEL[t]}（${t}）</option>`).join("");
+      sel.dataset.built = "1";
+    }
+    sel.value = state[key];
+  });
+
+  // 角色提示：算出来的年龄 + 与产品年龄区间的对比
+  const hintOf = (age, minKey, maxKey) => {
+    if (!p) return age === null ? "留空 = 程序生成" : `${age} 岁`;
+    if (age === null) return `留空 = 按产品区间取安全值（${p.min_age ?? 0}~${(p.max_age && p.max_age < 1000) ? p.max_age : "不限"} 岁）`;
+    const lo = p[minKey] ?? 0;
+    const hi = (p[maxKey] && p[maxKey] > 0 && p[maxKey] < 1000) ? p[maxKey] : null;
+    const bad = age < lo || (hi !== null && age > hi);
+    return `${age} 岁${bad ? ` · 超出产品区间 ${lo}~${hi ?? "不限"}` : ""}`;
+  };
+  $("insuredHint").textContent = hintOf(insuredAge(), "min_age", "max_age");
+  $("appntHint").textContent = separate ? hintOf(appntAge(), "min_appnt_age", "max_appnt_age") : "留空 = 程序生成";
+
+  $("date").value = state.date;
+  if (p) {
+    $("dateHint").textContent = state.date
+      ? "显式指定 = 锁定日期"
+      : `留空自动：${p.start || "不限"} ~ ${p.end || "无截止日"}`;
+  } else {
+    $("dateHint").textContent = "留空 = 销售区间内自动取合法日期";
+  }
+}
+
+/* ───────────────────────────── 渲染：结果 ───────────────────────────── */
+function renderIssues(issues) {
+  const box = $("issues");
+  const errs = issues.filter(i => i.level === "error").length;
+  const warns = issues.filter(i => i.level === "warn").length;
+  const infos = issues.filter(i => i.level === "info").length;
+  const sum = $("issueSummary");
+  if (sum) {
+    sum.textContent = errs ? `${errs} 个必失败` : warns ? `${warns} 个提醒` : infos ? `${infos} 条自动项` : "没问题";
+    sum.style.color = errs ? "var(--err)" : warns ? "var(--warn)" : infos ? "var(--muted)" : "var(--ok)";
+  }
+  // 校验只是提示，不拦复制：这个工作台就是给测试用的，
+  // 故意造"一定被拦"的单也是正常需求（负向测试），不能把出口堵住
+  box.innerHTML = issues.length
+    ? issues.filter(i => i.level !== "info").map(i => `<div class="issue ${i.level}"><b>${i.level === "error" ? "!" : "?"}</b><span>${esc(i.msg)}</span></div>`).join("")
+      || `<div class="issue info"><b>✓</b><span>参数没冲突，可以复制了。</span></div>`
+    : `<div class="issue info"><b>✓</b><span>参数互相不冲突，可以拿去跑。</span></div>`;
+}
+
+function renderPrompt(force) {
+  if (!force && promptDirty) { updatePromptMeta(); return; }
+  const text = buildPrompt();
+  $("promptBox").value = text;
+  promptDirty = false;
+  updatePromptMeta();
+}
+
+function updatePromptMeta() {
+  const text = $("promptBox").value;
+  const p = product();
+  const edited = promptDirty ? " · 已手动编辑" : "";
+  $("promptMeta").textContent = `${text.length} 字 · ${p ? p.code : "随机产品"} · ${TASK_LABEL[state.task]}${edited}`;
+  $("btnRegen").style.display = promptDirty ? "" : "none";
+}
+
+/* ───────────────────────────── 渲染：全部 ───────────────────────────── */
+/* 分段控件的滑动拇指：挪到 active 按钮的位置（切环境/切任务时滑过去） */
+function syncSegThumb(seg) {
+  if (!seg) return;
+  const thumb = seg.querySelector(".seg-thumb");
+  const active = seg.querySelector("button.active");
+  if (!thumb || !active) return;
+  thumb.style.width = active.offsetWidth + "px";
+  thumb.style.transform = `translateX(${active.offsetLeft}px)`;
+}
+
+/* 环境卡：seg 高亮、hint 提示、编辑区回填、header 徽标跟随 */
+function renderEnv() {
+  $("envSeg").querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.env === state.env));
+  const c = envCfg();
+  const missing = !c.soap_url || !c.connection_id;
+  const hint = $("envHint");
+  if (missing) {
+    hint.textContent = `${state.env} 未配 SOAP/DBX 连接，点「编辑地址」补全`;
+  } else {
+    hint.textContent = c.web_url ? `${state.env} · ${c.web_url}` : state.env;
+  }
+  hint.classList.toggle("warn", missing);
+  $("envBadge").textContent = state.env;
+  $("envCfgTitle").textContent = `${state.env} 环境地址 — 保存到本页；「复制 env.json」后贴进 config/env.json 对技能生效`;
+  $("envWebUrl").value = c.web_url || "";
+  $("envSoapUrl").value = c.soap_url || "";
+  $("envDatasource").value = c.connection_id || "";
+  $("envBrmsUrl").value = c.brms_url || "";
+  syncSegThumb($("envSeg"));
+}
+
+/* 导出多环境 env.json：合并进技能 config/env.json 时保留 dbx/data_dir 等顶层键。
+   allowed_hosts 从 SOAP 地址自动提取 host，防打错环境。 */
+function buildEnvJson() {
+  const entries = {};
+  for (const name of Object.keys(state.envUrls || {})) {
+    const c = state.envUrls[name] || {};
+    let host = "";
+    try { host = c.soap_url ? new URL(c.soap_url).hostname : ""; } catch (_) { host = ""; }
+    entries[name] = {
+      system: "ICIS",
+      web_url: c.web_url || "",
+      soap_url: c.soap_url || "",
+      connection_id: c.connection_id || "",
+      connection_name: c.connection_name || "",
+      database: c.database || "ICIS_PRD",
+      brms_url: c.brms_url || "",
+      allowed_hosts: host ? [host] : [],
+    };
+  }
+  return JSON.stringify({ env: state.env, environments: entries }, null, 2);
+}
+
+function renderAll(keepScroll) {
+  renderEnv();
+  renderProducts();
+  renderPlans();
+  renderTemplate();
+  renderTerms();
+  renderGetTerms();
+  renderMoney();
+  renderPeople();
+  const issues = validate();
+  renderIssues(issues);
+  renderPrompt();
+  updateLockCount();
+  save();
+}
+
+
+function syncDrawer() {
+  const d = $("batchDrawer");
+  const open = !d.hidden;
+  document.body.classList.toggle("drawer-open", open);
+  document.body.style.setProperty("--drawer-h", open ? Math.round(d.getBoundingClientRect().height) + "px" : "0px");
+}
+
+function updateTaskHint() {
+  const base = state.task === "create" ? "造单：直接承保，失败自动重试" : "试算：只算保费，不产生保单";
+  $("taskHint").textContent = state.product
+    ? base
+    : `${base} · 还没选产品，留空就从全部在售产品里随机挑`;
+  syncBatchLabels();
+}
+
+/* 批量那一套文案跟着当前任务走：别让"批量造单"里装着一批只试算的提示词 */
+function batchLabel() {
+  return state.task === "quote" ? "批量试算" : "批量造单";
+}
+
+function syncBatchLabels() {
+  const label = batchLabel();
+  const drawer = $("batchDrawer");
+  if ($("batchTitle")) $("batchTitle").firstChild.textContent = label;
+  if ($("btnBatch")) $("btnBatch").textContent = `开始${label}`;
+  if ($("btnBatchToggle")) $("btnBatchToggle").textContent = (drawer && !drawer.hidden) ? "收起批量" : label;
+}
+
+function updateLockCount() {
+  const n = lockedFields().length;
+  const el = $("lockCount");
+  if (!el) return;
+  el.textContent = `已锁定 ${n} 项`;
+  el.classList.toggle("warn", n === 0);
+  el.title = "页面上填了几项，提示词里就锁定几项";
+}
+
+function save() {
+  try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) { /* 隐私模式忽略 */ }
+}
+
+function load() {
+  try {
+    const raw = localStorage.getItem(STATE_KEY);
+    if (!raw) return;
+    Object.assign(state, JSON.parse(raw));
+    // 旧存档里的字段：业务大类、年龄输入、已移除的开关
+    const legacyAge = state.insuredAge;
+    delete state.category;
+    ["insuredAge", "appntAge", "maxAttempts", "allowSwitchProduct", "confirmOnLocked", "compact"]
+      .forEach(k => delete state[k]);
+    // 「04 备注」输入框已移除：旧存档里的备注清空，别让它看不见却还写进提示词
+    state.note = "";
+    // 旧存档只填了年龄：折成一个今天的生日，别让用户白填一次
+    if (legacyAge && !state.insuredBirthday) {
+      const age = Number(legacyAge);
+      const t = new Date();
+      if (Number.isFinite(age) && age >= 0 && age < 120) {
+        state.insuredBirthday = new Date(t.getFullYear() - age, t.getMonth(), t.getDate()).toISOString().slice(0, 10);
+      }
+    }
+  } catch (e) { /* 坏数据就按默认走 */ }
+}
+
+/* ───────────────────────────── 事件 ───────────────────────────── */
+function bind() {
+  $("envSeg").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-env]");
+    if (!btn || btn.dataset.env === state.env) return;
+    state.env = btn.dataset.env;
+    renderAll();
+  });
+  $("btnEnvCfg").addEventListener("click", () => {
+    const card = $("envCfgCard");
+    card.hidden = !card.hidden;
+    $("btnEnvCfg").textContent = card.hidden ? "编辑地址" : "收起地址";
+    if (!card.hidden) card.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  });
+  [["envWebUrl", "web_url"], ["envSoapUrl", "soap_url"], ["envDatasource", "connection_id"], ["envBrmsUrl", "brms_url"]]
+    .forEach(([id, key]) => {
+      $(id).addEventListener("input", e => {
+        if (!state.envUrls) state.envUrls = defaultEnvUrls();
+        if (!state.envUrls[state.env]) state.envUrls[state.env] = {};
+        state.envUrls[state.env][key] = e.target.value.trim();
+        renderAll();
+      });
+    });
+  $("btnEnvExport").addEventListener("click", async () => {
+    const ok = await copyText(buildEnvJson());
+    toast(ok ? "已复制 env.json，贴进技能 config/env.json（保留 dbx 等顶层键）" : "复制失败，请手动全选复制");
+  });
+
+  $("taskSeg").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-task]");
+    if (!btn) return;
+    state.task = btn.dataset.task;
+    $("taskSeg").querySelectorAll("button[data-task]").forEach(b => b.classList.toggle("active", b === btn));
+    syncSegThumb($("taskSeg"));
+    updateTaskHint();
+    renderAll();
+  });
+
+  const on = (id, ev, fn) => $(id).addEventListener(ev, fn);
+  /* 投被保人：五要素 + 同一人。切到"同一人"时清掉投保人那套，避免残留字段混进提示词 */
+  const personEvents = [];
+  ["insured", "appnt"].forEach(role => {
+    ["Name", "Sex", "Birthday", "IdType", "IdNo"].forEach(k => {
+      personEvents.push([role + k, role + k, k === "Sex" || k === "IdType" ? "change" : "input"]);
+    });
+  });
+  personEvents.forEach(([id, key, ev]) => on(id, ev, e => { state[key] = e.target.value; renderAll(); }));
+  on("appntSame", "change", e => {
+    state.appntSame = e.target.value;
+    if (state.appntSame === "1") {
+      // 同一人：投保人五要素清空，提示词只写一套
+      ["Name", "Sex", "Birthday", "IdType", "IdNo"].forEach(k => { state["appnt" + k] = ""; });
+    }
+    renderAll();
+  });
+  on("relation", "change", e => { state.relation = e.target.value; renderAll(); });
+  on("money", "input", e => { state.money = e.target.value; renderAll(); });
+  on("date", "change", e => { state.date = e.target.value; renderAll(); });
+  on("btnClearDate", "click", () => { state.date = ""; renderAll(); });
+  on("payIntv", "change", e => { state.payIntv = e.target.value; renderAll(); });
+  on("insuYear", "change", e => { state.insuYear = e.target.value; renderAll(); });
+  on("payEndYear", "change", e => { state.payEndYear = e.target.value; renderAll(); });
+  on("getYear", "change", e => { state.getYear = e.target.value; renderAll(); });
+  on("getPeriod", "change", e => { state.getPeriod = e.target.value; renderAll(); });
+  on("getIntv", "change", e => { state.getIntv = e.target.value; renderAll(); });
+  on("plan", "change", e => { state.plan = e.target.value; renderAll(); });
+  on("btnTemplate", "click", () => applyTemplate(templateFor(state.product)));
+  on("optCaseId", "change", e => { state.optCaseId = e.target.checked; renderAll(); });
+
+
+  const doCopy = async () => {
+    const ok = await copyText($("promptBox").value);
+    // 复制照做；只是把"这单可能被拦"附带说一句，负向测试照样能拿去跑
+    const errs = validate().filter(i => i.level === "error").length;
+    const tail = errs ? `（注意：${errs} 个必失败项，按提示照跑即可）` : "";
+    toast(ok ? `已复制 ${$("promptBox").value.length} 字${tail}` : "复制失败，请手动全选复制");
+  };
+  on("btnCopy", "click", doCopy);
+  on("btnMd", "click", () => {
+    download(`造单-${todayStr()}.md`, $("promptBox").value + "\n" + factsMarkdown(), "text/markdown");
+    toast("已下载 .md");
+  });
+  on("btnRegen", "click", () => { promptDirty = false; renderPrompt(true); toast("已按当前参数重新生成"); });
+  on("promptBox", "input", () => { promptDirty = true; updatePromptMeta(); });
+  on("btnReset", "click", () => {
+    if (!confirm("清空页面上所有选择，回到初始状态？")) return;
+    localStorage.removeItem(STATE_KEY);
+    location.reload();
+  });
+  on("btnBatchToggle", "click", () => {
+    const d = $("batchDrawer");
+    d.hidden = !d.hidden;
+    $("btnBatchToggle").textContent = d.hidden ? batchLabel() : "收起批量";
+    syncDrawer();
+    if (!d.hidden) $("batchCount").focus();
+  });
+  on("btnBatchClose", "click", () => {
+    $("batchDrawer").hidden = true;
+    $("btnBatchToggle").textContent = batchLabel();
+    syncDrawer();
+  });
+  document.addEventListener("keydown", e => {
+    const mod = e.ctrlKey || e.metaKey;
+    if (mod && e.key === "Enter") { e.preventDefault(); doCopy(); }
+    else if (mod && (e.key === "k" || e.key === "K")) {
+      e.preventDefault();
+      $("productSearch").focus();
+      $("productSearch").select();
+    }
+  });
+
+  on("btnBatch", "click", runBatch);
+  on("btnBatchCopy", "click", async () => {
+    const ok = await copyText(batch.map(b => b.prompt).join("\n\n---\n\n"));
+    toast(ok ? `已复制 ${batch.length} 条` : "复制失败");
+  });
+  on("btnBatchMd", "click", () => {
+    download(`${batchLabel()}-${todayStr()}.md`, batch.map(b => b.prompt).join("\n\n---\n\n"), "text/markdown");
+  });
+  on("btnBatchCsv", "click", () => {
+    download(`${batchLabel()}-${todayStr()}.csv`, batchCsv(), "text/csv");
+  });
+}
+
+function moneyBoundsOk() {
+  const b = moneyBounds();
+  const v = num(state.money);
+  if (v === null) return true;
+  return (!b.min || v >= b.min) && (!b.max || v <= b.max);
+}
+
+function factsMarkdown() {
+  const p = product();
+  if (!p) return "## 产品事实\n- 未指定产品，随机选。";
+  return [
+    "## 产品事实（当前环境快照）",
+    `- 产品：${p.code} ${p.name || ""}`,
+    `- 大类：${p.category || "—"}；险种 ${p.risk_type}/${p.risk_type1}`,
+    `- 算费：${p.driver_label}（${p.cal_mode}）`,
+    `- 限额：保额 ${fmt(p.limits.min_amnt)}~${fmt(p.limits.max_amnt)}；保费 ${fmt(p.limits.min_prem)}~${fmt(p.limits.max_prem)}`,
+    `- 年龄：被保人 ${p.min_age}~${p.max_age}；投保人 ${p.min_appnt_age}~${p.max_appnt_age}`,
+    `- 销售：${p.start} ~ ${p.end || "无截止日"}`,
+  ].join("\n");
+}
+
+/* ───────────────────────────── 批量 ───────────────────────────── */
+function runBatch() {
+  const count = Math.max(1, Math.min(60, num($("batchCount").value) || 10));
+  const pool = PRODUCTS.slice();
+  if (!pool.length) { toast("快照里没有在售产品，先跑一次导出"); return; }
+
+  // 轮换产品 + 分档年龄/金额，避免十条一模一样
+  const ages = [25, 32, 40, 48, 56, 62];
+  const tiers = ["min", "mid", "max"];
+  const prompts = [];
+  const saved = JSON.parse(JSON.stringify(state));
+
+  for (let i = 0; i < count; i++) {
+    const p = pool[i % pool.length];
+    state.product = p.code;
+    state.appntSame = "";
+    state.insuredSex = String(i % 2);
+    state.appntSex = "";
+    const lo = p.min_age ?? 0;
+    const hi = (p.max_age && p.max_age > 0 && p.max_age < 1000) ? p.max_age : 70;
+    let age = ages[i % ages.length];
+    age = Math.min(Math.max(age, lo), hi);
+    // 批量按年龄造：反推一个今天的生日，日期由生日定，年龄不再单独给
+    const today = new Date();
+    const bd = new Date(today.getFullYear() - age, today.getMonth(), today.getDate());
+    state.insuredBirthday = bd.toISOString().slice(0, 10);
+    state.insuredName = ""; state.insuredIdType = ""; state.insuredIdNo = "";
+    state.appntBirthday = ""; state.appntName = ""; state.appntIdType = ""; state.appntIdNo = "";
+    const key = p.driver === "premium" ? "prem" : "amount";
+    const b = key === "prem"
+      ? { min: p.limits.min_prem, max: p.limits.max_prem }
+      : { min: p.limits.min_amnt, max: p.limits.max_amnt };
+    const tier = tiers[i % tiers.length];
+    let money = null;
+    const fallbackMax = b.min ? b.min * 10 : (key === "prem" ? 100000 : 1000000);
+    const maxMoney = b.max || fallbackMax;
+    if (tier === "min") money = b.min;
+    else if (tier === "max") money = maxMoney;
+    else money = (b.min && b.max) ? Math.round(((b.min + b.max) / 2) / 100) * 100 : (b.min || maxMoney);
+    state.money = money === null || money === undefined ? "" : String(money);
+    state.date = "";
+    state.note = `${batchLabel()} ${i + 1}/${count}${tier === "min" ? "（金额下限）" : tier === "max" ? "（金额上限）" : "（金额中位）"}`;
+
+    const prompt = buildPrompt({ caseId: `PS-${todayStr().replace(/-/g, "")}-B${String(i + 1).padStart(3, "0")}` });
+    prompts.push({
+      caseId: `PS-${todayStr().replace(/-/g, "")}-B${String(i + 1).padStart(3, "0")}`,
+      product: p, sex: state.insuredSex, age, money, prompt,
+    });
+  }
+
+  Object.assign(state, saved);
+  batch = prompts;
+  renderBatchTable();
+  renderAll();
+  toast(`已生成 ${prompts.length} 条`);
+}
+
+function renderBatchTable() {
+  $("batchResult").style.display = batch.length ? "" : "none";
+  $("batchCountBadge").textContent = `${batch.length} 张单`;
+  const body = $("batchBody");
+  body.innerHTML = batch.map((b, idx) => `
+    <tr>
+      <td class="mono">${esc(b.caseId)}</td>
+      <td>${esc(b.product.code)}<br><span style="color:#9aa2ad">${esc(b.product.name || "")}</span></td>
+      <td>${esc(SEX_LABEL[b.sex] || "—")} / ${esc(b.age)}</td>
+      <td class="mono">${esc(b.money === "" || b.money === null ? "自动" : fmt(b.money))}</td>
+      <td><button class="mini" data-copy="${idx}">复制</button></td>
+    </tr>`).join("");
+  body.querySelectorAll("button[data-copy]").forEach(btn => {
+    btn.onclick = async () => {
+      const ok = await copyText(batch[Number(btn.dataset.copy)].prompt);
+      toast(ok ? "已复制" : "复制失败");
+    };
+  });
+}
+
+function batchCsv() {
+  const head = ["造单编号", "任务类型", "类别", "产品", "产品名称", "被保人性别", "被保人年龄", "金额类型", "金额", "状态"];
+  const rows = batch.map(b => [
+    b.caseId, TASK_LABEL[state.task], b.product.category || "", b.product.code, b.product.name || "",
+    SEX_LABEL[b.sex] || "", b.age,
+    b.product.driver === "premium" ? "保费" : "保额",
+    b.money === "" || b.money === null ? "" : b.money,
+    "待执行",
+  ]);
+  const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  return "\ufeff" + [head, ...rows].map(r => r.map(q).join(",")).join("\r\n");
+}
+
+/* ───────────────────────────── 启动 ───────────────────────────── */
+function boot() {
+  load();
+  const meta = C;
+  /* 环境地址：默认值打底，localStorage 保存过的覆盖（深合并到字段级）；
+     环境名非法/没存过时回落到 catalog.js 的导出环境 */
+  const defaults = defaultEnvUrls();
+  const savedUrls = state.envUrls || {};
+  state.envUrls = {};
+  for (const name of Object.keys(defaults)) {
+    state.envUrls[name] = Object.assign({}, defaults[name], savedUrls[name] || {});
+  }
+  const metaEnv = meta.env === "UAT3" ? "UAT" : (meta.env || "UAT");
+  if (!state.env || !state.envUrls[state.env]) state.env = metaEnv;
+  $("verBadge").textContent = meta.skill_version ? `技能 v${meta.skill_version}` : "";
+  const generated = meta.generated_at || "";
+  const days = generated ? Math.floor((Date.now() - new Date(generated).getTime()) / 86400000) : 0;
+  const badge = $("dataBadge");
+  badge.textContent = `数据 ${String(generated).slice(0, 16).replace("T", " ")} · ${meta.counts?.products ?? PRODUCTS.length} 个产品（${metaEnv} 快照）`;
+  badge.classList.add(days >= 7 ? "warn" : "ok");
+  if (days >= 7) {
+    const warn = document.createElement("div");
+    warn.className = "stale";
+    warn.textContent = `⚠ 产品数据是 ${days} 天前导出的，可能已经上新/停售。建议在技能目录跑一遍：python prompt-studio/tools/export_catalog.py`;
+    document.querySelector("header").appendChild(warn);
+  }
+
+  if (!TASK_LABEL[state.task]) state.task = "create";   // 老版本存过 negative 的要回落
+  updateTaskHint();
+  $("taskSeg").querySelectorAll("button[data-task]").forEach(b => b.classList.toggle("active", b.dataset.task === state.task));
+  syncSegThumb($("taskSeg"));
+  $("optCaseId").checked = state.optCaseId;
+
+  bind();
+  renderAll();
+  window.addEventListener("resize", () => {
+    syncSegThumb($("envSeg"));
+    syncSegThumb($("taskSeg"));
+  });
+}
+
+document.addEventListener("DOMContentLoaded", boot);
+</script>
+</body>
+</html>

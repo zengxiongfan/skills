@@ -1,0 +1,69 @@
+{
+ "product": "PNSR039",
+ "name": "招商信诺少儿百万医疗保险A款（互联网专属）",
+ "category": "医疗",
+ "status": "verified",
+ "reason": null,
+ "plan": "19T",
+ "persons": {
+  "same": false,
+  "insured": {
+   "sex": 0,
+   "age": 8,
+   "birthday": "2018-03-26"
+  },
+  "appnt": {
+   "sex": 0,
+   "age": 40,
+   "birthday": "1986-07-14"
+  }
+ },
+ "driver": "amount",
+ "amount": 100000.0,
+ "prem": null,
+ "terms": {
+  "pay_intv": 12,
+  "insu_year": 1,
+  "pay_end_year": 1,
+  "get_year": null,
+  "get_period": 1,
+  "get_intv": 0,
+  "mult": 1
+ },
+ "duty": null,
+ "product_flags": {
+  "needDuty": null,
+  "forceRisk": null
+ },
+ "request_params": {
+  "ContPlanCode": "19T",
+  "DutyCode": null,
+  "Amnt": "100000.0",
+  "Prem": null,
+  "PayIntv": "12",
+  "InsuYear": "1",
+  "InsuYearFlag": "Y",
+  "PayEndYear": "1",
+  "PayEndYearFlag": "Y",
+  "GetYear": null,
+  "GetYearFlag": "A",
+  "GetPeriod": "1",
+  "GetPeriodFlag": "Y",
+  "GetIntv": "0",
+  "Mult": "1",
+  "CValiDate": "2026-11-24"
+ },
+ "evidence": {
+  "contno": "P00025101512",
+  "prtno": "R1720249042",
+  "prem": "299.0",
+  "amnt": "0.0",
+  "appflag": "1"
+ },
+ "attempts_used": 1,
+ "attempt_log": [],
+ "verifiedAt": "2026-11-23T11:05:01",
+ "command": "python scripts\\policy.py create --product PNSR039 --plan 19T --insured-sex 0 --insured-age 8 --appnt-sex 0 --appnt-age 40 --relation 03 --amount 100000 --pay-intv 12 --insu-year 1 --pay-end-year 1 --commit --max-attempts 1",
+ "note": "少儿产品：被保人 8 岁，必须另给成年投保人（appnt 40）。关系=03 子女。注意 CLI 预检把 appnt_age 套 0~17 的被保人年龄上限，需用 --insured-age 显式给被保人年龄来绕过（否则 attempts=0 预检拦截）。",
+ "relation": "03"
+}

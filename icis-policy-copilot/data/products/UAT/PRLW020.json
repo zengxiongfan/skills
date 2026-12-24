@@ -1,0 +1,39 @@
+{
+  "product": "PRLW020",
+  "name": "招商信诺信享传耀尊贵版终身寿险（分红型）",
+  "riskType": "L",
+  "status": "usable",
+  "successCount": 1,
+  "failureCount": 0,
+  "plans": {
+    "-": {
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16（试算）",
+      "params": {
+        "driver": "amount",
+        "age": [
+          35
+        ]
+      },
+      "pitfalls": [],
+      "evidence": []
+    }
+  },
+  "pitfalls": [],
+  "notes": [],
+  "evidence": [],
+  "recipe": {
+    "samples": 0,
+    "elements": {},
+    "modeElements": {},
+    "observed": {},
+    "observedMedian": {},
+    "sourceContno": null
+  },
+  "updatedAt": "2026-11-23T11:33:04",
+  "needDuty": true,
+  "needDutyReason": "2026-11-23 核心报「PRLW020,产品须以计划投保！」且目录无计划；试探按责任投保",
+  "env": "UAT"
+}

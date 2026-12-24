@@ -1,0 +1,61 @@
+{
+  "product": "PNLD012",
+  "name": "招商信诺少儿重大疾病保险B款（互联网专属）",
+  "riskType": "H",
+  "status": "usable",
+  "successCount": 2,
+  "failureCount": 0,
+  "plans": {
+    "05T": {
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16T17:35:39",
+      "params": {
+        "driver": "amount",
+        "amount": [
+          100000
+        ],
+        "age": [
+          8
+        ],
+        "sex": [
+          0
+        ]
+      },
+      "pitfalls": [],
+      "evidence": [
+        "P00025099318"
+      ]
+    },
+    "07T": {
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16（试算）",
+      "params": {
+        "driver": "amount",
+        "age": [
+          7
+        ]
+      },
+      "pitfalls": [],
+      "evidence": []
+    }
+  },
+  "pitfalls": [],
+  "notes": [],
+  "evidence": [
+    "P00025099318"
+  ],
+  "recipe": {
+    "samples": 0,
+    "elements": {},
+    "modeElements": {},
+    "observed": {},
+    "observedMedian": {},
+    "sourceContno": null
+  },
+  "updatedAt": "2026-11-16T17:35:40",
+  "env": "UAT"
+}

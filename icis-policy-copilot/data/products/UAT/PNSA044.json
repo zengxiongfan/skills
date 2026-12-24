@@ -1,0 +1,39 @@
+{
+  "product": "PNSA044",
+  "name": "招商信诺综合意外伤害保险A款（互联网专属）",
+  "riskType": "A",
+  "status": "usable",
+  "successCount": 1,
+  "failureCount": 0,
+  "plans": {
+    "-": {
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16（试算）",
+      "params": {
+        "driver": "amount",
+        "age": [
+          52
+        ]
+      },
+      "pitfalls": [],
+      "evidence": []
+    }
+  },
+  "pitfalls": [],
+  "notes": [],
+  "evidence": [],
+  "recipe": {
+    "samples": 0,
+    "elements": {},
+    "modeElements": {},
+    "observed": {},
+    "observedMedian": {},
+    "sourceContno": null
+  },
+  "updatedAt": "2026-11-23T11:23:39",
+  "needDuty": true,
+  "needDutyReason": "全可选责任(C)产品：不带 Duty 核心返回 null（business-rules §2 实测）",
+  "env": "UAT"
+}

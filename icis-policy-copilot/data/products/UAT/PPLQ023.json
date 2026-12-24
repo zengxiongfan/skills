@@ -1,0 +1,59 @@
+{
+  "product": "PPLQ023",
+  "name": "招商信诺定期年金保险C款（分红型）",
+  "riskType": "R",
+  "status": "usable",
+  "successCount": 10,
+  "failureCount": 0,
+  "plans": {
+    "13W": {
+      "status": "usable",
+      "successCount": 10,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16（试算）",
+      "params": {
+        "driver": "premium",
+        "prem": [
+          10000.0
+        ],
+        "age": [
+          39,
+          40
+        ],
+        "sex": [
+          0,
+          1
+        ]
+      },
+      "pitfalls": [],
+      "evidence": [
+        "P00025098033",
+        "P00025098036",
+        "P00025098038",
+        "P00025098045",
+        "P00025099298",
+        "P00025099385"
+      ]
+    }
+  },
+  "pitfalls": [],
+  "notes": [],
+  "evidence": [
+    "P00025098033",
+    "P00025098036",
+    "P00025098038",
+    "P00025098045",
+    "P00025099298",
+    "P00025099385"
+  ],
+  "recipe": {
+    "samples": 0,
+    "elements": {},
+    "modeElements": {},
+    "observed": {},
+    "observedMedian": {},
+    "sourceContno": null
+  },
+  "updatedAt": "2026-11-16T17:35:40",
+  "env": "UAT"
+}

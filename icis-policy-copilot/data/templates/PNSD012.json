@@ -1,0 +1,79 @@
+{
+ "product": "PNSD012",
+ "name": "招商信诺特定疾病保险A款（互联网专属）",
+ "category": "重疾",
+ "status": "verified",
+ "reason": null,
+ "plan": null,
+ "persons": {
+  "same": true,
+  "insured": {
+   "sex": 0,
+   "age": 39,
+   "birthday": "1987-03-26"
+  },
+  "appnt": null
+ },
+ "driver": "amount",
+ "amount": 100000,
+ "prem": null,
+ "terms": {
+  "pay_intv": 0,
+  "insu_year": 1,
+  "pay_end_year": 0,
+  "get_year": null,
+  "get_period": 1,
+  "get_intv": 0,
+  "mult": 1
+ },
+ "duty": "PNSD012076",
+ "product_flags": {
+  "needDuty": true,
+  "forceRisk": null
+ },
+ "request_params": {
+  "ContPlanCode": null,
+  "DutyCode": "PNSD012076",
+  "Amnt": "100000.0",
+  "Prem": null,
+  "PayIntv": "0",
+  "InsuYear": "1",
+  "InsuYearFlag": "Y",
+  "PayEndYear": "0",
+  "PayEndYearFlag": "Y",
+  "GetYear": null,
+  "GetYearFlag": "Y",
+  "GetPeriod": "1",
+  "GetPeriodFlag": "D",
+  "GetIntv": "0",
+  "Mult": "1",
+  "CValiDate": "2026-11-24"
+ },
+ "evidence": {
+  "contno": "P00025101573",
+  "prtno": "R1556329032",
+  "prem": "0.0",
+  "amnt": "100000.0",
+  "appflag": "1"
+ },
+ "attempts_used": 2,
+ "attempt_log": [
+  {
+   "n": 1,
+   "contno": "P00025101572",
+   "result_code": "N",
+   "result_msg": "null",
+   "params": "insu_year=1/Y(配方已修正), pay_intv=0, 不带 Duty"
+  },
+  {
+   "n": 2,
+   "contno": "P00025101573",
+   "result_code": "Y",
+   "result_msg": "承保接口请求处理成功！",
+   "params": "同一参数 + needDuty=true(DutyCode=PNSD012076)"
+  }
+ ],
+ "verifiedAt": "2026-11-23T11:28:15",
+ "command": "python scripts\\policy.py create --product PNSD012 --sex 0 --age 39 --amount 100000 --pay-intv 0 --insu-year 1 --pay-end-year 0 --commit --max-attempts 1",
+ "note": "无计划；男 39 岁、保额 10 万、趸交、1 年期；需带责任明细(needDuty=true, PNSD012076)，且 InsuYearFlag 必须为 Y（catalog 默认 D 会报 null）"
+}

@@ -1,0 +1,71 @@
+{
+ "product": "PNSR047",
+ "name": "招商信诺智惠人生Ⅲ医疗保险",
+ "category": "医疗",
+ "status": "verified",
+ "reason": null,
+ "plan": "ZHRS1",
+ "persons": {
+  "same": true,
+  "insured": {
+   "sex": 0,
+   "age": 25,
+   "birthday": "2001-03-12"
+  },
+  "appnt": null
+ },
+ "driver": "amount",
+ "amount": 100000,
+ "prem": null,
+ "terms": {
+  "pay_intv": 12,
+  "insu_year": 1,
+  "pay_end_year": 1,
+  "get_year": null,
+  "get_period": 1,
+  "get_intv": 0,
+  "mult": 1
+ },
+ "duty": "PNSR047078",
+ "product_flags": {
+  "needDuty": true,
+  "forceRisk": null
+ },
+ "request_params": {
+  "ContPlanCode": "ZHRS1",
+  "DutyCode": "PNSR047078",
+  "Amnt": "100000.0",
+  "Prem": null,
+  "PayIntv": "12",
+  "InsuYear": "1",
+  "InsuYearFlag": "Y",
+  "PayEndYear": "1",
+  "PayEndYearFlag": "Y",
+  "GetYear": null,
+  "GetYearFlag": "Y",
+  "GetPeriod": "1",
+  "GetPeriodFlag": "Y",
+  "GetIntv": "0",
+  "Mult": "1",
+  "CValiDate": "2026-11-24"
+ },
+ "evidence": {
+  "contno": "P00025101601",
+  "prtno": "R1470938961",
+  "prem": "2736.66",
+  "amnt": "0.0",
+  "appflag": "1"
+ },
+ "attempts_used": 1,
+ "attempt_log": [
+  {
+   "n": 1,
+   "contno": "P00025101601",
+   "result_code": "Y",
+   "result_msg": "承保接口请求处理成功！"
+  }
+ ],
+ "verifiedAt": "2026-11-23T11:32:41",
+ "command": "python scripts\\policy.py create --product PNSR047 --plan ZHRS1 --sex 0 --age 25 --amount 100000 --commit --max-attempts 1",
+ "note": "4 个责任均为可选，needDuty=true 带第一个责任 PNSR047078；prem 2736.66 与 LCPOL 历史成功单 P00025098966 一致"
+}

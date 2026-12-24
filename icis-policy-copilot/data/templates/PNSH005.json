@@ -1,0 +1,64 @@
+{
+  "product": "PNSH005",
+  "name": "招商信诺惠众住院收入保障保险",
+  "category": "医疗",
+  "status": "verified",
+  "reason": null,
+  "plan": "HC",
+  "persons": {
+    "same": true,
+    "insured": {
+      "sex": 0,
+      "age": 40,
+      "birthday": "1986-10-06"
+    },
+    "appnt": null
+  },
+  "driver": "amount",
+  "amount": 400.0,
+  "prem": null,
+  "terms": {
+    "pay_intv": 12,
+    "insu_year": 1,
+    "pay_end_year": 1,
+    "get_year": null,
+    "get_period": 1,
+    "get_intv": 0,
+    "mult": 1
+  },
+  "duty": null,
+  "product_flags": {
+    "needDuty": null,
+    "forceRisk": null
+  },
+  "request_params": {
+    "ContPlanCode": "HC",
+    "DutyCode": null,
+    "Amnt": "400.0",
+    "Prem": null,
+    "PayIntv": "12",
+    "InsuYear": "1",
+    "InsuYearFlag": "Y",
+    "PayEndYear": "1",
+    "PayEndYearFlag": "Y",
+    "GetYear": null,
+    "GetYearFlag": "Y",
+    "GetPeriod": "1",
+    "GetPeriodFlag": "Y",
+    "GetIntv": "0",
+    "Mult": "1",
+    "CValiDate": "2026-11-24"
+  },
+  "evidence": {
+    "contno": "P00025101503",
+    "prtno": "R1553688872",
+    "prem": "3820.0",
+    "amnt": "400.0",
+    "appflag": "1"
+  },
+  "attempts_used": 1,
+  "attempt_log": [],
+  "verifiedAt": "2026-11-23T11:03:32",
+  "command": "python scripts\\policy.py create --product PNSH005 --plan HC --sex 0 --age 40 --amount 400 --pay-intv 12 --insu-year 1 --pay-end-year 1 --commit --max-attempts 1",
+  "note": "amount 为每日住院津贴（元/天）；规则上限 400元/天，产品 LMRiskApp 上限 2000 但规则拦截，故锁定 400"
+}

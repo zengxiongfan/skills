@@ -1,0 +1,48 @@
+{
+  "product": "PNSR037",
+  "name": "招商信诺爱相守癌症医疗保险",
+  "riskType": "H",
+  "status": "usable",
+  "successCount": 2,
+  "failureCount": 0,
+  "plans": {
+    "121S": {
+      "status": "usable",
+      "successCount": 2,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16（试算）",
+      "params": {
+        "driver": "amount",
+        "amount": [
+          4000000
+        ],
+        "age": [
+          40,
+          45
+        ],
+        "sex": [
+          1
+        ]
+      },
+      "pitfalls": [],
+      "evidence": [
+        "P00025099351"
+      ]
+    }
+  },
+  "pitfalls": [],
+  "notes": [],
+  "evidence": [
+    "P00025099351"
+  ],
+  "recipe": {
+    "samples": 0,
+    "elements": {},
+    "modeElements": {},
+    "observed": {},
+    "observedMedian": {},
+    "sourceContno": null
+  },
+  "updatedAt": "2026-11-16T17:35:40",
+  "env": "UAT"
+}

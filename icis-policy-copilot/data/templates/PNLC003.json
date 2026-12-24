@@ -1,0 +1,36 @@
+{
+  "product": "PNLC003",
+  "name": "招商信诺守护一生（臻享版）护理保险",
+  "category": "护理",
+  "status": "verified",
+  "reason": null,
+  "plan": "37W",
+  "persons": {
+    "same": true,
+    "insured": {"sex": 1, "age": 40, "birthday": "1986-08-28"},
+    "appnt": null
+  },
+  "driver": "amount",
+  "amount": 100000,
+  "prem": null,
+  "terms": {"pay_intv": 12, "insu_year": 150, "pay_end_year": 5,
+            "get_year": null, "get_period": null, "get_intv": null, "mult": null},
+  "duty": null,
+  "product_flags": {"needDuty": null, "forceRisk": null},
+  "request_params": {
+    "ContPlanCode": "37W", "DutyCode": null, "Amnt": "100000.0", "Prem": "",
+    "PayIntv": "12", "InsuYear": "150", "InsuYearFlag": "A",
+    "PayEndYear": "5", "PayEndYearFlag": "Y", "GetYear": "", "GetYearFlag": "Y",
+    "GetPeriod": "150", "GetPeriodFlag": "A", "GetIntv": "0", "Mult": "1",
+    "CValiDate": "2026-11-24"
+  },
+  "evidence": {"contno": "P00025101539", "prtno": "R1595373241",
+               "prem": "22654.0", "amnt": "100000.0", "appflag": "1"},
+  "attempts_used": 1,
+  "attempt_log": [
+    {"n": 1, "contno": "P00025101539", "result_code": "Y", "result_msg": "承保接口请求处理成功！", "params": "--plan 37W --sex 1 --age 40 --amount 100000 --pay-intv 12 --insu-year 150 --pay-end-year 5"}
+  ],
+  "verifiedAt": "2026-11-23T11:19:30",
+  "command": "python scripts\\policy.py create --product PNLC003 --plan 37W --sex 1 --age 40 --amount 100000 --pay-intv 12 --insu-year 150 --pay-end-year 5 --commit --max-attempts 1",
+  "note": "计划型产品，默认计划 37W；driver=amount，保费由核心计算"
+}

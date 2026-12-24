@@ -1,0 +1,76 @@
+{
+ "product": "PNLD012",
+ "name": "招商信诺少儿重大疾病保险B款（互联网专属）",
+ "category": "重疾",
+ "status": "verified",
+ "reason": null,
+ "plan": "05T",
+ "relation": "03",
+ "persons": {
+  "same": false,
+  "insured": {
+   "sex": 0,
+   "age": 8,
+   "birthday": "2018-04-05"
+  },
+  "appnt": {
+   "sex": 1,
+   "age": 40,
+   "birthday": "1985-11-27"
+  }
+ },
+ "driver": "amount",
+ "amount": 100000,
+ "prem": null,
+ "terms": {
+  "pay_intv": 12,
+  "insu_year": 23,
+  "pay_end_year": 23,
+  "get_year": null,
+  "get_period": 23,
+  "get_intv": 0,
+  "mult": 1
+ },
+ "duty": null,
+ "product_flags": {
+  "needDuty": null,
+  "forceRisk": null
+ },
+ "request_params": {
+  "ContPlanCode": "05T",
+  "DutyCode": null,
+  "Amnt": "100000.0",
+  "Prem": null,
+  "PayIntv": "12",
+  "InsuYear": "23",
+  "InsuYearFlag": "A",
+  "PayEndYear": "23",
+  "PayEndYearFlag": "A",
+  "GetYear": null,
+  "GetYearFlag": "Y",
+  "GetPeriod": "23",
+  "GetPeriodFlag": "A",
+  "GetIntv": "0",
+  "Mult": "1",
+  "CValiDate": "2026-11-24"
+ },
+ "evidence": {
+  "contno": "P00025101610",
+  "prtno": "R1111461980",
+  "prem": "71.9",
+  "amnt": "100000.0",
+  "appflag": "1"
+ },
+ "attempts_used": 1,
+ "attempt_log": [
+  {
+   "n": 1,
+   "contno": "P00025101610",
+   "result_code": "Y",
+   "result_msg": "承保接口请求处理成功！"
+  }
+ ],
+ "verifiedAt": "2026-11-23T11:35:15",
+ "command": "python scripts\\policy.py create --product PNLD012 --plan 05T --sex 0 --age 8 --insured-sex 0 --insured-age 8 --appnt-sex 1 --appnt-age 40 --relation 03 --amount 100000 --pay-intv 12 --insu-year 23 --pay-end-year 23 --commit --max-attempts 1",
+ "note": ""
+}

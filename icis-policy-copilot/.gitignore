@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.log
+
+# 运行期生成的数据，不进版本库
+data/schema_*.db
+data/index.db
+data/successes/*.json
+data/diagnostics/*.json
+!data/successes/.gitkeep
+!data/diagnostics/.gitkeep
+
+# 批量/扫描运行期产物（不进库）
+runs/*/state.json
+runs/*/tasks/
+runs/*/report.*
+runs/sweep/*.json
+# 但全量扫描基线要留：它是"这个技能能造多少产品"的可复现凭据
+!runs/sweep/full.json
+
+# 产品配置一律实时查 UAT3（v0.4.0 决策），不落地快照
+data/catalog.db

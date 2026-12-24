@@ -1,0 +1,76 @@
+{
+ "product": "PNLD022",
+ "name": "招商信诺金小葵少儿重大疾病保险（互联网专属）",
+ "category": "重疾",
+ "status": "verified",
+ "reason": null,
+ "plan": null,
+ "persons": {
+  "same": false,
+  "insured": {
+   "sex": 0,
+   "age": 7,
+   "birthday": "2019-09-20"
+  },
+  "appnt": {
+   "sex": 0,
+   "age": 40,
+   "birthday": "1986-07-02"
+  }
+ },
+ "driver": "amount",
+ "amount": 100000,
+ "prem": null,
+ "terms": {
+  "pay_intv": 12,
+  "insu_year": 25,
+  "pay_end_year": 25,
+  "get_year": null,
+  "get_period": 25,
+  "get_intv": 0,
+  "mult": 1
+ },
+ "duty": "PNLD022060",
+ "product_flags": {
+  "needDuty": true,
+  "forceRisk": null
+ },
+ "request_params": {
+  "ContPlanCode": null,
+  "DutyCode": "PNLD022060",
+  "Amnt": "100000.0",
+  "Prem": null,
+  "PayIntv": "12",
+  "InsuYear": "25",
+  "InsuYearFlag": "A",
+  "PayEndYear": "25",
+  "PayEndYearFlag": "A",
+  "GetYear": null,
+  "GetYearFlag": "Y",
+  "GetPeriod": "25",
+  "GetPeriodFlag": "A",
+  "GetIntv": "0",
+  "Mult": "1",
+  "CValiDate": "2026-11-24"
+ },
+ "evidence": {
+  "contno": "P00025101548",
+  "prtno": "R1579891921",
+  "prem": "60.7",
+  "amnt": "100000.0",
+  "appflag": "1"
+ },
+ "attempts_used": 1,
+ "attempt_log": [
+  {
+   "n": 1,
+   "contno": "P00025101548",
+   "result_code": "Y",
+   "result_msg": "承保接口请求处理成功！"
+  }
+ ],
+ "verifiedAt": "2026-11-23T11:23:04",
+ "command": "python scripts\\policy.py create --product PNLD022 --sex 0 --age 7 --insured-sex 0 --insured-age 7 --appnt-sex 0 --appnt-age 40 --relation 03 --amount 100000 --pay-intv 12 --insu-year 25 --pay-end-year 25 --commit --max-attempts 1",
+ "note": "少儿险：被保人7岁男，投保人另给40岁男；needDuty=true 走责任明细（DutyCode=PNLD022060），无计划配置",
+ "relation": "03"
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ICIS verified product coverage entry",
+  "type": "object",
+  "required": ["schema_version", "env", "product", "status", "input", "expected", "verified_at", "skill_version"],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1},
+    "env": {"type": "string", "enum": ["UAT", "SIT"]},
+    "system": {"type": "string"},
+    "schema": {"type": "string"},
+    "product": {"type": "string"},
+    "plan": {"type": ["string", "null"]},
+    "mode": {"type": "string", "enum": ["risk", "plan"]},
+    "status": {"type": "string", "enum": ["verified", "blocked", "unverified", "stale"]},
+    "reason": {
+      "type": "string",
+      "enum": ["off_sale", "age_limit", "rule_block", "config_missing", "zero_premium", "manual_docs", "unknown"]
+    },
+    "input": {
+      "type": "object",
+      "required": ["sex", "age"],
+      "properties": {
+        "sex": {"type": "integer", "enum": [0, 1]},
+        "age": {"type": "integer"},
+        "amount": {"type": ["number", "null"]},
+        "prem": {"type": ["number", "null"]},
+        "pay_intv": {"type": ["integer", "null"]},
+        "relation": {"type": ["string", "null"]}
+      }
+    },
+    "expected": {
+      "type": "object",
+      "properties": {
+        "appflag": {"type": ["string", "null"]},
+        "prem": {"type": ["number", "null"]},
+        "amnt": {"type": ["number", "null"]},
+        "plan": {"type": ["string", "null"]}
+      }
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "contno": {"type": ["string", "null"]},
+        "attempts": {"type": ["integer", "null"]},
+        "total_ms": {"type": ["integer", "null"]}
+      }
+    },
+    "notes": {"type": "array", "items": {"type": "string"}},
+    "evidence": {"type": ["string", "null"]},
+    "verified_at": {"type": "string"},
+    "skill_version": {"type": "string"}
+  },
+  "additionalProperties": false
+}

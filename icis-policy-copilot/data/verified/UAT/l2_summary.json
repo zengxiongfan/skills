@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "skill_version": "0.6.0",
+  "generated_at": "2026-11-06T21:17:33+08:00",
+  "run": {
+    "date": "2026-11-06",
+    "max_attempts": 3,
+    "create_sent": 7,
+    "dry_run": false,
+    "duration_ms": 45010,
+    "source": "live UAT"
+  },
+  "totals": {
+    "categories": 7,
+    "verified": 5,
+    "blocked": 2,
+    "skipped": 0,
+    "preview": 0
+  },
+  "results": [
+    {
+      "category": "两全",
+      "domain": "两全",
+      "product": "PPLE014",
+      "plan": null,
+      "mode": "risk",
+      "status": "verified",
+      "reason": null,
+      "contno": "P00025098365",
+      "appflag": "1",
+      "prem": 10000,
+      "amnt": 21950,
+      "attempts": 1,
+      "total_ms": 6853,
+      "message": "承保接口请求处理成功！",
+      "evidence": "data\\successes\\PPLE014_RISK_20261106-211742.json",
+      "diagnostic": null,
+      "attempt_log": [],
+      "input": {
+        "sex": 1,
+        "age": 40,
+        "amount": null,
+        "prem": 10000,
+        "pay_intv": 12,
+        "relation": "00"
+      }
+    },
+    {
+      "category": "医疗",
+      "domain": "医疗",
+      "product": "PNGH009",
+      "plan": null,
+      "mode": "risk",
+      "status": "verified",
+      "reason": null,
+      "contno": "P00025098366",
+      "appflag": "1",
+      "prem": 5460,
+      "amnt": 100000,
+      "attempts": 1,
+      "total_ms": 6136,
+      "message": "承保接口请求处理成功！",
+      "evidence": "data\\successes\\PNGH009_RISK_20261106-211748.json",
+      "diagnostic": null,
+      "attempt_log": [],
+      "input": {
+        "sex": 0,
+        "age": 40,
+        "amount": 100000,
+        "prem": null,
+        "pay_intv": 12,
+        "relation": "00"
+      }
+    },
+    {
+      "category": "寿险",
+      "domain": "终身寿险",
+      "product": "PNLW007",
+      "plan": "CJDY00601",
+      "mode": "plan",
+      "status": "verified",
+      "reason": null,
+      "contno": "P00025098367",
+      "appflag": "1",
+      "prem": 44896,
+      "amnt": 100000,
+      "attempts": 1,
+      "total_ms": 6356,
+      "message": "承保接口请求处理成功！",
+      "evidence": "data\\successes\\PNLW007_CJDY00601_20261106-211754.json",
+      "diagnostic": null,
+      "attempt_log": [],
+      "input": {
+        "sex": 1,
+        "age": 40,
+        "amount": 100000,
+        "prem": null,
+        "pay_intv": 0,
+        "relation": "00"
+      }
+    },
+    {
+      "category": "年金",
+      "domain": "非持续年金",
+      "product": "PPLQ010",
+      "plan": "IL1",
+      "mode": "plan",
+      "status": "blocked",
+      "reason": "off_sale",
+      "contno": "P00025098369",
+      "appflag": "0",
+      "prem": 275995,
+      "amnt": 100000,
+      "attempts": 2,
+      "total_ms": 7547,
+      "message": "同一错误连续 2 次无进展，停止：险种QULQ001的销售日期区间为2002-07-01至2017-09-30，投保单申请日期必须在此销售区间内!",
+      "evidence": null,
+      "diagnostic": "C:\\Users\\xulij\\.agents\\skills\\icis-policy-copilot\\data\\diagnostics\\20261106-211802-PPLQ010-failed.json",
+      "attempt_log": [
+        {
+          "attempt": 1,
+          "prt_no": "R1165352288",
+          "error_code": "险种QULQ001的销售日期区间为2002-07-01至2017-09-30，投保单申请日期必须在此销售区间内!",
+          "lever": "date",
+          "action": "自动选择销售区间内日期"
+        },
+        {
+          "attempt": 2,
+          "prt_no": "R1424560002",
+          "error_code": "险种QULQ001的销售日期区间为2002-07-01至2017-09-30，投保单申请日期必须在此销售区间内!",
+          "lever": "date",
+          "action": null
+        }
+      ],
+      "input": {
+        "sex": 0,
+        "age": 40,
+        "amount": 100000,
+        "prem": null,
+        "pay_intv": 12,
+        "relation": "00"
+      }
+    },
+    {
+      "category": "意外",
+      "domain": "意外",
+      "product": "PNLA006",
+      "plan": null,
+      "mode": "risk",
+      "status": "verified",
+      "reason": null,
+      "contno": "P00025098370",
+      "appflag": "1",
+      "prem": 382,
+      "amnt": 100000,
+      "attempts": 1,
+      "total_ms": 6304,
+      "message": "承保接口请求处理成功！",
+      "evidence": "data\\successes\\PNLA006_RISK_20261106-211808.json",
+      "diagnostic": null,
+      "attempt_log": [],
+      "input": {
+        "sex": 0,
+        "age": 40,
+        "amount": 100000,
+        "prem": null,
+        "pay_intv": 12,
+        "relation": "00"
+      }
+    },
+    {
+      "category": "护理",
+      "domain": "护理",
+      "product": "PNLC002",
+      "plan": null,
+      "mode": "risk",
+      "status": "verified",
+      "reason": null,
+      "contno": "P00025098371",
+      "appflag": "1",
+      "prem": 10000,
+      "amnt": 170084,
+      "attempts": 1,
+      "total_ms": 6140,
+      "message": "承保接口请求处理成功！",
+      "evidence": "data\\successes\\PNLC002_RISK_20261106-211814.json",
+      "diagnostic": null,
+      "attempt_log": [],
+      "input": {
+        "sex": 1,
+        "age": 40,
+        "amount": null,
+        "prem": 10000,
+        "pay_intv": 12,
+        "relation": "00"
+      }
+    },
+    {
+      "category": "重疾",
+      "domain": "重疾",
+      "product": "PMLD024",
+      "plan": null,
+      "mode": "risk",
+      "status": "blocked",
+      "reason": "config_missing",
+      "contno": "P00025098372",
+      "appflag": "0",
+      "prem": 0,
+      "amnt": 0,
+      "attempts": 1,
+      "total_ms": 3937,
+      "message": "未知杠杆",
+      "evidence": null,
+      "diagnostic": "C:\\Users\\xulij\\.agents\\skills\\icis-policy-copilot\\data\\diagnostics\\20261106-211818-PMLD024-failed.json",
+      "attempt_log": [
+        {
+          "attempt": 1,
+          "prt_no": "R1798561851",
+          "error_code": "PMLD024,产品须以计划投保！",
+          "lever": "product",
+          "action": "未知杠杆"
+        }
+      ],
+      "input": {
+        "sex": 1,
+        "age": 40,
+        "amount": 100000,
+        "prem": null,
+        "pay_intv": 12,
+        "relation": "00"
+      }
+    }
+  ],
+  "env": "UAT",
+  "system": "ICIS",
+  "schema": "ICIS_PRD"
+}

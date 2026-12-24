@@ -1,0 +1,51 @@
+{
+  "product": "PNSR044",
+  "name": "招商信诺醇致人生特享版高端医疗保险",
+  "riskType": "H",
+  "status": "usable",
+  "successCount": 1,
+  "failureCount": 0,
+  "plans": {
+    "CZTX1": {
+      "status": "usable",
+      "successCount": 1,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16（试算）",
+      "params": {
+        "driver": "amount",
+        "age": [
+          33
+        ]
+      },
+      "pitfalls": [],
+      "evidence": []
+    }
+  },
+  "pitfalls": [],
+  "notes": [],
+  "evidence": [],
+  "recipe": {
+    "samples": 0,
+    "elements": {},
+    "modeElements": {},
+    "observed": {},
+    "observedMedian": {},
+    "sourceContno": null
+  },
+  "updatedAt": "2026-12-16T14:58:18",
+  "needDuty": true,
+  "needDutyReason": "2026-11-23 产品 4 个责任全部 cho_flag=C（无必选责任），历史失败 IPMI1生效日规则处理失败；按 PNSR047 经验先带第一个责任 PNSR044045 验证",
+  "dutyRules": [
+    {
+      "name": "核心医疗保障（045/046 二选一）",
+      "codes": [
+        "PNSR044045",
+        "PNSR044046"
+      ],
+      "min": 1,
+      "max": 1,
+      "source": "UAT3 源码 WebContInputBL.dealFGDPlanDetail：PNSR044 不能同时存在 PNSR044045 与 PNSR044046；业务要求核心医疗二选一必选"
+    }
+  ],
+  "env": "UAT"
+}

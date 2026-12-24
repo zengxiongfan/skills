@@ -1,0 +1,120 @@
+{
+  "version": 2,
+  "updated_at": "2026-11-06",
+  "source": "ICIS_PRD.LDCode",
+  "notes": [
+    "这里只固化“业务口径 → 表/列/码值”的映射，不存任何产品/计划数据；产品数据一律按当前环境实时查 DBX。",
+    "码值以 LDCode 为准，code_type 写在条件里，便于用 `python scripts/policy.py codes <code_type>` 反查。",
+    "风险分类两级：RiskType(险种大类) + RiskType1(险种小类)。意外险(A)的 RiskType1 为空，只按 RiskType 过滤。",
+    "“重疾”是业务口语，码值是 RiskType1=H1（疾病保险），口径上包含重大疾病、防癌、特定疾病，不是只匹配“重疾”两个字。",
+    "“年金”在 RiskType 里的码值是 R（责任险），真正区分年金靠 RiskType1=R1/R2，所以按 R1+R2 过滤。"
+  ],
+  "main_risk_only": {
+    "column": "SubRiskFlag",
+    "exclude": "S",
+    "code_type": "pd_subriskflag",
+    "note": "S=附险；产品检索与造单只看主险，附加险随主险带出"
+  },
+  "domains": [
+    {
+      "name": "重疾",
+      "code_name": "疾病保险",
+      "aliases": ["重疾险", "重大疾病", "大病", "疾病", "防癌", "恶性肿瘤", "特定疾病"],
+      "where": [
+        {"column": "RiskType", "value": "H", "code_type": "pd_risktype"},
+        {"column": "RiskType1", "value": "H1", "code_type": "pd_risktype1"}
+      ]
+    },
+    {
+      "name": "医疗",
+      "code_name": "医疗保险",
+      "aliases": ["医疗险", "住院", "门诊", "百万医疗"],
+      "where": [
+        {"column": "RiskType", "value": "H", "code_type": "pd_risktype"},
+        {"column": "RiskType1", "value": "H2", "code_type": "pd_risktype1"}
+      ]
+    },
+    {
+      "name": "失能",
+      "code_name": "失能收入损失保险",
+      "aliases": ["失能收入损失", "失能险"],
+      "where": [
+        {"column": "RiskType", "value": "H", "code_type": "pd_risktype"},
+        {"column": "RiskType1", "value": "H3", "code_type": "pd_risktype1"}
+      ]
+    },
+    {
+      "name": "护理",
+      "code_name": "护理保险",
+      "aliases": ["护理险", "长期护理"],
+      "where": [
+        {"column": "RiskType", "value": "H", "code_type": "pd_risktype"},
+        {"column": "RiskType1", "value": "H4", "code_type": "pd_risktype1"}
+      ]
+    },
+    {
+      "name": "意外",
+      "code_name": "意外险",
+      "aliases": ["意外险", "意外伤害"],
+      "where": [
+        {"column": "RiskType", "value": "A", "code_type": "pd_risktype"}
+      ]
+    },
+    {
+      "name": "寿险",
+      "code_name": "寿险",
+      "aliases": ["寿险", "身故"],
+      "where": [
+        {"column": "RiskType", "value": "L", "code_type": "pd_risktype"}
+      ]
+    },
+    {
+      "name": "定期寿险",
+      "code_name": "定期寿险",
+      "aliases": ["定寿"],
+      "where": [
+        {"column": "RiskType1", "value": "L1", "code_type": "pd_risktype1"}
+      ]
+    },
+    {
+      "name": "终身寿险",
+      "code_name": "终身寿险",
+      "aliases": ["终身寿", "增额终身寿"],
+      "where": [
+        {"column": "RiskType1", "value": "L2", "code_type": "pd_risktype1"}
+      ]
+    },
+    {
+      "name": "两全",
+      "code_name": "两全保险",
+      "aliases": ["两全险", "生死两全"],
+      "where": [
+        {"column": "RiskType1", "value": "L3", "code_type": "pd_risktype1"}
+      ]
+    },
+    {
+      "name": "年金",
+      "code_name": "持续年金+非持续年金",
+      "aliases": ["年金险", "养老金", "养老年金"],
+      "where": [
+        {"column": "RiskType1", "values": ["R1", "R2"], "code_type": "pd_risktype1"}
+      ]
+    },
+    {
+      "name": "持续年金",
+      "code_name": "持续年金",
+      "aliases": [],
+      "where": [
+        {"column": "RiskType1", "value": "R1", "code_type": "pd_risktype1"}
+      ]
+    },
+    {
+      "name": "非持续年金",
+      "code_name": "非持续年金",
+      "aliases": [],
+      "where": [
+        {"column": "RiskType1", "value": "R2", "code_type": "pd_risktype1"}
+      ]
+    }
+  ]
+}

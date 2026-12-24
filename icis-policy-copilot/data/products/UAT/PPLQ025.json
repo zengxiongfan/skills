@@ -1,0 +1,63 @@
+{
+  "product": "PPLQ025",
+  "name": "招商信诺岁岁盈定期年金保险（分红型）",
+  "riskType": "R",
+  "status": "usable",
+  "successCount": 12,
+  "failureCount": 0,
+  "plans": {
+    "-": {
+      "status": "usable",
+      "successCount": 12,
+      "failureCount": 0,
+      "lastSuccessAt": "2026-11-16（试算）",
+      "params": {
+        "driver": "premium",
+        "prem": [
+          10000.0
+        ],
+        "age": [
+          36,
+          39,
+          40
+        ],
+        "sex": [
+          0,
+          1
+        ],
+        "amount": [
+          100000.0
+        ]
+      },
+      "pitfalls": [],
+      "evidence": [
+        "P00025098278",
+        "P00025098362",
+        "P00025098363",
+        "P00025099047",
+        "P00025099076",
+        "P00025099386"
+      ]
+    }
+  },
+  "pitfalls": [],
+  "notes": [],
+  "evidence": [
+    "P00025098278",
+    "P00025098362",
+    "P00025098363",
+    "P00025099047",
+    "P00025099076",
+    "P00025099386"
+  ],
+  "recipe": {
+    "samples": 0,
+    "elements": {},
+    "modeElements": {},
+    "observed": {},
+    "observedMedian": {},
+    "sourceContno": null
+  },
+  "updatedAt": "2026-11-16T17:35:40",
+  "env": "UAT"
+}

@@ -1,0 +1,71 @@
+{
+ "product": "PPLQ026",
+ "name": "招商信诺常青人生（尊享版）年金保险A款（分红型）",
+ "category": "持续年金",
+ "status": "verified",
+ "reason": null,
+ "plan": null,
+ "persons": {
+  "same": true,
+  "insured": {
+   "sex": 0,
+   "age": 55,
+   "birthday": "1971-07-07"
+  },
+  "appnt": null
+ },
+ "driver": "premium",
+ "amount": null,
+ "prem": 10000,
+ "terms": {
+  "pay_intv": 12,
+  "insu_year": 150,
+  "pay_end_year": 5,
+  "get_year": 5,
+  "get_period": 150,
+  "get_intv": 12,
+  "mult": 1
+ },
+ "duty": null,
+ "product_flags": {
+  "needDuty": null,
+  "forceRisk": null
+ },
+ "request_params": {
+  "ContPlanCode": null,
+  "DutyCode": null,
+  "Amnt": null,
+  "Prem": "10000.0",
+  "PayIntv": "12",
+  "InsuYear": "150",
+  "InsuYearFlag": "A",
+  "PayEndYear": "5",
+  "PayEndYearFlag": "Y",
+  "GetYear": "5",
+  "GetYearFlag": "Y",
+  "GetPeriod": "150",
+  "GetPeriodFlag": "A",
+  "GetIntv": "12",
+  "Mult": "1",
+  "CValiDate": "2026-11-24"
+ },
+ "evidence": {
+  "contno": "P00025101585",
+  "prtno": "R1655109142",
+  "prem": "10000.0",
+  "amnt": "2057.0",
+  "appflag": "1"
+ },
+ "attempts_used": 1,
+ "attempt_log": [
+  {
+   "n": 1,
+   "contno": "P00025101585",
+   "result_code": "Y",
+   "result_msg": "承保接口请求处理成功！"
+  }
+ ],
+ "verifiedAt": "2026-11-23T11:29:51",
+ "command": "python scripts\\policy.py create --product PPLQ026 --sex 0 --age 55 --prem 10000 --pay-intv 12 --insu-year 150 --pay-end-year 5 --get-year 5 --get-period 150 --get-intv 12 --commit --max-attempts 1",
+ "note": ""
+}
