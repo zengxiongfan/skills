@@ -14,6 +14,7 @@
   - 验收默认 5 天；版本管理及上线发布默认 1/1/1
   - 费率默认：1846/1846/1261/1261/1030/1261/1261，可在 standard_template.rates 覆盖
   - 写入 WPS KSOReadingLayout=true，打开即启用阅读模式（行/列聚焦）
+  - 技术交付物口径同 gen_estimate.py：integration 必须归入自测分类，interface 需配对 integration，page 的 subtask/item 未写菜单/页面告警
 
 用法:
     python gen_std_template.py tasks.json -o 工作量评估_需求名_标准模板.xlsx
@@ -300,11 +301,18 @@ def main():
     args = ap.parse_args()
     with open(args.json_file, encoding="utf-8") as f:
         data = json.load(f)
+    from gen_estimate import validate_deliverable_rules
+    errors, kwarnings = validate_deliverable_rules(data)
+    if errors:
+        raise SystemExit("技术交付物口径校验失败：\n" +
+                         "\n".join(f"  {e}" for e in errors))
     info = build_standard_template(data, args.output)
     print(f"已生成: {info['path']}")
     print(f"五列: 管理{info['mgmt']:g} 需求{info['req']:g} 设计{info['design']:g} "
           f"开发{info['dev']:g} 测试{info['test']:g}（含用例编写2）")
     print(f"验收{info['uat']:g} 版本{info['release']:g}；总计 {info['total']:g} 人天 / {info['amount']:,.2f} 元")
+    for w in kwarnings:
+        print(f"警告：{w}")
 
 
 if __name__ == "__main__":

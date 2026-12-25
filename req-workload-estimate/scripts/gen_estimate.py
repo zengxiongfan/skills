@@ -18,6 +18,7 @@ tasks.json 结构:
   "tasks": [
     {"no": 1, "category": "任务分类（同类留空则纵向合并）", "subtask": "子任务",
      "item": "任务事项（业务语言，禁代码类名称）", "days": 2,
+     "kind": "interface|batch|schema|integration|page",  # 可选：交付物类型
      "mgmt": 1, "req": 1.5, "design": 1.5, "test": 3,  # 可省略，省略时自动补全
      "source": "对应需求原文点（章节号+原文摘录，可含〔对照现状〕〔依据〕标注）"}
   ],
@@ -52,6 +53,10 @@ standard_template.enabled=true 时，除 10 列评估表外，额外生成一份
 自检:
   全表正则扫描疑似代码类名称（文件名/驼峰标识/全大写标识/SQL词），命中即打印告警。
   对外交付的描述必须用业务语言，命中说明混入了代码类名称，需改 JSON 后重跑。
+  kind 取值校验（interface/batch/schema/integration/page）；
+  kind=interface 未配对 kind=integration 联调任务告警；
+  kind=integration 未归入自测分类（默认“开发联调与回归自测”）报错；
+  kind=page 的 subtask/item 未写明“菜单”或“页面”告警。
 """
 import sys
 import json
@@ -75,6 +80,8 @@ HEADERS = ["序号", "任务分类", "子任务", "任务事项", "管理", "需
 # 分类级工作量字段：(tasks.json 字段, Sheet1 列号, 中文名)
 NEW_FIELDS = (("mgmt", 5, "管理"), ("req", 6, "需求"),
               ("design", 7, "设计"), ("test", 9, "测试工作量"))
+# 技术交付物类型（tasks.json 可选字段 kind）
+KINDS = ("interface", "batch", "schema", "integration", "page")
 # 合计行的五列工作量：(tasks.json 字段, Sheet1 列号)
 WORKLOAD_COLS = (("mgmt", 5), ("req", 6), ("design", 7), ("days", 8), ("test", 9))
 
@@ -130,7 +137,49 @@ def load_data(path):
                 raise SystemExit(f"第 {i} 个任务缺少字段 {field}")
         if not isinstance(t["days"], (int, float)):
             raise SystemExit(f"第 {i} 个任务 days 必须是数字")
+        kind = t.get("kind")
+        if kind not in (None, "") and kind not in KINDS:
+            raise SystemExit(
+                f"第 {i} 个任务 kind 非法: {kind}（可选 {'/'.join(KINDS)}）")
     return data
+
+
+def validate_deliverable_rules(data):
+    """校验技术交付物口径（kind）：返回 (errors, warnings)。
+
+    - interface / batch / schema / integration / page 取值由 load_data 校验
+    - integration 联调任务必须归入自测分类（设计/测试列不自动补全、标准模板不镜像）
+    - interface 未配 integration 联调任务时告警
+    - page 的 subtask/item 未写“菜单”或“页面”时告警
+    """
+    tasks = data["tasks"]
+    self_test = self_test_category(data)
+    errors, warnings = [], []
+    cur = ""
+    interface_nos, has_integration = [], False
+    for t in tasks:
+        if t.get("category"):
+            cur = t["category"]
+        kind = t.get("kind")
+        if kind == "interface":
+            interface_nos.append(t["no"])
+        elif kind == "integration":
+            has_integration = True
+            if cur != self_test:
+                errors.append(
+                    f"序号 {t['no']} kind=integration 联调任务必须归入自测分类"
+                    f"“{self_test}”，当前分类：{cur or '未命名'}")
+        elif kind == "page":
+            page_text = str(t.get("subtask") or "") + str(t.get("item") or "")
+            if "菜单" not in page_text and "页面" not in page_text:
+                warnings.append(
+                    f"序号 {t['no']} kind=page 的 subtask/item 未写明“菜单”或“页面”，"
+                    f"请补清菜单入口/页面范围")
+    if interface_nos and not has_integration:
+        warnings.append(
+            f"kind=interface 任务（序号 {'、'.join(str(n) for n in interface_nos)}）"
+            f"未配对 kind=integration 联调任务")
+    return errors, warnings
 
 
 def task_blocks(tasks):
@@ -361,6 +410,10 @@ def main():
         ap.error("需要 tasks.json 路径，或用 --example 查看格式")
 
     data = load_data(args.json_file)
+    kind_errors, kind_warnings = validate_deliverable_rules(data)
+    if kind_errors:
+        raise SystemExit("技术交付物口径校验失败：\n" +
+                         "\n".join(f"  {e}" for e in kind_errors))
     source = args.doc or data.get("source_doc") or data.get("title")
     if args.output:
         output = args.output
@@ -407,12 +460,16 @@ def main():
 
     warnings = self_check(wb)
     if warnings:
-        print(f"\n⚠ 自检发现 {len(warnings)} 处疑似代码类名称（对外交付须用业务语言）：")
+        print(f"\n警告：自检发现 {len(warnings)} 处疑似代码类名称（对外交付须用业务语言）：")
         for w in warnings:
             print(w)
         print("请修改 tasks.json 后重跑。")
     else:
         print("自检通过：未发现代码类名称")
+    if kind_warnings:
+        print(f"\n警告：技术交付物口径提示 {len(kind_warnings)} 条：")
+        for w in kind_warnings:
+            print(f"  {w}")
 
 
 if __name__ == "__main__":
